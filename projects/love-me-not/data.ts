@@ -18,6 +18,7 @@ const LOVE_ME_NOT_BASE: Omit<
   portraitTheme: {
     wallpaper: ["#BE6456", "#B31B1E", "#541F20", "#140403"],
     wallpaperGradient: true,
+    phoneWallpaperSrc: "assets/wallpapers/ios27/pink.png",
   },
   scenes: {
     notes: {

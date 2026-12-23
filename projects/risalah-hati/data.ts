@@ -32,6 +32,7 @@ export const risalahHatiPortrait: LyricProjectConfig = {
     finaleText: "#E4DDBE",
     wallpaper: ["#C8C098", "#A59B70", "#72734D", "#1D1E0C"],
     wallpaperGradient: true,
+    phoneWallpaperSrc: "assets/wallpapers/ios27/default.png",
     video:
       "linear-gradient(180deg, #232311 0%, #45452B 45%, #6F704A 75%, #A59B70 100%)",
     avatar: "#45452B",

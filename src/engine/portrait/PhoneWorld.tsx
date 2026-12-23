@@ -1,5 +1,11 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Img,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { AppIconTile } from "../AppIconTile";
 import { POPPINS_FONT_FAMILY } from "../fonts";
 import {
@@ -377,7 +383,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { wallpaper } = useTheme();
+  const { wallpaper, phoneWallpaperSrc } = useTheme();
 
   const lines = splitLines(notes.words);
   const lineStart = (i: number) => lines[i][0].startSec * fps;
@@ -495,7 +501,14 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
           batteryPercent={notes.batteryPercent}
           darkText={switched > 0.5}
         >
-          <Wallpaper />
+          {phoneWallpaperSrc ? (
+            <Img
+              src={staticFile(phoneWallpaperSrc)}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          ) : (
+            <Wallpaper />
+          )}
           <div
             style={{
               position: "absolute",

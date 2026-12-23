@@ -25,7 +25,8 @@ lyric-video/
 │   └── WORKFLOW-AND-GOTCHAS.md  # Low-resource protocol, adding songs, resolved gotchas, status
 ├── public/
 │   ├── assets/
-│   │   └── icons/os27/          # Optional local OS 27 PNG icon pack (gitignored; neutral fallback built in)
+│   │   ├── icons/os27/          # Optional local OS 27 PNG icon pack (gitignored; neutral fallback built in)
+│   │   └── wallpapers/ios27/    # iOS 27 wallpapers used by the portrait songs (gitignored; source in docs/PORTRAIT-ENGINE.md)
 │   └── projects/
 │       └── <song-slug>/         # Audio, album cover and channel photo (audio.*, cover.*, channel.*; gitignored, supply your own)
 ├── projects/

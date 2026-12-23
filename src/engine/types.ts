@@ -138,6 +138,7 @@ export type PortraitTheme = {
   finaleText: string;
   wallpaper: [base: string, upper: string, middle: string, lower: string];
   wallpaperGradient: boolean;
+  phoneWallpaperSrc?: string;
   video: string;
   avatar: string;
 };

@@ -32,6 +32,7 @@ export const negoroAnginPortrait: LyricProjectConfig = {
     finaleText: "#F7E4BD",
     wallpaper: ["#F7E4BD", "#B8AD84", "#97936A", "#45452B"],
     wallpaperGradient: true,
+    phoneWallpaperSrc: "assets/wallpapers/ios27/default.png",
     video:
       "linear-gradient(180deg, #221D18 0%, #5E5341 45%, #97936A 78%, #B8AD84 100%)",
     avatar: "#221D18",
