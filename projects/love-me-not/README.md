@@ -23,8 +23,8 @@ Project configuration and motion specification for **"Love Me Not"** by **Ravyn 
 
 | Composition ID | Aspect Ratio | Resolution | `platform` | UI Chrome |
 |---|---|---|---|---|
-| `LoveMeNotPortrait` | Portrait `9:16` | `1080 x 1920` | `"ios"` | Authentic iOS 27 Liquid Glass UI: centered Dynamic Island, borderless 2:1 battery + 3-piece Wi-Fi + 4-bar signal status bar, sculptural satin wallpaper, `Search` glass pill + 4-icon Liquid Glass dock, floating smoked-glass Notes/Messages/Music chrome, compact bottom Safari glass bar, System Liquid Glass notification with macro camera + DOF focus, 2026 YouTube Glass-Pill player, bottom Home Indicator (NO macOS traffic lights). |
-| `LoveMeNotLandscape` | Landscape `16:9` | `1920 x 1080` | `"macos"` | macOS desktop with menu bar, dock and wave wallpaper; the Notes window spins while Safari swings open; notification banner at the top right; YouTube in a browser window. Same fonts, colours, word times and album cover as portrait. |
+| `LoveMeNotPortrait` | Portrait `9:16` | `1080 x 1920` | `"ios"` | Authentic iOS 27 Liquid Glass UI: centered Dynamic Island, borderless 2:1 battery + 3-piece Wi-Fi + 4-bar signal status bar, smooth red gradient wallpaper, `Search` glass pill + 4-icon Liquid Glass dock, floating smoked-glass Notes/Messages/Music chrome, compact bottom Safari glass bar, System Liquid Glass notification with macro camera + DOF focus, 2026 YouTube Glass-Pill player, bottom Home Indicator (NO macOS traffic lights). |
+| `LoveMeNotLandscape` | Landscape `16:9` | `1920 x 1080` | `"macos"` | macOS desktop with menu bar, dock and the same red gradient wallpaper; the Notes window spins while Safari swings open; notification banner at the top right; YouTube in a browser window. Same fonts, colours, word times and album cover as portrait. |
 
 Scene 5 (3D Ruled Notebook Paper) and Scene 7 (Kinetic Typo Finale) are full-bleed unified canvases across both compositions.
 

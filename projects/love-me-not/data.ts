@@ -15,6 +15,10 @@ const LOVE_ME_NOT_BASE: Omit<
   audioFadeOutStartSec: 33.4,
   audioFadeOutEndSec: 35.0,
   watermark: undefined,
+  portraitTheme: {
+    wallpaper: ["#BE6456", "#B31B1E", "#541F20", "#140403"],
+    wallpaperGradient: true,
+  },
   scenes: {
     notes: {
       startSec: 0.0,
