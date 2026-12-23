@@ -169,10 +169,13 @@ const LOVE_ME_NOT_BASE: Omit<
       typingEndSec: 24.4,
       zoomOutStartSec: 24.7,
       zoomOutDurationSec: 0.85,
-      videoTitle: "Ravyn Lenae - Love Me Not (Lyrics)",
+      videoTitle: "Ravyn Lenae - Love Me Not (Official Music Video)",
+      channelName: "Ravyn Lenae",
       channelInitials: "RL",
+      channelAvatarSrc: "projects/love-me-not/channel.jpg",
+      viewsLabel: "120M views",
       notificationBadge: "17+",
-      timestampDisplay: "2:14 / 3:18",
+      timestampDisplay: "2:14 / 3:39",
       subtitles: [
         {
           text: "All this time I'm thinking",
