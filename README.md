@@ -35,6 +35,7 @@ lyric-video/
 │       ├── storyboard.md        # Frame-accurate 7-scene storyboard (0–1050)
 │       └── data.ts              # Typed lyric timings, UI copy, and scene cues
 │   └── risalah-hati/            # Song project: "Risalah Hati" — Yura Yunita, Dewa 19 (portrait only)
+│   └── negoro-angin/            # Song project: "Negoro Angin" — Muslih Fvnky (portrait only)
 ├── skills/
 │   └── os-kinetic-lyric/
 │       └── SKILL.md             # Full motion design, palette, easing, and sync spec
@@ -60,6 +61,7 @@ Start with [`docs/README.md`](docs/README.md) for a modular engineering and moti
 | `love-me-not` | Love Me Not — Ravyn Lenae | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `35.0s` (`1050` frames) | `30` | `LoveMeNotPortrait` |
 | `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "macos"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotLandscape` |
 | `risalah-hati` | Risalah Hati — Yura Yunita, Dewa 19 | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `41.0s` (`1230` frames) | `30` | `RisalahHatiPortrait` |
+| `negoro-angin` | Negoro Angin — Muslih Fvnky | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `38.0s` (`1140` frames) | `30` | `NegoroAnginPortrait` |
 
 ---
 
