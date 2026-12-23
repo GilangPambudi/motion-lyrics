@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { HANDWRITING_FONT_FAMILY, UI_FONT_FAMILY } from "../fonts";
 import { YouTubeSceneConfig } from "../types";
 import {
@@ -12,6 +12,7 @@ import {
 } from "./motion";
 import { Phone, PHONE_WIDTH } from "./Phone";
 import { Stage } from "./Stage";
+import { useTheme } from "./theme";
 
 const VIDEO_TOP = 332;
 const VIDEO_HEIGHT = 608;
@@ -117,6 +118,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const theme = useTheme();
 
   const typingStart = config.typingStartSec * fps;
   const typingEnd = config.typingEndSec * fps;
@@ -243,7 +245,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
               {config.videoTitle}
             </div>
             <div style={{ marginTop: 14, fontSize: 35, color: "#AAAAAA" }}>
-              1.4M views
+              {config.viewsLabel ?? "1.4M views"}
             </div>
             <div
               style={{
@@ -260,15 +262,25 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
                   width: 104,
                   height: 104,
                   borderRadius: 52,
-                  backgroundColor: "#B31B1E",
+                  backgroundColor: theme.avatar,
                   textAlign: "center",
                   lineHeight: "104px",
                   fontSize: 38,
+                  overflow: "hidden",
                 }}
               >
-                {config.channelInitials}
+                {config.channelAvatarSrc ? (
+                  <Img
+                    src={staticFile(config.channelAvatarSrc)}
+                    style={{ width: 104, height: 104, display: "block" }}
+                  />
+                ) : (
+                  config.channelInitials
+                )}
               </div>
-              <span style={{ flex: 1 }}>{config.videoTitle.split(" - ")[0]}</span>
+              <span style={{ flex: 1 }}>
+                {config.channelName ?? config.videoTitle.split(" - ")[0]}
+              </span>
               <span
                 style={{
                   padding: "24px 42px",
@@ -317,7 +329,8 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
                   color: "#F1F1F1",
                 }}
               >
-                This chorus hits differently on late-night drives.
+                {config.comment ??
+                  "This chorus hits differently on late-night drives."}
               </div>
             </div>
           </div>
@@ -331,8 +344,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
           width: PHONE_WIDTH,
           height: VIDEO_HEIGHT,
           transform: "translateZ(2px)",
-          background:
-            "linear-gradient(180deg, #2967BF 0%, #4F91E2 50%, #73A3DC 65%, #9FAFC4 75%, #DABAA3 88%, #BE6456 100%)",
+          background: theme.video,
         }}
       >
         <div
@@ -375,7 +387,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
           style={{
             position: "absolute",
             left: 0,
-            top: VIDEO_TOP + 26 + i * 126,
+            top: VIDEO_TOP + 26 + (i + Math.max(0, 4 - rows.length) / 2) * 126,
             width: PHONE_WIDTH,
             textAlign: "center",
             fontFamily: HANDWRITING_FONT_FAMILY,

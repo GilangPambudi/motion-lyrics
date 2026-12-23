@@ -144,6 +144,16 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
           1.2,
           ((bubble.revealDurationSec ?? 0.6) * fps) / letters.length
         );
+        const words = bubble.text.split(" ");
+        const letterStarts = words.flatMap((word, w) => {
+          const offset = words.slice(0, w).join(" ").length + (w > 0 ? 1 : 0);
+          return Array.from(word + " ").map((_, c) => {
+            const wordStart = bubble.wordStartsSec?.[w];
+            return wordStart === undefined
+              ? bubble.birth + (offset + c) * step
+              : wordStart * fps + c * 1.2;
+          });
+        });
         const late = i === 0 ? 0 : 76 * (1 - ramp(frame, bubble.birth - 1, 11, SWING));
         const opacity = i === 0 ? 1 : ramp(frame, bubble.birth - 2, 7);
         return (
@@ -182,7 +192,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
                 key={j}
                 style={{
                   position: "relative",
-                  opacity: ramp(frame, bubble.birth + j * step - 1, 3),
+                  opacity: ramp(frame, letterStarts[j] - 1, 3),
                 }}
               >
                 {char}

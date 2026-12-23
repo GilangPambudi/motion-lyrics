@@ -19,6 +19,7 @@ import {
 } from "./motion";
 import { Phone, PHONE_HEIGHT, PHONE_WIDTH } from "./Phone";
 import { Stage } from "./Stage";
+import { useTheme } from "./theme";
 
 const NOTE_LEFT = 60;
 const NOTE_SIZE = 84;
@@ -58,20 +59,23 @@ const Stroke: React.FC<{ d: string; size?: number; color?: string }> = ({
   </svg>
 );
 
-const Wallpaper: React.FC = () => (
-  <svg
-    width="100%"
-    height="100%"
-    viewBox="0 0 1080 2340"
-    preserveAspectRatio="none"
-    style={{ position: "absolute", inset: 0 }}
-  >
-    <rect width="1080" height="2340" fill="#5A4E47" />
-    <path d="M0 520C300 260 700 900 1080 560V2340H0Z" fill="#4B413E" />
-    <path d="M0 1120C360 820 640 1480 1080 1090V2340H0Z" fill="#9B8C7F" />
-    <path d="M0 1700C320 1420 720 2020 1080 1640V2340H0Z" fill="#282120" />
-  </svg>
-);
+const Wallpaper: React.FC = () => {
+  const [base, upper, middle, lower] = useTheme().wallpaper;
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox="0 0 1080 2340"
+      preserveAspectRatio="none"
+      style={{ position: "absolute", inset: 0 }}
+    >
+      <rect width="1080" height="2340" fill={base} />
+      <path d="M0 520C300 260 700 900 1080 560V2340H0Z" fill={upper} />
+      <path d="M0 1120C360 820 640 1480 1080 1090V2340H0Z" fill={middle} />
+      <path d="M0 1700C320 1420 720 2020 1080 1640V2340H0Z" fill={lower} />
+    </svg>
+  );
+};
 
 const NotesApp: React.FC<{ config: NotesSceneConfig; frame: number; fps: number }> = ({
   config,
@@ -363,6 +367,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { wallpaper } = useTheme();
 
   const lines = splitLines(notes.words);
   const lineStart = (i: number) => lines[i][0].startSec * fps;
@@ -377,6 +382,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
   const alert = google.notification.appearSec * fps;
   const queryWidth = estimateWidth(google.queryText, QUERY_SIZE, "ui") * 0.94;
   const pillY = PILL_TOP + PILL_HEIGHT / 2;
+  const hold = Math.max(50, exitFrame - alert + 8);
 
   const aimX = path(frame, 540, [
     [1, 15, 330, PUSH],
@@ -392,7 +398,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
     [typing, 24, 360, PUSH],
     [typing + 24, typingEnd - typing - 18, QUERY_LEFT + queryWidth * 0.86],
     [alert - 8, 24, 318, REFRAME],
-    [alert + 4, 50, 298, PUSH],
+    [alert + 4, hold, 298, PUSH],
   ]);
   const aimY = path(frame, PHONE_HEIGHT / 2, [
     [1, 15, lineY(0), PUSH],
@@ -406,14 +412,14 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
     [alert - 8, 24, 250, REFRAME],
   ]);
   const scale = path(frame, 0.8, [
-    [1, 15, 1.62, PUSH],
+    [1, 15, Math.min(1.62, 960 / lineWidth(0)), PUSH],
     [lineStart(1) - 5, 26, Math.min(1.62, 930 / lineWidth(1))],
     [lineStart(last) - 8, 24, 1.66],
     [swipe - 6, 26, 0.84],
     [typing, 24, 1.5, PUSH],
     [typing + 26, 40, 1.95],
     [alert - 8, 24, 1.9, REFRAME],
-    [alert + 4, 50, 2.14, PUSH],
+    [alert + 4, hold, 2.14, PUSH],
   ]);
   const rotateY = path(frame, 0, [
     [1, 15, 11, PUSH],
@@ -424,7 +430,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
     [typing, 24, 7, PUSH],
     [typing + 26, 32, -8],
     [alert - 8, 26, -3, REFRAME],
-    [alert + 4, 50, 9, PUSH],
+    [alert + 4, hold, 9, PUSH],
   ]);
   const rotateX = path(frame, 0, [
     [lineStart(1) - 5, 28, 6],
@@ -452,7 +458,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
   });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#5A4E47" }}>
+    <AbsoluteFill style={{ backgroundColor: wallpaper[0] }}>
       <div
         style={{
           position: "absolute",

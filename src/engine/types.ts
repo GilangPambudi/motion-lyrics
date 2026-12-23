@@ -56,6 +56,7 @@ export type ChatBubbleItem = {
   text: string;
   appearSec: number;
   revealDurationSec?: number;
+  wordStartsSec?: number[];
 };
 
 export type IMessageSceneConfig = SceneWindow & {
@@ -104,6 +105,10 @@ export type YouTubeSceneConfig = SceneWindow & {
   zoomOutDurationSec?: number;
   videoTitle: string;
   channelInitials?: string;
+  channelName?: string;
+  channelAvatarSrc?: string;
+  viewsLabel?: string;
+  comment?: string;
   notificationBadge?: string;
   timestampDisplay?: string;
   subtitles: YouTubeSubtitleLine[];
@@ -124,7 +129,20 @@ export type KineticFinaleSceneConfig = SceneWindow & {
   visualFadeOutEndSec: number;
 };
 
+export type PortraitTheme = {
+  sway: number;
+  musicBackdrop: string;
+  finaleBackdrop: string;
+  mutedLyric: string;
+  artistText: string;
+  finaleText: string;
+  wallpaper: [base: string, upper: string, middle: string, lower: string];
+  video: string;
+  avatar: string;
+};
+
 export type LyricProjectConfig = {
+  portraitTheme?: Partial<PortraitTheme>;
   id: string;
   slug: string;
   title: string;

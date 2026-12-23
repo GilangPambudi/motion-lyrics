@@ -3,10 +3,13 @@ out/
 dist/
 .remotion/
 *.log
+.env
+.env.*
 .DS_Store
 Thumbs.db
 public/assets/icons/os27/
 referensi.mp4
 public/projects/*/audio.*
 public/projects/*/cover.*
+public/projects/*/channel.*
 projects/*/*.jpg

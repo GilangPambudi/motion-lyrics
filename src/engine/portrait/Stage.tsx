@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { useTheme } from "./theme";
 
 export type StageProps = {
   perspective: number;
@@ -28,6 +29,12 @@ export const Stage: React.FC<StageProps> = ({
   rotateZ = 0,
   children,
 }) => {
+  const frame = useCurrentFrame();
+  const { sway } = useTheme();
+  const yaw = rotateY + sway * 3 * Math.sin(frame / 31);
+  const pitch = rotateX + sway * 1.5 * Math.sin(frame / 43 + 1);
+  const zoom = scale * (1 + sway * 0.025 * Math.sin(frame / 37 + 2));
+
   return (
     <AbsoluteFill style={{ perspective, overflow: "hidden" }}>
       <div
@@ -38,7 +45,7 @@ export const Stage: React.FC<StageProps> = ({
           width: 0,
           height: 0,
           transformStyle: "preserve-3d",
-          transform: `translate3d(${screenX}px, ${screenY}px, ${z}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale}) translate(${-aimX}px, ${-aimY}px)`,
+          transform: `translate3d(${screenX}px, ${screenY}px, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${rotateZ}deg) scale(${zoom}) translate(${-aimX}px, ${-aimY}px)`,
         }}
       >
         {children}

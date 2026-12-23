@@ -26,13 +26,14 @@ lyric-video/
 │   ├── assets/
 │   │   └── icons/os27/          # Optional local OS 27 PNG icon pack (gitignored; neutral fallback built in)
 │   └── projects/
-│       └── <song-slug>/         # Audio and album cover (audio.ogg or audio.mp3, cover.jpg; gitignored, supply your own)
+│       └── <song-slug>/         # Audio, album cover and channel photo (audio.*, cover.*, channel.*; gitignored, supply your own)
 ├── projects/
 │   ├── registry.ts              # Central Remotion composition registry
 │   └── love-me-not/             # Song project: "Love Me Not" — Ravyn Lenae
 │       ├── README.md            # Song metadata, audio trim notes, composition IDs
 │       ├── storyboard.md        # Frame-accurate 7-scene storyboard (0–1050)
 │       └── data.ts              # Typed lyric timings, UI copy, and scene cues
+│   └── risalah-hati/            # Song project: "Risalah Hati" — Yura Yunita, Dewa 19 (portrait only)
 ├── skills/
 │   └── os-kinetic-lyric/
 │       └── SKILL.md             # Full motion design, palette, easing, and sync spec
@@ -57,6 +58,7 @@ Start with [`docs/README.md`](docs/README.md) for a modular engineering and moti
 |---|---|---|---|---|---|---|
 | `love-me-not` | Love Me Not — Ravyn Lenae | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `35.0s` (`1050` frames) | `30` | `LoveMeNotPortrait` |
 | `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "macos"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotLandscape` |
+| `risalah-hati` | Risalah Hati — Yura Yunita, Dewa 19 | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `41.0s` (`1230` frames) | `30` | `RisalahHatiPortrait` |
 
 ---
 
@@ -74,6 +76,8 @@ Follow the multi-project workflow documented in [`skills/os-kinetic-lyric/SKILL.
    - Create `projects/<song-slug>/data.ts` exporting typed `LyricProjectConfig` configs (setting `platform: "ios"` for Portrait 9:16 and/or `platform: "macos"` for Landscape 16:9).
 4. **Verify Sung Lyrics Against Audio**:
    - Listen to the exact trimmed audio clip and confirm every sung word, omission of un-sung ad-libs, downbeat transitions, and tail fade timing before finalizing `data.ts`.
+   - Word times can come from Groq's `whisper-large-v3` with word timestamps. Keep the key as `GROQ_API_KEY` in `.env` (gitignored). Check the result by ear.
+   - For portrait, set `portraitTheme` with colours from the album cover (see [`docs/PORTRAIT-ENGINE.md`](docs/PORTRAIT-ENGINE.md)).
 5. **Register the Compositions**:
    - Import the Portrait (iOS) and/or Landscape (macOS) `LyricProjectConfig` exports in `projects/registry.ts` and add them to `SONG_PROJECTS` so `src/Root.tsx` exposes each `<Composition />`.
 

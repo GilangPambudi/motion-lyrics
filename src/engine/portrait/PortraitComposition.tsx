@@ -15,6 +15,7 @@ import { MusicWorld } from "./MusicWorld";
 import { PaperWorld } from "./PaperWorld";
 import { PhoneWorld } from "./PhoneWorld";
 import { ShutterBlur } from "./ShutterBlur";
+import { DEFAULT_THEME, ThemeContext, useTheme } from "./theme";
 import { YouTubeWorld } from "./YouTubeWorld";
 
 const WHIP_DISTANCE = 1700;
@@ -37,6 +38,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { scenes } = project;
+  const { finaleBackdrop } = useTheme();
   const { messages, music, paper, youtube, finale } = anchors(project, fps);
 
   const phoneExit = messages - 15;
@@ -78,8 +80,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
         <AbsoluteFill
           style={{
             opacity: ramp(frame, youtube + 4, 30),
-            background:
-              "linear-gradient(135deg, #0E0204 0%, #320D0D 58%, #4E1E21 100%)",
+            background: finaleBackdrop,
           }}
         />
       ) : null}
@@ -147,7 +148,11 @@ export const PortraitComposition: React.FC<LyricCompositionProps> = ({
           [a.flip + 21, a.flip + 62],
         ]}
       >
-        <World project={project} />
+        <ThemeContext.Provider
+          value={{ ...DEFAULT_THEME, ...project.portraitTheme }}
+        >
+          <World project={project} />
+        </ThemeContext.Provider>
       </ShutterBlur>
     </AbsoluteFill>
   );

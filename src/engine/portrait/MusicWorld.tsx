@@ -21,6 +21,7 @@ import {
   TRUCK,
 } from "./motion";
 import { Stage } from "./Stage";
+import { useTheme } from "./theme";
 
 const LEFT = 80;
 const FONT_SIZE = 82;
@@ -42,6 +43,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const theme = useTheme();
 
   const start = config.startSec * fps;
   const cut = config.endSec * fps;
@@ -99,8 +101,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
       <AbsoluteFill
         style={{
           opacity: backdrop,
-          background:
-            "linear-gradient(135deg, #140403 0%, #320D0D 52%, #541F20 100%)",
+          background: theme.musicBackdrop,
         }}
       />
       <AbsoluteFill style={{ transform: `rotate(${roll}deg)`, overflow: "visible" }}>
@@ -156,7 +157,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
             )}
             <div style={{ fontSize: 46, lineHeight: "60px" }}>
               <div style={{ fontWeight: 700 }}>{config.title}</div>
-              <div style={{ color: "rgba(252, 213, 215, 0.6)" }}>
+              <div style={{ color: theme.artistText }}>
                 {config.artist}
               </div>
             </div>
@@ -168,7 +169,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
                 ...lineStyle,
                 top: row.y,
                 fontFamily: UI_FONT_FAMILY,
-                color: "rgb(172, 134, 136)",
+                color: theme.mutedLyric,
                 transform: `translateZ(${i === 0 ? 60 : 150 + i * 45}px)`,
                 transformOrigin: "0 50%",
               }}

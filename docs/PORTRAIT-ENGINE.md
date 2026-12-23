@@ -18,6 +18,7 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 | File | Content |
 |---|---|
 | `motion.ts` | Curves, `path()` (overlapping moves to absolute targets), `ramp()`, text width estimates for camera aims |
+| `theme.ts` | Default colours and the theme context |
 | `Stage.tsx` | Camera: puts a world point at a screen point, with scale, depth and rotation |
 | `ShutterBlur.tsx` | Motion blur |
 | `Phone.tsx` | iPhone body, status bar, Dynamic Island, home indicator |
@@ -27,6 +28,12 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 | `PaperWorld.tsx` | Spin in, ruled paper, phrase pairs rolling as one prism |
 | `YouTubeWorld.tsx` | Search, player, handwritten lyrics. The progress bar and clock run in real time from `timestampDisplay` |
 | `FinaleWorld.tsx` | Large type, 180 degree roll, closing pan, fade |
+
+## Theme per song
+
+`portraitTheme` in `data.ts` overrides any value in `theme.ts`: backdrops, lyric colours, phone wallpaper, video background and avatar colour. Sample the colours from the album cover.
+
+`sway` (0 to 1) adds a slow continuous drift to the phone, message, music and YouTube cameras and a slow pull-out to the finale. Use it for slow songs, where long notes would leave the camera still. The default is 0, as in *Love Me Not*.
 
 ## Fonts
 

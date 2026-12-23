@@ -12,6 +12,7 @@ import {
   ROLL,
   SWING,
 } from "./motion";
+import { useTheme } from "./theme";
 
 const FONT_SIZE = 350;
 const HALF_LINE = 142;
@@ -24,11 +25,12 @@ const wordCenter = (words: TimedWord[], index: number): number =>
   ) +
   estimateWidth(words[index].text, FONT_SIZE, "display") / 2;
 
-const Line: React.FC<{ words: TimedWord[]; frame: number; fps: number }> = ({
-  words,
-  frame,
-  fps,
-}) => (
+const Line: React.FC<{
+  words: TimedWord[];
+  frame: number;
+  fps: number;
+  color: string;
+}> = ({ words, frame, fps, color }) => (
   <div
     style={{
       position: "absolute",
@@ -39,7 +41,7 @@ const Line: React.FC<{ words: TimedWord[]; frame: number; fps: number }> = ({
       fontFamily: DISPLAY_FONT_FAMILY,
       fontSize: FONT_SIZE,
       whiteSpace: "pre",
-      color: "#EBEBEB",
+      color,
     }}
   >
     {words.map((word, i) => {
@@ -70,6 +72,7 @@ export type FinaleWorldProps = {
 export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { sway, finaleText } = useTheme();
 
   const opener = config.openerWords ?? [];
   const top = [...opener, ...config.flipLineWords];
@@ -82,11 +85,13 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
 
   const openerCenter =
     estimateWidth(joinWords(opener.length ? opener : [top[0]]), FONT_SIZE, "display") / 2;
+  const lastWordWeight = 0.5 + 0.4 * sway;
   const topAim = path(frame, openerCenter, [
     [
       flipLine - 6,
       flip - flipLine + 24,
-      (wordCenter(top, top.length - 1) + wordCenter(top, top.length - 2)) / 2,
+      wordCenter(top, top.length - 1) * lastWordWeight +
+        wordCenter(top, Math.max(0, top.length - 2)) * (1 - lastWordWeight),
       SWING,
     ],
   ]);
@@ -95,14 +100,20 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
       bottomStart + 3,
       bottomEnd - bottomStart + 26,
       wordCenter(bottom, bottom.length - 1) * 0.7 +
-        wordCenter(bottom, bottom.length - 2) * 0.3,
+        wordCenter(bottom, Math.max(0, bottom.length - 2)) * 0.3,
       LONG_PAN,
     ],
   ]);
-  const scale = path(frame, 0.52, [[start + 2, 28, 1, PUSH]]);
+  const settled = bottomEnd + 8;
+  const closing = Math.max(1, config.visualFadeOutEndSec * fps - settled);
+  const scale = path(frame, 0.52, [
+    [start + 2, 28, 1, PUSH],
+    [settled, closing, 1 - 0.3 * sway, SWING],
+  ]);
   const yaw = path(frame, -8, [
     [start + 4, 28, 12.5, SWING],
     [flip - 13, 40, -10, SWING],
+    [settled + 10, closing, -10 + 20 * sway, SWING],
   ]);
   const roll = 180 * ramp(frame, flip, 30, ROLL);
   const dim = 1 - 0.75 * ramp(frame, flip + 11, 11);
@@ -125,7 +136,7 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
             transform: `translate(${-topAim}px, ${HALF_LINE}px)`,
           }}
         >
-          <Line words={top} frame={frame} fps={fps} />
+          <Line words={top} frame={frame} fps={fps} color={finaleText} />
         </div>
         {frame >= bottomStart - 4 ? (
           <div
@@ -134,7 +145,7 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
               transform: `rotate(180deg) translate(${-bottomAim}px, ${HALF_LINE}px)`,
             }}
           >
-            <Line words={bottom} frame={frame} fps={fps} />
+            <Line words={bottom} frame={frame} fps={fps} color={finaleText} />
           </div>
         ) : null}
       </div>
