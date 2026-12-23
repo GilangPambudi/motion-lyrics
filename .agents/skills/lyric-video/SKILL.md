@@ -40,10 +40,10 @@ Put the files in `public/projects/<slug>/` as `audio.*`, `cover.*` and `channel.
 
 ## 3. Time every word
 
-Save the lyrics as a text file in `out/` (gitignored) and send the clip to Groq. Tell the user the audio goes to Groq. The script reads `GROQ_API_KEY` from the environment or from `.env`. Never print the key or ask for it in chat.
+Create `tmp/<slug>/` (gitignored). Every scratch file of this song goes there and nowhere else: not in `out/`, not in the repository root, not outside the repository. Save the lyrics there as `lyrics.txt` and send the clip to Groq. Tell the user the audio goes to Groq. The script reads `GROQ_API_KEY` from the environment or from `.env`. Never print the key or ask for it in chat.
 
 ```bash
-node scripts/transcribe.mjs <clip> <language> out/lyrics.txt
+node scripts/transcribe.mjs <clip> <language> tmp/<slug>/lyrics.txt
 node scripts/transcribe.mjs <clip> <language> - 12 8
 node scripts/beats.mjs <clip>
 ```
@@ -91,5 +91,6 @@ New options in shared scenes must be off by default, so existing songs keep look
 4. Do the checks listed there on the finished file.
 5. In a cloud session, if Remotion cannot download its browser, add `--browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing` to the render command.
 6. If rendering is not possible in this environment, say so and give the user `projects/<slug>/` and `public/projects/<slug>/` as files to copy to the computer that renders. A cloud session must always hand over `projects/<slug>/` before it ends, because git does not keep it.
+7. Delete your own `tmp/<slug>/`, then list `out/`. It must hold only finished videos, `archive/` and `stills/`.
 
 The song itself is never committed. If you also changed the engine, scripts or docs, commit those as described under Working together in `AGENTS.md`, after checking that `git status` shows no audio, pictures or `.env`.

@@ -85,6 +85,8 @@ motion-lyrics/
 │   │   └── portrait/            # Current scenes for both formats, camera and motion blur
 │   ├── Root.tsx                 # Registers compositions from projects/registry.ts
 │   └── index.ts                 # Remotion entry point
+├── out/                         # Finished videos, archive/ and stills/ (gitignored)
+├── tmp/<song-slug>/             # Scratch files of agents, deleted when the song is done (gitignored)
 ├── eslint.config.mjs            # Flat ESLint 9 config (TS + React Hooks)
 ├── remotion.config.ts           # JPEG frame format, H.264 codec, concurrency=1
 ├── tsconfig.json                # Strict TypeScript config with @engine/@projects paths

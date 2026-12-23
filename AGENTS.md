@@ -34,6 +34,7 @@ Several agents may work here at the same time, sometimes in the same folder.
 3. Ask before rendering a video. Stills and short test ranges at reduced size are fine.
 4. Audio, covers, channel photos, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key. Icons and wallpapers (`public/assets/`) are in git so a clone works at once, which is why the repo must stay private. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
 5. Never delete or overwrite an earlier render: give the new file the next `-v<n>`. Once it is checked, move the older version to `out/archive/`, so `out/` holds only the latest of each song and format.
+6. **Scratch files go in `tmp/<slug>/` and nowhere else.** Scratch is everything the user did not ask for: lyrics as text, transcripts, spectrograms, downloaded pages, check pictures, logs, helper scripts. Create the folder first and write its path in every command. Never put scratch in `out/`, the repository root, the desktop, the home folder, a system folder or any other place outside this repository. `out/` holds only finished videos, `archive/` and `stills/`. When the song is done, delete your own `tmp/<slug>/`, and only that folder.
 
 ## Rendering
 
@@ -54,7 +55,7 @@ Let the user follow the progress, with the first of these that works:
 Then check the file:
 
 1. Length, size and audio with `ffprobe`.
-2. One frame per second: `ffmpeg -i <video> -vf "fps=1,scale=150:-1,tile=13x4" -frames:v 1 out/check.png`.
+2. One frame per second: `ffmpeg -i <video> -vf "fps=1,scale=150:-1,tile=13x4" -frames:v 1 tmp/<slug>/check.png`.
 3. Still moments: `ffmpeg -i <video> -vf "scale=540:-1,freezedetect=n=0.0003:d=0.2" -an -f null -`. Only the final black may be still.
 
 ### When something is missing
