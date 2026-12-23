@@ -1,5 +1,11 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Img,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { UI_FONT_FAMILY } from "../fonts";
 import { MusicPlayerSceneConfig } from "../types";
 import {
@@ -119,23 +125,35 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
               color: "#FFFFFF",
             }}
           >
-            <div
-              style={{
-                width: 176,
-                height: 176,
-                borderRadius: 20,
-                backgroundColor: config.albumAccentColor ?? "#CC3424",
-                display: "flex",
-                alignItems: "flex-end",
-                padding: 18,
-                boxSizing: "border-box",
-                fontWeight: 700,
-                fontSize: 30,
-                lineHeight: "32px",
-              }}
-            >
-              {config.albumLabelMain}
-            </div>
+            {config.albumCoverSrc ? (
+              <Img
+                src={staticFile(config.albumCoverSrc)}
+                style={{
+                  width: 176,
+                  height: 176,
+                  borderRadius: 20,
+                  objectFit: "cover",
+                }}
+              />
+            ) : (
+              <div
+                style={{
+                  width: 176,
+                  height: 176,
+                  borderRadius: 20,
+                  backgroundColor: config.albumAccentColor ?? "#CC3424",
+                  display: "flex",
+                  alignItems: "flex-end",
+                  padding: 18,
+                  boxSizing: "border-box",
+                  fontWeight: 700,
+                  fontSize: 30,
+                  lineHeight: "32px",
+                }}
+              >
+                {config.albumLabelMain}
+              </div>
+            )}
             <div style={{ fontSize: 46, lineHeight: "60px" }}>
               <div style={{ fontWeight: 700 }}>{config.title}</div>
               <div style={{ color: "rgba(252, 213, 215, 0.6)" }}>

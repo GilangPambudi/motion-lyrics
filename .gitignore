@@ -8,3 +8,5 @@ Thumbs.db
 public/assets/icons/os27/
 referensi.mp4
 public/projects/*/audio.*
+public/projects/*/cover.*
+projects/*/*.jpg

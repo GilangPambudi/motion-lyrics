@@ -13,6 +13,7 @@ Project configuration and motion specification for **"Love Me Not"** by **Ravyn 
 | **Tempo** | ~110 BPM |
 | **Edited Duration** | `35.0s` (`1050` frames @ `30fps`) |
 | **Audio Path** | `public/projects/love-me-not/audio.ogg` |
+| **Album Cover** | `public/projects/love-me-not/cover.jpg` (gitignored; portrait music scene only. Remove `albumCoverSrc` from `data.ts` to use the plain label) |
 | **Audio Tail Fade** | Smooth fade-out from `33.4s` to `35.0s` (`frames 1002–1050`) |
 | **Visual Tail Fade** | Global fade to `#000000` from `34.2s` to `34.85s` (`frames 1026–1046`), holding `#000000` through `35.0s` (`frame 1050`) |
 

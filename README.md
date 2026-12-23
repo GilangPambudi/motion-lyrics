@@ -26,7 +26,7 @@ lyric-video/
 │   ├── assets/
 │   │   └── icons/os27/          # Optional local OS 27 PNG icon pack (gitignored; neutral fallback built in)
 │   └── projects/
-│       └── <song-slug>/         # Audio assets (e.g., audio.ogg or audio.mp3; gitignored, supply your own)
+│       └── <song-slug>/         # Audio and album cover (audio.ogg or audio.mp3, cover.jpg; gitignored, supply your own)
 ├── projects/
 │   ├── registry.ts              # Central Remotion composition registry
 │   └── love-me-not/             # Song project: "Love Me Not" — Ravyn Lenae

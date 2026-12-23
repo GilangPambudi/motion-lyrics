@@ -89,6 +89,7 @@ const LOVE_ME_NOT_BASE: Omit<
       albumLabelTop: "RAVYN LENAE",
       albumLabelMain: "LOVE ME NOT",
       albumAccentColor: "#CC3424",
+      albumCoverSrc: "projects/love-me-not/cover.jpg",
       pastLine: "At the end of the story, you're holdin' me tight",
       activeWords: [
         { text: "I", startSec: 13.2 },

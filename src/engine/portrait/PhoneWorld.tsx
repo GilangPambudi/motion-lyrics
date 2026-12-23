@@ -392,6 +392,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
     [typing, 24, 360, PUSH],
     [typing + 24, typingEnd - typing - 18, QUERY_LEFT + queryWidth * 0.86],
     [alert - 8, 24, 318, REFRAME],
+    [alert + 4, 50, 298, PUSH],
   ]);
   const aimY = path(frame, PHONE_HEIGHT / 2, [
     [1, 15, lineY(0), PUSH],
@@ -412,6 +413,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
     [typing, 24, 1.5, PUSH],
     [typing + 26, 40, 1.95],
     [alert - 8, 24, 1.9, REFRAME],
+    [alert + 4, 50, 2.14, PUSH],
   ]);
   const rotateY = path(frame, 0, [
     [1, 15, 11, PUSH],
@@ -422,6 +424,7 @@ export const PhoneWorld: React.FC<PhoneWorldProps> = ({
     [typing, 24, 7, PUSH],
     [typing + 26, 32, -8],
     [alert - 8, 26, -3, REFRAME],
+    [alert + 4, 50, 9, PUSH],
   ]);
   const rotateX = path(frame, 0, [
     [lineStart(1) - 5, 28, 6],

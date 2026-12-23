@@ -70,6 +70,7 @@ export type MusicPlayerSceneConfig = SceneWindow & {
   albumLabelTop?: string;
   albumLabelMain: string;
   albumAccentColor?: string;
+  albumCoverSrc?: string;
   pastLine: string;
   activeWords: TimedWord[];
   upcomingLines: string[];

@@ -39,8 +39,8 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
   const { scenes } = project;
   const { messages, music, paper, youtube, finale } = anchors(project, fps);
 
-  const phoneExit = messages - 9;
-  const messagesEnter = messages - 3;
+  const phoneExit = messages - 15;
+  const messagesEnter = messages - 10;
   const whip = music - 21;
   const across = ramp(frame, whip, 33, WHIP_ACROSS);
   const youtubeEnter = youtube - 19;
@@ -133,8 +133,8 @@ export const PortraitComposition: React.FC<LyricCompositionProps> = ({
           [3, 14],
           [a.appSwitch - 11, a.appSwitch + 22],
           [a.alert - 6, a.alert + 12],
-          [a.messages - 6, a.messages + 2, 5],
-          [a.messages - 9, a.messages + 14],
+          [a.messages - 12, a.messages - 4, 5],
+          [a.messages - 15, a.messages + 8],
           [a.music - 5, a.music + 3, 4],
           [a.music - 44, a.music + 18],
           [a.paper - 4, a.paper + 2, 4],
