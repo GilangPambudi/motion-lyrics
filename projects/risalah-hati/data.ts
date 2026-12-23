@@ -1,5 +1,13 @@
 import { LyricProjectConfig } from "../../src/engine/types";
 
+const TODAY = new Date()
+  .toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  })
+  .replace(",", "");
+
 export const risalahHatiPortrait: LyricProjectConfig = {
   id: "RisalahHatiPortrait",
   slug: "risalah-hati",
@@ -33,7 +41,7 @@ export const risalahHatiPortrait: LyricProjectConfig = {
       endSec: 6.1,
       transitionOutSec: 5.65,
       statusTime: "23:42",
-      statusDate: "Fri Oct 23",
+      statusDate: TODAY,
       batteryPercent: 64,
       words: [
         { text: "Aku", startSec: 0 },
@@ -48,7 +56,7 @@ export const risalahHatiPortrait: LyricProjectConfig = {
       startSec: 6.1,
       endSec: 14.1,
       statusTime: "23:42",
-      statusDate: "Fri Oct 23",
+      statusDate: TODAY,
       batteryPercent: 64,
       domain: "google.com",
       queryText: "Meski kau tak cinta",

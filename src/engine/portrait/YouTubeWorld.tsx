@@ -127,8 +127,11 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
 
   const slide = path(frame, 1700, [[enterFrame, 62, 0, GLIDE]]);
   const fall = 2350 * ramp(frame, exitFrame, 30, FALL);
+  const queryEnd =
+    PILL_LEFT + 44 + estimateWidth(config.searchQuery, QUERY_SIZE, "ui");
+  const typedAim = Math.max(430, Math.min(600, queryEnd));
   const aimX = path(frame, 430, [
-    [typingStart + 10, typingEnd - typingStart, 600, GLIDE],
+    [typingStart + 10, typingEnd - typingStart, typedAim, GLIDE],
     [pull, 44, 540, SWING],
   ]);
   const aimY = path(frame, pillY, [

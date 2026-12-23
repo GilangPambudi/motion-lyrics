@@ -28,4 +28,6 @@ Word times come from Groq `whisper-large-v3`. It never heard "kepadaku" at 9.1 a
 
 ## Placeholders
 
+The date in Notes is the day of the render.
+
 The player clock (4:20), the comment and the tempo (68 BPM) are made up. The title, length and view count come from the official lyric video as seen on 2026-12-23.
