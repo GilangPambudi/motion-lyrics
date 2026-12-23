@@ -46,7 +46,7 @@ const PILL = { left: 220, top: 356, width: 790, height: 68 };
 const QUERY_LEFT = PILL.left + 66;
 const QUERY_SIZE = 27;
 
-const BANNER = { left: 1400, top: 52, width: 492, height: 104 };
+const BANNER = { left: 1464, top: 50, width: 440, height: 80 };
 
 const DOCK: OS27IconName[] = [
   "finder",
@@ -423,33 +423,23 @@ const Banner: React.FC<{
     style={{
       position: "absolute",
       ...BANNER,
-      borderRadius: 30,
+      borderRadius: 24,
       transform: `translateX(${640 * (1 - ramp(frame, start, 15, SWING))}px)`,
-      backgroundColor: "#3A3A3D",
-      boxShadow: "inset 0 0 0 1.5px rgba(255, 255, 255, 0.14)",
+      backgroundColor: "rgba(44, 44, 47, 0.78)",
+      boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.2)",
       display: "flex",
       alignItems: "center",
-      gap: 18,
-      padding: "0 22px 0 20px",
+      gap: 16,
+      padding: "0 18px",
       boxSizing: "border-box",
       color: "#FFFFFF",
     }}
   >
-    <AppIconTile name="messages" size={62} iconStyle={iconStyle} />
-    <div style={{ flex: 1, fontSize: 24, lineHeight: "32px" }}>
+    <AppIconTile name="messages" size={46} iconStyle={iconStyle} />
+    <div style={{ flex: 1, fontSize: 20, lineHeight: "26px" }}>
       <div style={{ fontWeight: 600 }}>{config.notification.sender}</div>
       <div>{config.notification.message}</div>
     </div>
-    <span
-      style={{
-        alignSelf: "flex-start",
-        marginTop: 22,
-        fontSize: 19,
-        color: "rgba(235, 235, 245, 0.6)",
-      }}
-    >
-      {config.notification.timeLabel}
-    </span>
   </div>
 );
 
@@ -493,8 +483,8 @@ export const DesktopWorld: React.FC<DesktopWorldProps> = ({
   const queryWidth = estimateWidth(google.queryText, QUERY_SIZE, "ui") * 0.94;
   const queryZoom = Math.min(2.5, 1500 / queryWidth);
   const pillY = SAFARI.top + PILL.top + PILL.height / 2;
-  const bannerX = BANNER.left + BANNER.width / 2;
-  const bannerY = BANNER.top + BANNER.height / 2;
+  const cornerX = (zoom: number) => WIDTH + 18 - WIDTH / 2 / zoom;
+  const cornerY = (zoom: number) => HEIGHT / 2 / zoom - 8;
 
   const aimX = path(frame, WIDTH / 2, [
     [1, 15, lineX(0, 0.42), PUSH],
@@ -507,8 +497,8 @@ export const DesktopWorld: React.FC<DesktopWorldProps> = ({
     [spin, 26, WIDTH / 2],
     [typing + 2, 22, queryX + queryWidth * 0.3, PUSH],
     [typing + 24, typingEnd - typing - 18, queryX + queryWidth * 0.56],
-    [alert - 8, 24, bannerX - 60, REFRAME],
-    [alert + 4, hold, bannerX - 90, PUSH],
+    [alert - 8, 24, cornerX(2.3), REFRAME],
+    [alert + 4, hold, cornerX(2.65), PUSH],
   ]);
   const aimY = path(frame, HEIGHT / 2, [
     [1, 15, lineY(0) + 20, PUSH],
@@ -520,7 +510,8 @@ export const DesktopWorld: React.FC<DesktopWorldProps> = ({
     [spin, 26, HEIGHT / 2],
     [typing + 2, 24, pillY - 40, PUSH],
     [typing + 26, 40, pillY],
-    [alert - 8, 24, bannerY + 34, REFRAME],
+    [alert - 8, 24, cornerY(2.3), REFRAME],
+    [alert + 4, hold, cornerY(2.65), PUSH],
   ]);
   const scale = path(frame, 1, [
     [1, 15, lineZoom(0), PUSH],
@@ -569,7 +560,7 @@ export const DesktopWorld: React.FC<DesktopWorldProps> = ({
     rotateX,
     rotateY,
   };
-  const parallax = 0.45;
+  const parallax = 0.45 + 0.55 * ramp(frame, alert - 8, 24, REFRAME);
 
   return (
     <AbsoluteFill

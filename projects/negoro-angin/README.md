@@ -24,7 +24,7 @@ All in `public/projects/negoro-angin/`, gitignored. Supply your own:
 | YouTube | 26.35 | The search types "negoro angin" (not sung), then Ingin melepas from 27.1 |
 | Finale | 30.45 | Rindu / Sayang, held to the end |
 
-The lyrics are the ones supplied with the clip. Groq `whisper-large-v3` misheard the Javanese without them, so it was given the lyrics as a prompt and used only for timing. Word starts were then moved to the vocal onsets seen in a spectrogram. They have not been checked by ear.
+The lyrics are the ones supplied with the clip. Groq `whisper-large-v3` misheard the Javanese without them, so it was given the lyrics as a prompt and used only for timing. Word starts were then moved to the vocal onsets seen in a spectrogram. Master confirmed "Mabur dhuwur" (16.6 to 18.5 s) by ear.
 
 ## Placeholders
 

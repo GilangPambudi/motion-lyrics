@@ -45,6 +45,7 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 6. **Notes date**: the day of the render. *Love Me Not* keeps Oct 23.
 7. **YouTube scene**: real title, length, view count, channel name and channel photo from the artist's official channel. No initials in a circle.
 8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title. Letters pop in like real typing; Master found the fade and rise from the reference odd there.
+9. **macOS notification** (landscape): top-right corner of the screen, right under the menu bar, with the menu bar clock and the screen corner in view so the position is clear. Translucent, icon on the left, no time label.
 
 ## Lyrics and timing
 
@@ -57,8 +58,8 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 | Song | State |
 |---|---|
 | Love Me Not, portrait | Approved. v5 has the red gradient, wallpaper, channel photo, moving camera and plain typing |
-| Love Me Not, landscape | Rebuilt on the current engine. Draft waits for Master's opinion; no 1080p yet |
+| Love Me Not, landscape | Rebuilt on the current engine. Master's note on the draft, the notification position, is fixed in code but not rendered; no 1080p yet |
 | Risalah Hati, portrait | v4 with gradient and wallpaper. Plain typing in the YouTube search comes with the next render |
-| Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Word timing not yet confirmed by ear, "Mabur dhuwur" (16.6 to 18.5 s) least certain |
+| Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Master confirmed "Mabur dhuwur" (16.6 to 18.5 s) by ear |
 
 The first engine (`src/engine/LyricComposition.tsx`, `src/engine/scenes/`) is no longer registered. Ask Master before deleting it.
