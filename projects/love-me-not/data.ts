@@ -16,6 +16,7 @@ const LOVE_ME_NOT_BASE: Omit<
   audioFadeOutEndSec: 35.0,
   watermark: undefined,
   portraitTheme: {
+    sway: 0.35,
     wallpaper: ["#BE6456", "#B31B1E", "#541F20", "#140403"],
     wallpaperGradient: true,
     phoneWallpaperSrc: "assets/wallpapers/ios27/pink.png",
