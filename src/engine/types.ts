@@ -137,6 +137,7 @@ export type PortraitTheme = {
   artistText: string;
   finaleText: string;
   wallpaper: [base: string, upper: string, middle: string, lower: string];
+  wallpaperGradient: boolean;
   video: string;
   avatar: string;
 };

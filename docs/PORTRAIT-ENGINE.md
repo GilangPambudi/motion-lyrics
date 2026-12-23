@@ -31,7 +31,7 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 
 ## Theme per song
 
-`portraitTheme` in `data.ts` overrides any value in `theme.ts`: backdrops, lyric colours, phone wallpaper, video background and avatar colour. Sample the colours from the album cover.
+`portraitTheme` in `data.ts` overrides any value in `theme.ts`: backdrops, lyric colours, phone wallpaper, video background and avatar colour. Sample the colours from the album cover. `wallpaperGradient` blends each wallpaper colour into the next; it is off by default.
 
 `sway` (0 to 1) adds a slow continuous drift to the phone, message, music and YouTube cameras and a slow pull-out to the finale. Use it for slow songs, where long notes would leave the camera still. The default is 0, as in *Love Me Not*.
 

@@ -9,6 +9,7 @@ export const DEFAULT_THEME: PortraitTheme = {
   artistText: "rgba(252, 213, 215, 0.6)",
   finaleText: "#EBEBEB",
   wallpaper: ["#5A4E47", "#4B413E", "#9B8C7F", "#282120"],
+  wallpaperGradient: false,
   video:
     "linear-gradient(180deg, #2967BF 0%, #4F91E2 50%, #73A3DC 65%, #9FAFC4 75%, #DABAA3 88%, #BE6456 100%)",
   avatar: "#B31B1E",
