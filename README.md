@@ -15,6 +15,7 @@ The visual language escalates through seven synchronized digital-to-analog scene
 
 ```text
 lyric-video/
+├── .claude/skills/lyric-video/  # /lyric-video: new song from a clip and its lyrics
 ├── docs/                        # Modular handoff & architecture documentation
 │   ├── README.md                # Reading order index & locked guardrails
 │   ├── ARCHITECTURE.md          # Engine map, CameraRig math, prop contracts, determinism
@@ -64,7 +65,9 @@ Start with [`docs/README.md`](docs/README.md) for a modular engineering and moti
 
 ## Adding a New Song
 
-Follow the multi-project workflow documented in [`skills/os-kinetic-lyric/SKILL.md`](skills/os-kinetic-lyric/SKILL.md):
+In Claude Code, attach the song clip and type `/lyric-video` followed by the lyrics. The skill in [`.claude/skills/lyric-video/SKILL.md`](.claude/skills/lyric-video/SKILL.md) asks for the orientation, finds the cover and channel photo, times the words and builds the project.
+
+To do it by hand, follow the multi-project workflow documented in [`skills/os-kinetic-lyric/SKILL.md`](skills/os-kinetic-lyric/SKILL.md):
 
 1. **Confirm Target Platform First**:
    - Decide (or ask the user) whether to build **Portrait 9:16 (iOS)**, **Landscape 16:9 (macOS/iPadOS)**, or **Both**.
