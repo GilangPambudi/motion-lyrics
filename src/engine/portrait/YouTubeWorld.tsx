@@ -72,7 +72,6 @@ export const SearchText: React.FC<{
     estimateWidth(text.slice(0, whole), size, "ui") +
     estimateWidth(text.slice(whole, whole + 1), size, "ui") * (typed - whole);
   const scroll = Math.max(0, width * 0.94 - room);
-  let index = 0;
   return (
     <div
       style={{
@@ -86,33 +85,11 @@ export const SearchText: React.FC<{
         transform: `translateX(${-scroll}px)`,
       }}
     >
-      {text.split(" ").map((word, w) => {
-        const first = index;
-        index += word.length + 1;
-        return (
-          <span
-            key={w}
-            style={{
-              display: "inline-block",
-              whiteSpace: "pre",
-              opacity: ramp(frame, start + first * step - 6, 14),
-            }}
-          >
-            {Array.from(word + " ").map((char, i) => (
-              <span
-                key={i}
-                style={{
-                  display: "inline-block",
-                  whiteSpace: "pre",
-                  transform: `translateY(${0.23 * (1 - ramp(frame, start + (first + i) * step, 3))}em)`,
-                }}
-              >
-                {char}
-              </span>
-            ))}
-          </span>
-        );
-      })}
+      {Array.from(text).map((char, i) => (
+        <span key={i} style={{ opacity: frame >= start + i * step ? 1 : 0 }}>
+          {char}
+        </span>
+      ))}
     </div>
   );
 };

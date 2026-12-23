@@ -19,7 +19,7 @@ In landscape the spin is timed from `google.typingStartSec`, so `notes.transitio
 1. **Moves overlap.** Position, scale, yaw and pitch are separate tracks with their own start frames. A new move starts before the old one ends.
 2. **No springs and no expo-out starts.** Curves have a real ease-in and a long tail. They live in `motion.ts`.
 3. **Tilt is perspective.** Use `rotateY` and `rotateX` with a strong lens (760 to 1300 px), not `rotateZ`. The yaw changes side between moves.
-4. **Words are invisible until sung.** They fade in linearly. Only music words rise and only search letters lift.
+4. **Words are invisible until sung.** They fade in linearly. Only music words rise. Letters in the YouTube search field appear at once, one by one, like real typing.
 5. **Blur is a half-frame shutter.** `ShutterBlur` averages sub-frame copies of the whole picture, so fast objects smear and still ones stay sharp. It is on only in the ranges listed in `PortraitComposition`; depth 3 is 8 copies, 4 is 16, 5 is 32. More copies mean slower renders.
 6. **Everything must accept fractional frames.** `ShutterBlur` asks for times between frames, so never round `useCurrentFrame()`.
 

@@ -44,7 +44,7 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 5. **Fonts**: Inter for UI, Bebas Neue for paper and finale, Nothing You Could Do for the YouTube lyrics.
 6. **Notes date**: the day of the render. *Love Me Not* keeps Oct 23.
 7. **YouTube scene**: real title, length, view count, channel name and channel photo from the artist's official channel. No initials in a circle.
-8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title.
+8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title. Letters pop in like real typing; Master found the fade and rise from the reference odd there.
 
 ## Lyrics and timing
 
