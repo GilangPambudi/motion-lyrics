@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+.remotion/
+*.log
+.DS_Store
+Thumbs.db
+public/assets/icons/os27/
+referensi.mp4
+public/projects/*/audio.*

@@ -1,0 +1,32 @@
+{
+  "name": "lyric-video",
+  "version": "1.0.0",
+  "description": "Reusable Remotion multi-UI kinetic typography lyric video engine, skill, and song projects",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "studio": "remotion studio src/index.ts",
+    "render:love-me-not:portrait": "remotion render src/index.ts LoveMeNotPortrait out/love-me-not-ios-portrait.mp4 --concurrency=1",
+    "render:love-me-not:landscape": "remotion render src/index.ts LoveMeNotLandscape out/love-me-not-macos-landscape.mp4 --concurrency=1",
+    "render:love-me-not:portrait:draft": "remotion render src/index.ts LoveMeNotPortrait out/love-me-not-ios-portrait-draft.mp4 --scale=0.5 --concurrency=1 --crf=28",
+    "render:love-me-not:landscape:draft": "remotion render src/index.ts LoveMeNotLandscape out/love-me-not-macos-landscape-draft.mp4 --scale=0.5 --concurrency=1 --crf=28",
+    "still:love-me-not": "remotion still src/index.ts LoveMeNotPortrait out/love-me-not-still.png --concurrency=1"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/react": "^18.3.12",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  }
+}

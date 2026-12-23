@@ -1,0 +1,132 @@
+# lyric-video
+
+Reusable Remotion v4 multi-UI kinetic lyric video engine, agent skill specification, and multi-song project workspace with a **Dual-Platform Architecture**.
+
+The visual language escalates through seven synchronized digital-to-analog scenes—**Notes -> Google Search + Push Notification -> OLED iMessage -> Streaming Music Player -> 3D Ruled Notebook Paper -> 2026 YouTube Glass-Pill Search-to-Player -> Kinetic Typography Finale**—at `30fps` across two native **iOS 27 / macOS 27 Liquid Glass** OS targets:
+
+- **Portrait 9:16 (`1080x1920`, `platform: "ios"`)**: Authentic **iOS 27 Liquid Glass** UI (`Inter` UI font closest to SF Pro, borderless solid-pill iOS 27 battery & 3-piece Wi-Fi status bar, centered Dynamic Island, sculptural satin ribbon wallpaper, Chromium SVG Snell's-law edge-refraction `<LiquidGlassSurface>`, configurable `iconStyle: "os27" | "neutral"`, System Liquid Glass notification, compact floating Safari bar, floating smoked-glass Notes/Messages/Music controls, 2026 YouTube Glass-Pill Player, bottom Home Indicator, NO macOS traffic lights).
+- **Landscape 16:9 (`1920x1080`, `platform: "macos"`)**: Authentic **macOS 27 Liquid Glass** desktop UI (transparent macOS 27 top menu bar switching dynamically between `Notes` and `Safari` with borderless battery, 3-piece Wi-Fi, Spotlight, Control Center outline+fill glyph, and tabular-nums clock; sculptural satin ribbon wallpaper; floating Liquid Glass windows & 15-icon dock; top-right System Liquid Glass notification toast; 2026 YouTube Glass-Pill Player).
+
+> **Pre-Build & Pre-Render Platform Gate:** Always confirm before building or rendering whether the target is **Portrait 9:16 (iOS)**, **Landscape 16:9 (macOS/iPadOS)**, or **Both**.
+
+---
+
+## Repository Structure
+
+```text
+lyric-video/
+├── docs/                        # Modular handoff & architecture documentation
+│   ├── README.md                # Reading order index & locked guardrails
+│   ├── ARCHITECTURE.md          # Engine map, CameraRig math, prop contracts, determinism
+│   ├── MOTION-AND-HIGHLIGHTS.md # 30 FPS forensic camera-vs-object & 6 highlight systems
+│   ├── UI-AND-DESIGN-TOKENS.md  # iOS 27 / macOS 27 Liquid Glass, fonts, status bar, YouTube
+│   └── WORKFLOW-AND-GOTCHAS.md  # Low-resource protocol, adding songs, resolved gotchas, status
+├── public/
+│   ├── assets/
+│   │   └── icons/os27/          # Optional local OS 27 PNG icon pack (gitignored; neutral fallback built in)
+│   └── projects/
+│       └── <song-slug>/         # Audio assets (e.g., audio.ogg or audio.mp3; gitignored, supply your own)
+├── projects/
+│   ├── registry.ts              # Central Remotion composition registry
+│   └── love-me-not/             # Song project: "Love Me Not" — Ravyn Lenae
+│       ├── README.md            # Song metadata, audio trim notes, composition IDs
+│       ├── storyboard.md        # Frame-accurate 7-scene storyboard (0–1050)
+│       └── data.ts              # Typed lyric timings, UI copy, and scene cues
+├── skills/
+│   └── os-kinetic-lyric/
+│       └── SKILL.md             # Full motion design, palette, easing, and sync spec
+├── src/
+│   ├── engine/                  # Reusable 7-scene Remotion + CSS 3D components
+│   ├── Root.tsx                 # Registers compositions from projects/registry.ts
+│   └── index.ts                 # Remotion entry point
+├── eslint.config.mjs            # Flat ESLint 9 config (TS + React Hooks)
+├── remotion.config.ts           # JPEG frame format, H.264 codec, concurrency=1
+├── tsconfig.json                # Strict TypeScript config with @engine/@projects paths
+└── package.json                 # Dependencies & scripts
+```
+
+Start with [`docs/README.md`](docs/README.md) for a modular engineering and motion-design breakdown of the repository.
+
+---
+
+## Installed Projects
+
+| Slug | Song & Artist | Aspect Ratio & Platform | Resolution | Duration | FPS | Composition ID |
+|---|---|---|---|---|---|---|
+| `love-me-not` | Love Me Not — Ravyn Lenae | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `35.0s` (`1050` frames) | `30` | `LoveMeNotPortrait` |
+| `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "macos"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotLandscape` |
+
+---
+
+## Adding a New Song
+
+Follow the multi-project workflow documented in [`skills/os-kinetic-lyric/SKILL.md`](skills/os-kinetic-lyric/SKILL.md):
+
+1. **Confirm Target Platform First**:
+   - Decide (or ask the user) whether to build **Portrait 9:16 (iOS)**, **Landscape 16:9 (macOS/iPadOS)**, or **Both**.
+2. **Add Audio Asset**:
+   - Place the song clip at `public/projects/<song-slug>/audio.ogg` (or `.mp3`/`.wav`, referenced via `staticFile("projects/<song-slug>/audio.ogg")`).
+3. **Create Project Folder**:
+   - Create `projects/<song-slug>/README.md` with track metadata, BPM, exact duration, fade-out window, confirmed platform/aspect ratio(s), and composition ID(s).
+   - Create `projects/<song-slug>/storyboard.md` mapping all lyric lines across the 7 scenes with exact seconds, frame numbers (`30fps`), word/phrase timestamps, transition overlaps, and dual-platform summary.
+   - Create `projects/<song-slug>/data.ts` exporting typed `LyricProjectConfig` configs (setting `platform: "ios"` for Portrait 9:16 and/or `platform: "macos"` for Landscape 16:9).
+4. **Verify Sung Lyrics Against Audio**:
+   - Listen to the exact trimmed audio clip and confirm every sung word, omission of un-sung ad-libs, downbeat transitions, and tail fade timing before finalizing `data.ts`.
+5. **Register the Compositions**:
+   - Import the Portrait (iOS) and/or Landscape (macOS) `LyricProjectConfig` exports in `projects/registry.ts` and add them to `SONG_PROJECTS` so `src/Root.tsx` exposes each `<Composition />`.
+
+---
+
+## Credits & References
+
+- Optical Liquid Glass Snell's-law SVG edge-refraction approach (`src/engine/LiquidGlassSurface.tsx` and `src/engine/liquidGlass.ts`) adapted from [`subh05sus/apple-glass-skill`](https://github.com/subh05sus/apple-glass-skill) (MIT License).
+- Apple UI sizing, menu bar hierarchy, and dark-glass audit checklist informed by [`roshanjm/apple-hig-skill`](https://github.com/roshanjm/apple-hig-skill) (MIT License).
+- Optional local OS 27 system icon PNGs (`public/assets/icons/os27/`, excluded via `.gitignore`) can be toggled against built-in neutral vector icons via `iconStyle: "os27" | "neutral"`.
+
+---
+
+## Verification & Low-Resource Rendering
+
+All configuration defaults (`remotion.config.ts`) cap rendering to `--concurrency=1` and H.264/JPEG intermediates to stay gentle on CPU and memory.
+
+### 1. Typecheck & Lint (Run Before Rendering)
+
+```bash
+npm run typecheck
+npm run lint
+```
+
+### 2. Fast Draft Renders (`50%` Scale, `--concurrency=1`, `--crf=28`)
+
+Portrait 9:16 (iOS) draft (`out/love-me-not-ios-portrait-draft.mp4`):
+
+```bash
+npm run render:love-me-not:portrait:draft
+```
+
+Landscape 16:9 (macOS/iPadOS) draft (`out/love-me-not-macos-landscape-draft.mp4`):
+
+```bash
+npm run render:love-me-not:landscape:draft
+```
+
+### 3. Full-Resolution Renders (`30fps`, `--concurrency=1`)
+
+Portrait 9:16 (iOS, `1080x1920` -> `out/love-me-not-ios-portrait.mp4`):
+
+```bash
+npm run render:love-me-not:portrait
+```
+
+Landscape 16:9 (macOS/iPadOS, `1920x1080` -> `out/love-me-not-macos-landscape.mp4`):
+
+```bash
+npm run render:love-me-not:landscape
+```
+
+### 4. Still Preview & Interactive Remotion Studio (Optional)
+
+```bash
+npm run still:love-me-not
+npm run studio
+```
