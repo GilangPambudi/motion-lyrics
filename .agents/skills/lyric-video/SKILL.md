@@ -9,7 +9,7 @@ These steps are for any agent on any system. The user gives an audio clip (about
 
 Read `AGENTS.md` first. It says how several agents share this repo and which look has been approved.
 
-You need Node.js 20 or newer, `ffmpeg` and `ffprobe` on the PATH, and `npm install` done once. Run every command from the repository root.
+You need Node.js 20 or newer, `ffmpeg` and `ffprobe` on the PATH, and `npm install` done once. Run every command from the repository root. Check these before you start. If one is missing, or any later step cannot run on this computer, use the table under When something is missing in `AGENTS.md`.
 
 ## 1. Ask first
 

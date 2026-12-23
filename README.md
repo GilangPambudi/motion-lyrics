@@ -33,7 +33,12 @@ You need Node.js 20 or newer, `ffmpeg`, a Groq API key, and any AI agent that ca
 3. Open your agent in the folder and give it a clip of 30 to 45 seconds and the lyrics:
    - **Claude Code**: type `/lyric-video` followed by the lyrics and the path of the clip.
    - **Any other agent**: "Read `AGENTS.md`, then follow `.agents/skills/lyric-video/SKILL.md` for this clip: `<path>`. Lyrics: ..."
-4. Answer its questions, then check the timing by ear. Agents cannot hear the song.
+4. Answer its questions. The agent finds the cover and channel photo, times the words, builds the video and renders it to `out/`.
+5. Check the timing by ear. Agents cannot hear the song.
+
+It should run on Windows, macOS and Linux, but only Windows has been tested. The first picture or render downloads a browser of about 130 MB, once. Without a Groq key, the agent asks you for the start second of each line. Other fallbacks are listed under When something is missing in [`AGENTS.md`](AGENTS.md).
+
+For an example to follow, see [`projects/astaga-bercanda/`](projects/astaga-bercanda/): its README shows which lyric goes in which scene, and `data.ts` holds every word time.
 
 Several agents can work here together. The rules are under Working together in [`AGENTS.md`](AGENTS.md).
 

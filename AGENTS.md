@@ -42,7 +42,13 @@ On any computer, from the repository root:
 npx remotion render src/index.ts <CompositionId> out/<slug>-portrait-1080p-v<n>.mp4 --concurrency=1
 ```
 
-Raise `--concurrency` when the computer has room for it. Landscape files use `-landscape-` in the name.
+Raise `--concurrency` when the computer has room for it. Landscape files use `-landscape-` in the name. The first still or render on a new computer downloads a browser of about 130 MB, once.
+
+Let the user follow the progress, with the first of these that works:
+
+1. A visible terminal tab, if your harness can open one.
+2. A background command of your own. Read its output now and then and tell the user how far it is.
+3. The user runs the command in their own terminal and tells you when it is done.
 
 Then check the file:
 
@@ -50,9 +56,24 @@ Then check the file:
 2. One frame per second: `ffmpeg -i <video> -vf "fps=1,scale=150:-1,tile=13x4" -frames:v 1 out/check.png`.
 3. Still moments: `ffmpeg -i <video> -vf "scale=540:-1,freezedetect=n=0.0003:d=0.2" -an -f null -`. Only the final black may be still.
 
+### When something is missing
+
+Never assume Master's PC. Paths such as `D:\Github`, Orca, Windows and PowerShell exist only there. Check what the computer has, use the fallback, and tell the user which one you used.
+
+| Missing | Do this instead |
+|---|---|
+| Orca | Nothing is lost. Follow the progress list above |
+| `ffmpeg` | Ask to install it: `winget install Gyan.FFmpeg` (Windows), `brew install ffmpeg` (macOS), or the package manager on Linux |
+| Groq key, or Groq is down | Ask for the start second of each line and spread the words between them |
+| Access to iTunes or YouTube | Ask the user for the cover, the channel photo and the video details |
+| A way to view images | Ask the user to look at the contact sheet |
+| A question tool | Ask in plain text, with numbered options |
+| Room to render (weak computer, cloud limits) | `--concurrency=1`, or add `--scale=0.5` for a draft. Otherwise push the code and let another computer render, with the media files copied by hand |
+| Push access | Leave the work on a local branch and give the user a patch from `git format-patch origin/main` |
+
 ### On Master's PC
 
-Show the progress live in a new Orca tab, not in a separate terminal window. From Git Bash:
+Only on the computer where this repo is `D:\Github\motion-lyrics` and `orca` is on the PATH. Show the progress live in a new Orca tab, not in a separate terminal window. From Git Bash:
 
 ```bash
 orca terminal create --worktree active --title "Render lyric video" --json \

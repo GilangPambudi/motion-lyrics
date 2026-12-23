@@ -2,7 +2,9 @@
 
 ## 1. Hardware & Resource Protocol
 
-Target machine: Intel `i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11.
+This section is about Master's PC only. On any other computer follow Rendering in [`../AGENTS.md`](../AGENTS.md). For new songs, [`../.agents/skills/lyric-video/SKILL.md`](../.agents/skills/lyric-video/SKILL.md) replaces section 2.
+
+Master's PC: Intel `i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11.
 
 1. **Concurrency**: `remotion.config.ts` defaults to `Config.setConcurrency(1)`, `codec: "h264"`, `imageFormat: "jpeg"`. Use `--concurrency=3` when Master is not gaming; see Rendering in [`../AGENTS.md`](../AGENTS.md).
 2. **Note on `remotion still`**: Do NOT pass `--concurrency=1` to `npx remotion still` (Remotion v4 warns it is an unknown flag on `still` and will error in v5). Use `--scale=0.5 --log=error` for fast sequential visual audits.
