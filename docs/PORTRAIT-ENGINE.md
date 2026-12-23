@@ -44,7 +44,7 @@ In landscape the spin is timed from `google.typingStartSec`, so `notes.transitio
 
 ## Theme per song
 
-`portraitTheme` in `data.ts` overrides any value in `theme.ts`: backdrops, lyric colours, phone wallpaper, video background and avatar colour. Sample the colours from the album cover. `wallpaperGradient` blends each wallpaper colour into the next; it is off by default.
+`portraitTheme` in `data.ts` overrides any value in `theme.ts`: backdrops, lyric colours, phone wallpaper, video background and avatar colour. Sample the colours from the album cover. `wallpaperGradient` replaces the waves with one smooth diagonal gradient through the four wallpaper colours, so list them from light to dark; it is off by default.
 
 `sway` (0 to 1) adds a slow continuous drift to the phone, message, music and YouTube cameras and a slow pull-out to the finale. Use it for slow songs, where long notes would leave the camera still. The default is 0, as in *Love Me Not*.
 

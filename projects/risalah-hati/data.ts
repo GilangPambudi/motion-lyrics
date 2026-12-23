@@ -30,7 +30,7 @@ export const risalahHatiPortrait: LyricProjectConfig = {
     mutedLyric: "#8F8D68",
     artistText: "rgba(200, 192, 152, 0.7)",
     finaleText: "#E4DDBE",
-    wallpaper: ["#72734D", "#45452B", "#897E53", "#1D1E0C"],
+    wallpaper: ["#C8C098", "#A59B70", "#72734D", "#1D1E0C"],
     wallpaperGradient: true,
     video:
       "linear-gradient(180deg, #232311 0%, #45452B 45%, #6F704A 75%, #A59B70 100%)",

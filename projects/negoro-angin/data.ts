@@ -30,7 +30,7 @@ export const negoroAnginPortrait: LyricProjectConfig = {
     mutedLyric: "#97936A",
     artistText: "rgba(247, 228, 189, 0.7)",
     finaleText: "#F7E4BD",
-    wallpaper: ["#97936A", "#5E5341", "#AD8E71", "#221D18"],
+    wallpaper: ["#F7E4BD", "#B8AD84", "#97936A", "#45452B"],
     wallpaperGradient: true,
     video:
       "linear-gradient(180deg, #221D18 0%, #5E5341 45%, #97936A 78%, #B8AD84 100%)",

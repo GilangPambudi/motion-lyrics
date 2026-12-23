@@ -61,9 +61,16 @@ export const Stroke: React.FC<{ d: string; size?: number; color?: string }> = ({
 
 export const Wallpaper: React.FC = () => {
   const { wallpaper, wallpaperGradient } = useTheme();
-  const [base, upper, middle, lower] = wallpaper.map((color, i) =>
-    wallpaperGradient && i < 3 ? `url(#wallpaper-${i})` : color
-  );
+  const [base, upper, middle, lower] = wallpaper;
+  if (wallpaperGradient) {
+    return (
+      <AbsoluteFill
+        style={{
+          background: `linear-gradient(160deg, ${base} 12%, ${upper} 36%, ${middle} 60%, ${lower} 88%)`,
+        }}
+      />
+    );
+  }
   return (
     <svg
       width="100%"
@@ -72,21 +79,6 @@ export const Wallpaper: React.FC = () => {
       preserveAspectRatio="none"
       style={{ position: "absolute", inset: 0 }}
     >
-      <defs>
-        {wallpaper.slice(0, 3).map((color, i) => (
-          <linearGradient
-            key={i}
-            id={`wallpaper-${i}`}
-            x1="0"
-            y1="0"
-            x2="0.25"
-            y2={i === 0 ? 0.35 : 0.55}
-          >
-            <stop offset="0" stopColor={color} />
-            <stop offset="1" stopColor={wallpaper[i + 1]} />
-          </linearGradient>
-        ))}
-      </defs>
       <rect width="1080" height="2340" fill={base} />
       <path d="M0 520C300 260 700 900 1080 560V2340H0Z" fill={upper} />
       <path d="M0 1120C360 820 640 1480 1080 1090V2340H0Z" fill={middle} />
