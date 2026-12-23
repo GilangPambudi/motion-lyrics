@@ -18,7 +18,7 @@ The other files in `docs/` and `skills/os-kinetic-lyric/` describe the first eng
 3. Commit and push to `main` without confirming the message. Conventional Commits, no AI attribution. Update the READMEs in the same commit.
 4. Ask before rendering a video. Stills and short test ranges at reduced size are fine.
 5. Audio, covers, channel photos, wallpapers, icons, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key.
-6. Never delete or overwrite an earlier render: give the new file the next `-v<n>`.
+6. Never delete or overwrite an earlier render: give the new file the next `-v<n>`. Once it is checked, move the older version to `out/archive/`, so `out/` holds only the latest of each song and format.
 
 ## Rendering
 
@@ -56,9 +56,9 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 
 | Song | State |
 |---|---|
-| Love Me Not, portrait | Approved. Rendered again as v4 for the red gradient, wallpaper, channel photo and moving camera |
+| Love Me Not, portrait | Approved. v5 has the red gradient, wallpaper, channel photo, moving camera and plain typing |
 | Love Me Not, landscape | Rebuilt on the current engine. Draft waits for Master's opinion; no 1080p yet |
-| Risalah Hati, portrait | v4 with gradient and wallpaper |
-| Negoro Angin, portrait | v3 with gradient and wallpaper. Word timing not yet confirmed by ear, "Mabur dhuwur" (16.6 to 18.5 s) least certain |
+| Risalah Hati, portrait | v4 with gradient and wallpaper. Plain typing in the YouTube search comes with the next render |
+| Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Word timing not yet confirmed by ear, "Mabur dhuwur" (16.6 to 18.5 s) least certain |
 
 The first engine (`src/engine/LyricComposition.tsx`, `src/engine/scenes/`) is no longer registered. Ask Master before deleting it.
