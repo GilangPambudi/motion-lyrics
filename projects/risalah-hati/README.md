@@ -17,14 +17,14 @@ All in `public/projects/risalah-hati/`, gitignored. Supply your own:
 | Scene | Start | Lyric |
 |---|---|---|
 | Notes | 0.0 | Aku bisa membuatmu / jatuh cinta / kepadaku |
-| Google and notification | 6.1 | Meski kau tak cinta / kepadaku |
+| Google and notification | 6.1 | Meski kau tak / cinta |
 | iMessage | 14.1 | aku bisa membuatmu / jatuh cinta / kepadaku |
-| Music | 20.3 | Meski kau tak cinta / kepadaku |
+| Music | 20.3 | Meski kau tak / cinta |
 | Paper | 27.6 | Beri / sedikit / waktu |
-| YouTube | 30.2 | Biar / cinta datang |
+| YouTube | 30.95 | The search types "risalah hati" (not sung) over the long "waktu", then Biar cinta datang from 31.7 |
 | Finale | 33.7 | Karena telah / terbiasa |
 
-Word times come from Groq `whisper-large-v3`. It never heard "kepadaku" at 9.1 and 24.5, so those two are estimates from the spectrogram.
+Word times come from Groq `whisper-large-v3`. Two corrections by ear and spectrogram: lines 2 and 4 end on a long "cinta" with no "kepadaku", and "Biar" starts at 31.7, not 30.3.
 
 ## Placeholders
 

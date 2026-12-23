@@ -59,14 +59,14 @@ export const risalahHatiPortrait: LyricProjectConfig = {
       statusDate: TODAY,
       batteryPercent: 64,
       domain: "google.com",
-      queryText: "Meski kau tak cinta",
+      queryText: "Meski kau tak",
       typingStartSec: 6.1,
-      typingEndSec: 8.8,
+      typingEndSec: 8.1,
       notification: {
         sender: "???",
-        message: "kepadaku",
+        message: "cinta",
         timeLabel: "now",
-        appearSec: 9.1,
+        appearSec: 8.1,
       },
     },
     imessage: {
@@ -105,8 +105,7 @@ export const risalahHatiPortrait: LyricProjectConfig = {
         { text: "Meski", startSec: 20.35 },
         { text: "kau", startSec: 21.32 },
         { text: "tak", startSec: 21.88 },
-        { text: "cinta", startSec: 22.32 },
-        { text: "kepadaku", startSec: 24.5, lineBreakBefore: true },
+        { text: "cinta", startSec: 22.32, lineBreakBefore: true },
       ],
       upcomingLines: [
         "Beri sedikit waktu",
@@ -116,8 +115,8 @@ export const risalahHatiPortrait: LyricProjectConfig = {
     },
     notebook: {
       startSec: 27.6,
-      endSec: 30.3,
-      transitionOutSec: 30,
+      endSec: 31.1,
+      transitionOutSec: 30.75,
       accentColor: "#45452B",
       phrases: [
         {
@@ -138,12 +137,12 @@ export const risalahHatiPortrait: LyricProjectConfig = {
       ],
     },
     youtube: {
-      startSec: 30.2,
+      startSec: 30.95,
       endSec: 33.74,
-      searchQuery: "Biar",
-      typingStartSec: 30.35,
-      typingEndSec: 30.9,
-      zoomOutStartSec: 31.4,
+      searchQuery: "risalah hati",
+      typingStartSec: 30.8,
+      typingEndSec: 31.35,
+      zoomOutStartSec: 31.45,
       videoTitle: "Yura Yunita, Dewa 19 - Risalah Hati (Official Lyric Video)",
       channelName: "YURA YUNITA",
       channelInitials: "YY",
@@ -151,7 +150,7 @@ export const risalahHatiPortrait: LyricProjectConfig = {
       viewsLabel: "10 jt x ditonton",
       comment: "Versi orkestranya bikin merinding.",
       timestampDisplay: "4:20 / 5:39",
-      subtitles: [{ text: "cinta datang", startSec: 32.08, endSec: 33.4 }],
+      subtitles: [{ text: "Biar cinta datang", startSec: 31.7, endSec: 33.4 }],
     },
     finale: {
       startSec: 33.74,
