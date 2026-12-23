@@ -35,22 +35,29 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
   shiftX,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width: frameWidth, height: frameHeight } = useVideoConfig();
+  const wide = frameWidth > frameHeight;
+  const inputLeft = wide ? -520 : 40;
 
   const bubbles = config.bubbles.map((bubble, i) => {
     const width =
       estimateWidth(bubble.text, FONT_SIZE, "ui") * 0.94 + PADDING * 2;
+    const zoom = Math.min(1.62, (wide ? 1300 : 950) / width);
+    const lookLeft = wide
+      ? Math.max(0, Math.min(190, (1500 / zoom - width) / 2))
+      : 0;
     return {
       ...bubble,
       birth: bubble.appearSec * fps,
       width,
-      center: RIGHT_EDGE - width / 2,
-      zoom: Math.min(1.62, 950 / width),
+      center: RIGHT_EDGE - width / 2 - lookLeft,
+      zoom,
       lead: i === 0 ? 0 : width > 900 ? 10 : 2,
     };
   });
   const first = bubbles[0];
   const rest = bubbles.slice(1);
+  const lastBubble = bubbles[bubbles.length - 1];
   const finalPush = exitFrame - 26;
 
   const listY = path(
@@ -71,7 +78,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       bubble.zoom,
       bubble.lead > 2 ? PULL_BACK : LIST_RISE,
     ]),
-    [finalPush, 20, bubbles[bubbles.length - 1].zoom * 1.55, PUSH],
+    [finalPush, 20, lastBubble.zoom * (wide ? 1.12 : 1.55), PUSH],
   ]);
   const aimX = path(frame, first.center - 90, [
     [enterFrame + 12, 28, first.center, SWING],
@@ -81,7 +88,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       bubble.center,
       bubble.lead > 2 ? PULL_BACK : LIST_RISE,
     ]),
-    [finalPush, 22, RIGHT_EDGE - 250, PUSH],
+    [finalPush, 22, wide ? lastBubble.center + 30 : RIGHT_EDGE - 250, PUSH],
   ]);
   const rotateY = path(frame, -8, [
     [enterFrame + 12, 28, -12, SWING],
@@ -102,8 +109,8 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
   return (
     <Stage
       perspective={1300}
-      screenX={540 + shiftX}
-      screenY={1010 + entry}
+      screenX={frameWidth / 2 + shiftX}
+      screenY={(wide ? 560 : 1010) + entry}
       aimX={aimX}
       aimY={-20}
       scale={scale}
@@ -123,9 +130,9 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 0,
+          left: inputLeft - 40,
           top: listY - 250,
-          width: 1080,
+          width: 1120 - inputLeft,
           textAlign: "center",
           fontFamily: UI_FONT_FAMILY,
           fontSize: 34,
@@ -214,7 +221,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 40,
+          left: inputLeft,
           top: 128,
           width: 120,
           height: 120,
@@ -234,9 +241,9 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 184,
+          left: inputLeft + 144,
           top: 128,
-          width: 856,
+          width: 896 - inputLeft,
           height: 120,
           borderRadius: 60,
           backgroundColor: "#1C1C1E",

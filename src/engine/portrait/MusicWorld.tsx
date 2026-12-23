@@ -42,8 +42,9 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
   backdrop,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const theme = useTheme();
+  const wide = width > height;
 
   const start = config.startSec * fps;
   const cut = config.endSec * fps;
@@ -66,13 +67,18 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
     const travel: Move = [
       begin + (i === 0 ? 8 : 4),
       Math.max(12, end - begin - (i === 0 ? 10 : 2)),
-      LEFT + lineWidth(i) * 0.7,
+      LEFT + lineWidth(i) * (wide ? 0.6 : 0.7),
       TRUCK,
     ];
-    return i === 0 ? [travel] : [[begin - 9, 16, LEFT + 210, SWING], travel];
+    return i === 0
+      ? [travel]
+      : [[begin - 9, 16, LEFT + (wide ? 320 : 210), SWING], travel];
   });
 
-  const aimX = path(frame, 470, [[start + 2, 18, 330, DOLLY], ...lineMoves]);
+  const aimX = path(frame, wide ? 620 : 470, [
+    [start + 2, 18, wide ? 430 : 330, DOLLY],
+    ...lineMoves,
+  ]);
   const aimY = path(frame, 480, [
     [start + 2, 20, activeY(0), DOLLY],
     ...active.slice(1).map((line, i): Move => [
@@ -107,8 +113,8 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
       <AbsoluteFill style={{ transform: `rotate(${roll}deg)`, overflow: "visible" }}>
         <Stage
           perspective={PERSPECTIVE}
-          screenX={540 + shiftX}
-          screenY={1010}
+          screenX={width / 2 + shiftX}
+          screenY={wide ? 560 : 1010}
           aimX={aimX}
           aimY={aimY}
           z={z}

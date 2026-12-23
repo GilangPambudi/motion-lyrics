@@ -71,7 +71,8 @@ export type FinaleWorldProps = {
 
 export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const wide = width > height;
   const { sway, finaleText } = useTheme();
 
   const opener = config.openerWords ?? [];
@@ -95,12 +96,14 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
       SWING,
     ],
   ]);
+  const closingWeight = wide ? 0.5 : 0.7;
   const bottomAim = path(frame, wordCenter(bottom, 0) + 120, [
     [
       bottomStart + 3,
       bottomEnd - bottomStart + 26,
-      wordCenter(bottom, bottom.length - 1) * 0.7 +
-        wordCenter(bottom, Math.max(0, bottom.length - 2)) * 0.3,
+      wordCenter(bottom, bottom.length - 1) * closingWeight +
+        wordCenter(bottom, Math.max(0, bottom.length - 2)) *
+          (1 - closingWeight),
       LONG_PAN,
     ],
   ]);
@@ -119,12 +122,14 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
   const dim = 1 - 0.75 * ramp(frame, flip + 11, 11);
 
   return (
-    <AbsoluteFill style={{ perspective: 760, overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{ perspective: wide ? 1200 : 760, overflow: "hidden" }}
+    >
       <div
         style={{
           position: "absolute",
-          left: 540,
-          top: 940,
+          left: width / 2,
+          top: wide ? height / 2 : 940,
           transformStyle: "preserve-3d",
           transform: `rotateY(${yaw}deg) rotateZ(${roll}deg) scale(${scale})`,
         }}

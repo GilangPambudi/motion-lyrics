@@ -5,7 +5,7 @@ Reusable Remotion v4 multi-UI kinetic lyric video engine, agent skill specificat
 The visual language escalates through seven synchronized digital-to-analog scenes—**Notes -> Google Search + Push Notification -> OLED iMessage -> Streaming Music Player -> 3D Ruled Notebook Paper -> 2026 YouTube Glass-Pill Search-to-Player -> Kinetic Typography Finale**—at `30fps` across two native **iOS 27 / macOS 27 Liquid Glass** OS targets:
 
 - **Portrait 9:16 (`1080x1920`, `platform: "ios"`)**: A full iPhone in 3D with full-screen apps, a swipe between Notes and Safari, a system-width notification banner, handwritten YouTube lyrics, overlapping camera moves and half-frame motion blur. `iconStyle: "os27" | "neutral"` picks the notification icon. See [`docs/PORTRAIT-ENGINE.md`](docs/PORTRAIT-ENGINE.md).
-- **Landscape 16:9 (`1920x1080`, `platform: "macos"`)**: Authentic **macOS 27 Liquid Glass** desktop UI (transparent macOS 27 top menu bar switching dynamically between `Notes` and `Safari` with borderless battery, 3-piece Wi-Fi, Spotlight, Control Center outline+fill glyph, and tabular-nums clock; sculptural satin ribbon wallpaper; floating Liquid Glass windows & 15-icon dock; top-right System Liquid Glass notification toast; 2026 YouTube Glass-Pill Player).
+- **Landscape 16:9 (`1920x1080`, `platform: "macos"`)**: A macOS desktop in 3D with floating Notes and Safari windows, menu bar and dock, a top-right notification banner and YouTube in a browser window. It shares the camera, motion rules, blur and remaining scenes with portrait.
 
 > **Pre-Build & Pre-Render Platform Gate:** Always confirm before building or rendering whether the target is **Portrait 9:16 (iOS)**, **Landscape 16:9 (macOS/iPadOS)**, or **Both**.
 
@@ -20,7 +20,7 @@ lyric-video/
 │   ├── README.md                # Reading order index & locked guardrails
 │   ├── ARCHITECTURE.md          # Engine map, CameraRig math, prop contracts, determinism
 │   ├── MOTION-AND-HIGHLIGHTS.md # 30 FPS forensic camera-vs-object & 6 highlight systems
-│   ├── PORTRAIT-ENGINE.md       # Portrait camera, motion rules and motion blur (current for iOS)
+│   ├── PORTRAIT-ENGINE.md       # Current engine for both formats: camera, motion rules, motion blur
 │   ├── UI-AND-DESIGN-TOKENS.md  # iOS 27 / macOS 27 Liquid Glass, fonts, status bar, YouTube
 │   └── WORKFLOW-AND-GOTCHAS.md  # Low-resource protocol, adding songs, resolved gotchas, status
 ├── public/
@@ -39,8 +39,8 @@ lyric-video/
 │   └── os-kinetic-lyric/
 │       └── SKILL.md             # Full motion design, palette, easing, and sync spec
 ├── src/
-│   ├── engine/                  # Landscape scenes + shared UI pieces
-│   │   └── portrait/            # Portrait (iOS) scenes, camera and motion blur
+│   ├── engine/                  # Shared UI pieces + first engine (unregistered)
+│   │   └── portrait/            # Current scenes for both formats, camera and motion blur
 │   ├── Root.tsx                 # Registers compositions from projects/registry.ts
 │   └── index.ts                 # Remotion entry point
 ├── eslint.config.mjs            # Flat ESLint 9 config (TS + React Hooks)

@@ -1,8 +1,18 @@
-# Portrait Engine (`src/engine/portrait/`)
+# Current Engine (`src/engine/portrait/`)
 
-Every project with `platform: "ios"` renders through `PortraitComposition`. Landscape (`platform: "macos"`) still uses `LyricComposition` and `src/engine/scenes/`. The iOS branches left in those older scenes are unused.
+Every project, portrait and landscape, renders through `PortraitComposition`. The folder is named after the format it was first built for. The older `LyricComposition` and `src/engine/scenes/` are no longer registered.
 
-The motion comes from a new frame-by-frame measurement of the reference video. Where `MOTION-AND-HIGHLIGHTS.md` disagrees with this file about portrait, this file wins.
+The motion comes from a new frame-by-frame measurement of the reference video. Where the other documents disagree with this file, this file wins.
+
+## Portrait and landscape
+
+| Scene | `platform: "ios"` | `platform: "macos"` |
+|---|---|---|
+| Notes, Google, notification | `PhoneWorld`: swipe between apps, banner from the top | `DesktopWorld`: the Notes window spins once while Safari swings open, banner from the right |
+| YouTube | `YouTubeWorld`: phone app | `BrowserWorld`: browser window |
+| iMessage, music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall |
+
+In landscape the spin is timed from `google.typingStartSec`, so `notes.transitionOutSec` is not used.
 
 ## Rules
 
@@ -23,6 +33,9 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 | `ShutterBlur.tsx` | Motion blur |
 | `Phone.tsx` | iPhone body, status bar, Dynamic Island, home indicator |
 | `PhoneWorld.tsx` | Notes, swipe to Safari, search, notification banner, vertical whip |
+| `DesktopWorld.tsx` | macOS desktop, Notes and Safari windows, notification banner |
+| `BrowserWorld.tsx` | YouTube in a browser window, for landscape |
+| `TrafficLights.tsx` | macOS window buttons |
 | `MessagesWorld.tsx` | iMessage bubbles rising from behind the input bar |
 | `MusicWorld.tsx` | Lyric lines at different depths, dolly, pan, spin out |
 | `PaperWorld.tsx` | Spin in, ruled paper, phrase pairs rolling as one prism |

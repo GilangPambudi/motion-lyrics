@@ -4,7 +4,7 @@ Modular engineering and motion-design handoff documentation for `D:\Github\lyric
 
 ## Reading Order
 
-For portrait, read [`PORTRAIT-ENGINE.md`](PORTRAIT-ENGINE.md) first. It replaces every iOS motion and layout note in the files below, which now describe landscape only.
+Read [`PORTRAIT-ENGINE.md`](PORTRAIT-ENGINE.md) first. It covers the current engine for both formats and replaces the motion and layout notes in the files below, which describe the first engine (`LyricComposition` and `src/engine/scenes/`, no longer registered).
 
 1. [`ARCHITECTURE.md`](ARCHITECTURE.md) — Tech stack, repository map, TypeScript config schema (`LyricProjectConfig`), `CameraRig` CSS transform math, shared prop contracts across World A–D, and Remotion determinism rules.
 2. [`MOTION-AND-HIGHLIGHTS.md`](MOTION-AND-HIGHLIGHTS.md) — Complete 30 FPS forensic motion breakdown of `lirik.mp4` (1,059 frames), separation of Virtual 3D Camera vs. independent object motion across 4 unified 3D worlds, all 6 highlight mechanics, and exact transition timings.

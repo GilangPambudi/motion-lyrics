@@ -13,7 +13,7 @@ Project configuration and motion specification for **"Love Me Not"** by **Ravyn 
 | **Tempo** | ~110 BPM |
 | **Edited Duration** | `35.0s` (`1050` frames @ `30fps`) |
 | **Audio Path** | `public/projects/love-me-not/audio.ogg` |
-| **Album Cover** | `public/projects/love-me-not/cover.jpg` (gitignored; portrait music scene only. Remove `albumCoverSrc` from `data.ts` to use the plain label) |
+| **Album Cover** | `public/projects/love-me-not/cover.jpg` (gitignored; music scene. Remove `albumCoverSrc` from `data.ts` to use the plain label) |
 | **Audio Tail Fade** | Smooth fade-out from `33.4s` to `35.0s` (`frames 1002–1050`) |
 | **Visual Tail Fade** | Global fade to `#000000` from `34.2s` to `34.85s` (`frames 1026–1046`), holding `#000000` through `35.0s` (`frame 1050`) |
 
@@ -24,7 +24,7 @@ Project configuration and motion specification for **"Love Me Not"** by **Ravyn 
 | Composition ID | Aspect Ratio | Resolution | `platform` | UI Chrome |
 |---|---|---|---|---|
 | `LoveMeNotPortrait` | Portrait `9:16` | `1080 x 1920` | `"ios"` | Authentic iOS 27 Liquid Glass UI: centered Dynamic Island, borderless 2:1 battery + 3-piece Wi-Fi + 4-bar signal status bar, sculptural satin wallpaper, `Search` glass pill + 4-icon Liquid Glass dock, floating smoked-glass Notes/Messages/Music chrome, compact bottom Safari glass bar, System Liquid Glass notification with macro camera + DOF focus, 2026 YouTube Glass-Pill player, bottom Home Indicator (NO macOS traffic lights). |
-| `LoveMeNotLandscape` | Landscape `16:9` | `1920 x 1080` | `"macos"` | Authentic macOS 27 Liquid Glass desktop UI: transparent dynamic menu bar (`Notes` -> `Safari`) with borderless battery, 3-piece Wi-Fi, Spotlight, Control Center outline+fill glyph, and `Fri Oct 23  23:42`; sculptural satin wallpaper; 15-icon Liquid Glass dock + Downloads/Trash; floating Notes & Safari windows with traffic lights; System Liquid Glass notification with macro camera + DOF focus; 2026 YouTube Glass-Pill player. |
+| `LoveMeNotLandscape` | Landscape `16:9` | `1920 x 1080` | `"macos"` | macOS desktop with menu bar, dock and wave wallpaper; the Notes window spins while Safari swings open; notification banner at the top right; YouTube in a browser window. Same fonts, colours, word times and album cover as portrait. |
 
 Scene 5 (3D Ruled Notebook Paper) and Scene 7 (Kinetic Typo Finale) are full-bleed unified canvases across both compositions.
 

@@ -14,29 +14,35 @@ import {
   ZOOM_B,
 } from "./motion";
 
-const FACE_WIDTH = 860;
 const LINE_HEIGHT = 0.86;
 const FINAL_ROLL = 78;
 
+type Fit = { width: number; maxSize: number };
+
+const TALL: Fit = { width: 860, maxSize: 430 };
+const WIDE: Fit = { width: 1400, maxSize: 330 };
+
 type Face = {
+  width: number;
   lines: TimedWord[][];
   sizes: number[];
   height: number;
   start: number;
 };
 
-const buildFace = (words: TimedWord[], fps: number): Face => {
+const buildFace = (words: TimedWord[], fps: number, fit: Fit): Face => {
   const lines = splitLines(words);
-  const sizes = lines.map(
-    (line) => FACE_WIDTH / estimateWidth(joinWords(line), 1, "display")
+  const sizes = lines.map((line) =>
+    Math.min(
+      fit.maxSize,
+      fit.width / estimateWidth(joinWords(line), 1, "display")
+    )
   );
   return {
+    width: fit.width,
     lines,
-    sizes: sizes.map((size) => Math.min(size, 430)),
-    height: sizes.reduce(
-      (sum, size) => sum + Math.min(size, 430) * LINE_HEIGHT,
-      0
-    ),
+    sizes,
+    height: sizes.reduce((sum, size) => sum + size * LINE_HEIGHT, 0),
     start: words[0].startSec * fps,
   };
 };
@@ -101,8 +107,8 @@ const Prism: React.FC<{
     (from.height / 2 - (share * (from.height + (to?.height ?? 0))) / 2);
   const base: React.CSSProperties = {
     position: "absolute",
-    left: -FACE_WIDTH,
-    width: FACE_WIDTH * 2,
+    left: -from.width,
+    width: from.width * 2,
     color,
     fontFamily: DISPLAY_FONT_FAMILY,
   };
@@ -142,15 +148,20 @@ export type PaperWorldProps = {
 
 export const PaperWorld: React.FC<PaperWorldProps> = ({ config }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const wide = width > height;
+  const fit = wide ? WIDE : TALL;
+  const rise = wide ? 300 : 430;
+  const drop = wide ? 110 : 190;
+  const sweep = wide ? 2300 : 1300;
 
   const cut = config.startSec * fps;
   const exit = (config.transitionOutSec ?? config.endSec - 0.35) * fps;
   const color = config.accentColor ?? "#B31B1E";
   const phrases = config.phrases.map((phrase) => phrase.words ?? []);
-  const opening = phrases.slice(0, 2).map((words) => buildFace(words, fps));
+  const opening = phrases.slice(0, 2).map((words) => buildFace(words, fps, fit));
   const closing = splitLines(phrases.slice(2).flat()).map((line) =>
-    buildFace(line.map((word) => ({ ...word, lineBreakBefore: false })), fps)
+    buildFace(line.map((word) => ({ ...word, lineBreakBefore: false })), fps, fit)
   );
 
   const pull = closing[0].start - 16;
@@ -178,8 +189,8 @@ export const PaperWorld: React.FC<PaperWorldProps> = ({ config }) => {
         <div
           style={{
             position: "absolute",
-            left: 540,
-            top: 960,
+            left: width / 2,
+            top: height / 2,
             transform: `rotate(${angle}deg)`,
           }}
         >
@@ -199,7 +210,7 @@ export const PaperWorld: React.FC<PaperWorldProps> = ({ config }) => {
           <div
             style={{
               position: "absolute",
-              transform: `translate(${120 * pulled - 260 * push}px, ${-430 * pulled}px) scale(${openingScale})`,
+              transform: `translate(${120 * pulled - 260 * push}px, ${-rise * pulled}px) scale(${openingScale})`,
             }}
           >
             <Prism
@@ -215,7 +226,7 @@ export const PaperWorld: React.FC<PaperWorldProps> = ({ config }) => {
             <div
               style={{
                 position: "absolute",
-                transform: `translate(${-20 * closingScale - 1300 * push}px, ${190 * closingScale}px) scale(${closingScale})`,
+                transform: `translate(${-20 * closingScale - sweep * push}px, ${drop * closingScale}px) scale(${closingScale})`,
               }}
             >
               <Prism

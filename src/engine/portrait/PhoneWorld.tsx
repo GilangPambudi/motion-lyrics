@@ -43,7 +43,7 @@ const glassButton: React.CSSProperties = {
   gap: 44,
 };
 
-const Stroke: React.FC<{ d: string; size?: number; color?: string }> = ({
+export const Stroke: React.FC<{ d: string; size?: number; color?: string }> = ({
   d,
   size = 56,
   color = "#FFFFFF",
@@ -59,7 +59,7 @@ const Stroke: React.FC<{ d: string; size?: number; color?: string }> = ({
   </svg>
 );
 
-const Wallpaper: React.FC = () => {
+export const Wallpaper: React.FC = () => {
   const { wallpaper, wallpaperGradient } = useTheme();
   const [base, upper, middle, lower] = wallpaper.map((color, i) =>
     wallpaperGradient && i < 3 ? `url(#wallpaper-${i})` : color
@@ -163,7 +163,7 @@ const NotesApp: React.FC<{ config: NotesSceneConfig; frame: number; fps: number 
   );
 };
 
-const GOOGLE_LETTERS: Array<[string, string]> = [
+export const GOOGLE_LETTERS: Array<[string, string]> = [
   ["G", "#4285F4"],
   ["o", "#EA4335"],
   ["o", "#FBBC05"],

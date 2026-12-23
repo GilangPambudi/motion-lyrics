@@ -22,13 +22,13 @@ const PILL_TOP = 176;
 const PILL_HEIGHT = 112;
 const QUERY_SIZE = 48;
 
-const parseClock = (value: string): number =>
+export const parseClock = (value: string): number =>
   value
     .trim()
     .split(":")
     .reduce((total, part) => total * 60 + Number(part), 0);
 
-const formatClock = (seconds: number): string => {
+export const formatClock = (seconds: number): string => {
   const whole = Math.floor(seconds);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 };
@@ -46,29 +46,41 @@ const splitRows = (text: string): string[] => {
   return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
 };
 
-const SearchText: React.FC<{
+export const SearchText: React.FC<{
   text: string;
   frame: number;
   start: number;
   end: number;
-}> = ({ text, frame, start, end }) => {
+  size?: number;
+  left?: number;
+  height?: number;
+  room?: number;
+}> = ({
+  text,
+  frame,
+  start,
+  end,
+  size = QUERY_SIZE,
+  left = 44,
+  height = PILL_HEIGHT,
+  room = PILL_WIDTH - 300,
+}) => {
   const step = (end - start) / text.length;
   const typed = Math.max(0, Math.min(text.length, (frame - start) / step));
   const whole = Math.floor(typed);
   const width =
-    estimateWidth(text.slice(0, whole), QUERY_SIZE, "ui") +
-    estimateWidth(text.slice(whole, whole + 1), QUERY_SIZE, "ui") *
-      (typed - whole);
-  const scroll = Math.max(0, width * 0.94 - (PILL_WIDTH - 300));
+    estimateWidth(text.slice(0, whole), size, "ui") +
+    estimateWidth(text.slice(whole, whole + 1), size, "ui") * (typed - whole);
+  const scroll = Math.max(0, width * 0.94 - room);
   let index = 0;
   return (
     <div
       style={{
         position: "absolute",
-        left: 44,
+        left,
         top: 0,
-        lineHeight: `${PILL_HEIGHT - 4}px`,
-        fontSize: QUERY_SIZE,
+        lineHeight: `${height - 4}px`,
+        fontSize: size,
         whiteSpace: "pre",
         color: "#FFFFFF",
         transform: `translateX(${-scroll}px)`,

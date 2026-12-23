@@ -11,7 +11,7 @@ The user gives an audio clip (about 30 to 45 s) and the lyrics sung in it. Work 
 
 Use one question dialog before creating files:
 
-1. **Orientation, always.** Portrait 9:16 (iPhone, the current engine) or landscape 16:9 (macOS, the older engine, noticeably less polished).
+1. **Orientation, always.** Portrait 9:16 (iPhone), landscape 16:9 (macOS desktop), or both.
 2. **Song, artist and version**, as a guess from the lyrics to confirm. Studio, live and remake versions have different covers and titles.
 3. **Look.** Same fonts and layout with colours from the cover (recommended), or something else.
 
@@ -59,7 +59,7 @@ You cannot hear the audio. Say so, and list the seconds the user should check by
 
 ## 4. Build it
 
-For portrait, read `docs/PORTRAIT-ENGINE.md` and copy the structure of `projects/risalah-hati/`. For landscape, read `skills/os-kinetic-lyric/SKILL.md` and use `projects/love-me-not/`.
+Read `docs/PORTRAIT-ENGINE.md`, which covers both formats, and copy the structure of `projects/risalah-hati/`. For landscape set `platform: "macos"`, `width: 1920` and `height: 1080`, as `projects/love-me-not/` does.
 
 1. Spread the lyrics over the seven scenes in order: Notes, Google with a notification, iMessage, music player, paper, YouTube, finale. Put scene changes where the music changes.
 2. Fill gaps by holding the last sung word. Never show a word before it is sung.

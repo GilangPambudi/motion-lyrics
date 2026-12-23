@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { useTheme } from "./theme";
 
 export type StageProps = {
@@ -18,8 +18,8 @@ export type StageProps = {
 
 export const Stage: React.FC<StageProps> = ({
   perspective,
-  screenX = 540,
-  screenY = 960,
+  screenX,
+  screenY,
   aimX = 0,
   aimY = 0,
   z = 0,
@@ -30,6 +30,7 @@ export const Stage: React.FC<StageProps> = ({
   children,
 }) => {
   const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
   const { sway } = useTheme();
   const yaw = rotateY + sway * 3 * Math.sin(frame / 31);
   const pitch = rotateX + sway * 1.5 * Math.sin(frame / 43 + 1);
@@ -45,7 +46,7 @@ export const Stage: React.FC<StageProps> = ({
           width: 0,
           height: 0,
           transformStyle: "preserve-3d",
-          transform: `translate3d(${screenX}px, ${screenY}px, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${rotateZ}deg) scale(${zoom}) translate(${-aimX}px, ${-aimY}px)`,
+          transform: `translate3d(${screenX ?? width / 2}px, ${screenY ?? height / 2}px, ${z}px) rotateX(${pitch}deg) rotateY(${yaw}deg) rotateZ(${rotateZ}deg) scale(${zoom}) translate(${-aimX}px, ${-aimY}px)`,
         }}
       >
         {children}

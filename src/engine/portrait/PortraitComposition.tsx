@@ -8,6 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { LyricCompositionProps, LyricProjectConfig } from "../types";
+import { BrowserWorld } from "./BrowserWorld";
+import { DesktopWorld } from "./DesktopWorld";
 import { FinaleWorld } from "./FinaleWorld";
 import { MessagesWorld } from "./MessagesWorld";
 import { ramp, WHIP_ACROSS } from "./motion";
@@ -18,11 +20,11 @@ import { ShutterBlur } from "./ShutterBlur";
 import { DEFAULT_THEME, ThemeContext, useTheme } from "./theme";
 import { YouTubeWorld } from "./YouTubeWorld";
 
-const WHIP_DISTANCE = 1700;
-
-const anchors = ({ scenes }: LyricProjectConfig, fps: number) => {
+const anchors = ({ scenes, platform }: LyricProjectConfig, fps: number) => {
   const appSwitch =
-    (scenes.notes.transitionOutSec ?? scenes.notes.endSec - 0.45) * fps;
+    platform === "macos"
+      ? scenes.google.typingStartSec * fps - 14
+      : (scenes.notes.transitionOutSec ?? scenes.notes.endSec - 0.45) * fps;
   const alert = scenes.google.notification.appearSec * fps;
   const messages = scenes.imessage.startSec * fps;
   const music = scenes.musicPlayer.startSec * fps;
@@ -40,6 +42,10 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
   const { scenes } = project;
   const { finaleBackdrop } = useTheme();
   const { messages, music, paper, youtube, finale } = anchors(project, fps);
+  const mac = project.platform === "macos";
+  const DeviceWorld = mac ? DesktopWorld : PhoneWorld;
+  const VideoWorld = mac ? BrowserWorld : YouTubeWorld;
+  const whipDistance = mac ? 2700 : 1700;
 
   const phoneExit = messages - 15;
   const messagesEnter = messages - 10;
@@ -51,7 +57,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
       {frame < messagesEnter + 10 ? (
-        <PhoneWorld
+        <DeviceWorld
           notes={scenes.notes}
           google={scenes.google}
           iconStyle={project.iconStyle}
@@ -63,13 +69,13 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
           config={scenes.imessage}
           enterFrame={messagesEnter}
           exitFrame={whip}
-          shiftX={-WHIP_DISTANCE * across}
+          shiftX={-whipDistance * across}
         />
       ) : null}
       {frame >= whip && frame < paper ? (
         <MusicWorld
           config={scenes.musicPlayer}
-          shiftX={WHIP_DISTANCE * (1 - across)}
+          shiftX={whipDistance * (1 - across)}
           backdrop={ramp(frame, whip + 9, 18)}
         />
       ) : null}
@@ -86,7 +92,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
       ) : null}
       {frame >= finale - 6 ? <FinaleWorld config={scenes.finale} /> : null}
       {frame >= youtubeEnter && frame < youtubeExit + 31 ? (
-        <YouTubeWorld
+        <VideoWorld
           config={scenes.youtube}
           enterFrame={youtubeEnter}
           exitFrame={youtubeExit}
