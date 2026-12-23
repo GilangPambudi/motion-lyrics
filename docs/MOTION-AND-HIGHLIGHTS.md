@@ -2,7 +2,7 @@
 
 > Describes the first engine, which is no longer registered. Both formats now follow [`PORTRAIT-ENGINE.md`](PORTRAIT-ENGINE.md). A later measurement found several claims about the reference below to be wrong, including ghost text, springs, `rotateZ` tilt and the fold timing.
 
-This document captures the verified 30 FPS, 1,059-frame forensic analysis of the reference video (`C:\Users\ASUS\Desktop\lirik.mp4`, `35.317s`, `828x576`, `30 fps`) and how the `lyric-video` engine implements every camera move, transition, and highlight mechanic for both `platform: "ios"` (`1080x1920`) and `platform: "macos"` (`1920x1080`).
+This document captures the verified 30 FPS, 1,059-frame forensic analysis of the reference video (`C:\Users\ASUS\Desktop\lirik.mp4`, `35.317s`, `828x576`, `30 fps`) and how the `motion-lyrics` engine implements every camera move, transition, and highlight mechanic for both `platform: "ios"` (`1080x1920`) and `platform: "macos"` (`1920x1080`).
 
 ## 1. Core Principle: Virtual 3D Camera vs. Independent Objects
 

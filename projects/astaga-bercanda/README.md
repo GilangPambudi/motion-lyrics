@@ -26,7 +26,7 @@ All in `public/projects/astaga-bercanda/`, gitignored. Supply your own:
 
 The singing ends at about 29.5 s. Master chose to keep the whole 38 s, so the last line pulses on the beat (`closingPulse`, 135 BPM) and the camera pans back over it (`closingPans`) until the fade.
 
-The lyrics are the ones supplied with the clip. Groq `whisper-large-v3` was used only for timing, on the whole clip and on short cuts of it, and compared with a spectrogram. Not yet checked by ear.
+The lyrics are the ones supplied with the clip. Groq `whisper-large-v3` was used only for timing, on the whole clip and on short cuts of it, and compared with a spectrogram. Master watched it and had no complaints about the timing.
 
 ## Placeholders
 

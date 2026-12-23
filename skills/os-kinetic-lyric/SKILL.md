@@ -1,9 +1,11 @@
 ---
 name: os-kinetic-lyric
-description: Production-grade dual-platform motion-graphic lyric video architecture in Remotion v4, React, TypeScript, and CSS 3D. Distilled from the 7-scene OS/web-to-kinetic-typography escalation of lirik.mp4 (35.317s, 828x576, 30fps) and adapted for Portrait 9:16 iOS (1080x1920, platform "ios") and Landscape 16:9 macOS/iPadOS (1920x1080, platform "macos").
+description: OUTDATED, kept as history of the first engine. To make a video use the lyric-video skill in .agents/skills/lyric-video instead. Production-grade dual-platform motion-graphic lyric video architecture in Remotion v4, React, TypeScript, and CSS 3D. Distilled from the 7-scene OS/web-to-kinetic-typography escalation of lirik.mp4 (35.317s, 828x576, 30fps) and adapted for Portrait 9:16 iOS (1080x1920, platform "ios") and Landscape 16:9 macOS/iPadOS (1920x1080, platform "macos").
 ---
 
 # OS Kinetic Lyric Video Skill (`os-kinetic-lyric`)
+
+> **Outdated.** This describes the first engine, whose motion was rejected as stiff. To make a video, follow [`.agents/skills/lyric-video/SKILL.md`](../../.agents/skills/lyric-video/SKILL.md).
 
 This skill defines the visual grammar, dual-platform OS UI chrome, motion mathematics, UI palette specifications, typography hierarchy, audio-visual synchronization workflow, and multi-song repository architecture for building deterministic multi-UI kinetic lyric videos in Remotion v4 + React + TypeScript + CSS 3D.
 

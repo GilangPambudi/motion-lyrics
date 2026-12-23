@@ -1,4 +1,4 @@
-# lyric-video
+# motion-lyrics
 
 Reusable Remotion v4 multi-UI kinetic lyric video engine, agent skill specification, and multi-song project workspace with a **Dual-Platform Architecture**.
 
@@ -18,19 +18,24 @@ The visual language escalates through seven synchronized digital-to-analog scene
 | iOS, portrait 9:16 | macOS, landscape 16:9 |
 |---|---|
 | <img src="docs/examples/love-me-not-ios.jpg" alt="Portrait version: YouTube on an iPhone with handwritten lyrics" height="400"> | <img src="docs/examples/love-me-not-macos.jpg" alt="Landscape version: YouTube in a browser window with handwritten lyrics" width="600"> |
-| [Video, 1080x1920](https://github.com/GilangPambudi/lyric-video/releases/download/example-love-me-not/love-me-not-ios-portrait.mp4) | [Video, 1920x1080](https://github.com/GilangPambudi/lyric-video/releases/download/example-love-me-not/love-me-not-macos-landscape.mp4) |
+| [Video, 1080x1920](https://github.com/GilangPambudi/motion-lyrics/releases/download/example-love-me-not/love-me-not-ios-portrait.mp4) | [Video, 1920x1080](https://github.com/GilangPambudi/motion-lyrics/releases/download/example-love-me-not/love-me-not-macos-landscape.mp4) |
 
-The videos are in the [`example-love-me-not`](https://github.com/GilangPambudi/lyric-video/releases/tag/example-love-me-not) release, so a clone stays small. Open the links while signed in to a GitHub account with access to this repository.
+The videos are in the [`example-love-me-not`](https://github.com/GilangPambudi/motion-lyrics/releases/tag/example-love-me-not) release, so a clone stays small. Open the links while signed in to a GitHub account with access to this repository.
 
 ---
 
 ## Quick Start
 
-You need Node.js, `ffmpeg`, Claude Code and a Groq API key.
+You need Node.js 20 or newer, `ffmpeg`, a Groq API key, and any AI agent that can read files and run commands.
 
 1. Clone the repository and run `npm install`.
 2. Create `.env` with `GROQ_API_KEY=<your key>`.
-3. Open Claude Code in the folder, attach a clip of 30 to 45 seconds, and type `/lyric-video` followed by the lyrics.
+3. Open your agent in the folder and give it a clip of 30 to 45 seconds and the lyrics:
+   - **Claude Code**: type `/lyric-video` followed by the lyrics and the path of the clip.
+   - **Any other agent**: "Read `AGENTS.md`, then follow `.agents/skills/lyric-video/SKILL.md` for this clip: `<path>`. Lyrics: ..."
+4. Answer its questions, then check the timing by ear. Agents cannot hear the song.
+
+Several agents can work here together. The rules are under Working together in [`AGENTS.md`](AGENTS.md).
 
 Icons and wallpapers are included. The audio and pictures of the installed songs are not, so those songs render only after you add your own files to `public/projects/<song-slug>/`.
 
@@ -41,8 +46,11 @@ Icons and wallpapers are included. The audio and pictures of the installed songs
 ## Repository Structure
 
 ```text
-lyric-video/
-├── .claude/skills/lyric-video/  # /lyric-video: new song from a clip and its lyrics
+motion-lyrics/
+├── AGENTS.md                    # Start here (every agent): decisions, teamwork, rendering, status
+├── .agents/skills/lyric-video/  # Steps for a new song from a clip and its lyrics, for every agent
+├── .claude/skills/lyric-video/  # /lyric-video in Claude Code; points to the file above
+├── scripts/                     # transcribe.mjs (word times), beats.mjs (tempo), stills.mjs (contact sheet)
 ├── docs/                        # Modular handoff & architecture documentation
 │   ├── README.md                # Reading order index & locked guardrails
 │   ├── examples/                # Preview pictures for this README
@@ -69,7 +77,7 @@ lyric-video/
 │   └── astaga-bercanda/         # Song project: "Astaga Bercanda" — Akbar Chalay & Mingse (portrait only)
 ├── skills/
 │   └── os-kinetic-lyric/
-│       └── SKILL.md             # Full motion design, palette, easing, and sync spec
+│       └── SKILL.md             # Outdated, first engine: motion design, palette, easing, and sync spec
 ├── src/
 │   ├── engine/                  # Shared UI pieces + first engine (unregistered)
 │   │   └── portrait/            # Current scenes for both formats, camera and motion blur
@@ -100,9 +108,9 @@ Agents start with [`AGENTS.md`](AGENTS.md): decisions, render workflow and statu
 
 ## Adding a New Song
 
-In Claude Code, attach the song clip and type `/lyric-video` followed by the lyrics. The skill in [`.claude/skills/lyric-video/SKILL.md`](.claude/skills/lyric-video/SKILL.md) asks for the orientation, finds the cover and channel photo, times the words and builds the project.
+With an agent, see [Quick Start](#quick-start). The steps in [`.agents/skills/lyric-video/SKILL.md`](.agents/skills/lyric-video/SKILL.md) ask for the orientation, find the cover and channel photo, time the words and build the project.
 
-To do it by hand, follow the multi-project workflow documented in [`skills/os-kinetic-lyric/SKILL.md`](skills/os-kinetic-lyric/SKILL.md):
+To do it by hand:
 
 1. **Confirm Target Platform First**:
    - Decide (or ask the user) whether to build **Portrait 9:16 (iOS)**, **Landscape 16:9 (macOS/iPadOS)**, or **Both**.

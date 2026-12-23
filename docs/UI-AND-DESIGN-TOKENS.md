@@ -1,6 +1,6 @@
 # UI System, Liquid Glass & Design Tokens
 
-This document records all visual and platform-fidelity standards enforced across `D:\Github\lyric-video`, aligned with Claudia's `apple-ui` guidelines, Master's iOS 27 / macOS 27 reference screenshots, and the 2026 YouTube Glass-Pill Video Player.
+This document records all visual and platform-fidelity standards enforced across `motion-lyrics`, aligned with Claudia's `apple-ui` guidelines, Master's iOS 27 / macOS 27 reference screenshots, and the 2026 YouTube Glass-Pill Video Player.
 
 ## 1. Dual-Platform Visual Rules (`platform: "ios" | "macos"`)
 

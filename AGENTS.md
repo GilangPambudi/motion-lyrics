@@ -1,43 +1,71 @@
 # Working in this repo
 
-For every agent (Claudia, Vio or any other). These are Master's decisions, so do not ask about them again. Newest decision wins; update this file in the same commit when one changes.
+This repo was called `lyric-video` until 2026-12-24; it is now `motion-lyrics`. The skill and its command are still `lyric-video`.
+
+For every agent, in any harness: Claudia, Vio, Angel or another. "Master" is the owner of the repo. These are Master's decisions, so do not ask about them again. Newest decision wins; update this file in the same commit when one changes.
+
+If you work for someone else, you are a guest. Your user takes Master's place for questions, language and taste in their own songs. The rest of this file still applies.
 
 ## Where to read
 
 1. This file: decisions and workflow.
-2. `.claude/skills/lyric-video/SKILL.md`: the steps for making a new song. Follow it even if your harness does not load skills.
+2. `.agents/skills/lyric-video/SKILL.md`: the steps for making a new song. Follow it even if your harness does not load skills. `.claude/skills/` only points to it.
 3. `docs/PORTRAIT-ENGINE.md`: how the current engine works, for portrait and landscape.
 4. `projects/<slug>/README.md`: lyrics, timing, sources and invented details of one song.
 
 The other files in `docs/` and `skills/os-kinetic-lyric/` describe the first engine, which Master rejected as stiff. Do not copy its motion.
 
+## Working together
+
+Several agents may work here at the same time, sometimes in the same folder.
+
+1. Run `git fetch` and `git status -sb` before you start and again before you commit. Pull with `--ff-only`, and only when the working tree holds no one else's changes.
+2. One song, one folder. When another agent already has the song, use `<slug>-<your name>` for the folder, the media folder and the render, and put your name in the composition ID, as `astaga-bercanda-vio` does. Never edit another agent's song unless asked.
+3. Files or lines you did not write belong to someone else. Never stage, change, stash or discard them. In `projects/registry.ts` and `README.md`, stage only your own lines (`git add -p`).
+4. New options in `src/engine/` must be off by default and described in `docs/PORTRAIT-ENGINE.md`, so nobody's song changes.
+5. Commits: Conventional Commits, no AI attribution, READMEs updated in the same commit.
+6. Master's agents push to `main` without confirming the message. Guests push a branch named `<your name>/<slug>` and open a pull request.
+
 ## Working rules
 
-1. Reply in Indonesian, briefly, with numbered lists.
+1. Reply to Master in Indonesian, briefly, with numbered lists.
 2. No code comments.
-3. Commit and push to `main` without confirming the message. Conventional Commits, no AI attribution. Update the READMEs in the same commit.
-4. Ask before rendering a video. Stills and short test ranges at reduced size are fine.
-5. Audio, covers, channel photos, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key. Icons and wallpapers (`public/assets/`) are in git so a clone works at once, which is why the repo must stay private. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
-6. Never delete or overwrite an earlier render: give the new file the next `-v<n>`. Once it is checked, move the older version to `out/archive/`, so `out/` holds only the latest of each song and format.
+3. Ask before rendering a video. Stills and short test ranges at reduced size are fine.
+4. Audio, covers, channel photos, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key. Icons and wallpapers (`public/assets/`) are in git so a clone works at once, which is why the repo must stay private. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
+5. Never delete or overwrite an earlier render: give the new file the next `-v<n>`. Once it is checked, move the older version to `out/archive/`, so `out/` holds only the latest of each song and format.
 
 ## Rendering
+
+On any computer, from the repository root:
+
+```bash
+npx remotion render src/index.ts <CompositionId> out/<slug>-portrait-1080p-v<n>.mp4 --concurrency=1
+```
+
+Raise `--concurrency` when the computer has room for it. Landscape files use `-landscape-` in the name.
+
+Then check the file:
+
+1. Length, size and audio with `ffprobe`.
+2. One frame per second: `ffmpeg -i <video> -vf "fps=1,scale=150:-1,tile=13x4" -frames:v 1 out/check.png`.
+3. Still moments: `ffmpeg -i <video> -vf "scale=540:-1,freezedetect=n=0.0003:d=0.2" -an -f null -`. Only the final black may be still.
+
+### On Master's PC
 
 Show the progress live in a new Orca tab, not in a separate terminal window. From Git Bash:
 
 ```bash
 orca terminal create --worktree active --title "Render lyric video" --json \
-  --command 'cd D:\Github\lyric-video; (Get-Process -Id $PID).PriorityClass = "BelowNormal"; npx remotion render src/index.ts <CompositionId> out/<slug>-portrait-1080p-v<n>.mp4 --concurrency=3'
+  --command 'cd D:\Github\motion-lyrics; (Get-Process -Id $PID).PriorityClass = "BelowNormal"; npx remotion render src/index.ts <CompositionId> out/<slug>-portrait-1080p-v<n>.mp4 --concurrency=3'
 ```
 
 1. Several songs: render one after another in the same tab, joined with `;`. Report after each one.
 2. `--concurrency=3` takes 3 to 4 minutes a song on this PC. When Master is gaming, use `--concurrency=1`, priority `Idle` and two CPU threads (`ProcessorAffinity = 0xC0`).
 3. `orca terminal read --terminal <handle> --screen` shows the progress. Do not close the tab.
-4. Without Orca, run the same render command in any terminal.
-5. Then check: length, size and audio with `ffprobe`; one frame per second as a contact sheet; still moments with `ffmpeg -vf "scale=540:-1,freezedetect=n=0.0003:d=0.2"`. Only the final black may be still.
 
 ## Look
 
-1. **Motion** follows `referensi.mp4`: moves overlap and the camera never fully stops between lyrics. Use `sway` (1 for slow songs or long notes, 0.35 for *Love Me Not*).
+1. **Motion** follows `referensi.mp4` (only on Master's PC; the measured rules are in `docs/PORTRAIT-ENGINE.md`): moves overlap and the camera never fully stops between lyrics. Use `sway` (1 for slow songs or long notes, 0.35 for *Love Me Not*).
 2. **Behind the phone**: one smooth gradient, light to dark, in the colours of the cover, with no wave edges (`wallpaperGradient: true`). *Love Me Not* is red; *Risalah Hati* and *Negoro Angin* are cream to olive.
 3. **Inside the phone**: the iOS 27 wallpaper (`phoneWallpaperSrc`), so the screen stands apart from the backdrop. Pick the official colour closest to the song: `pink.png` for *Love Me Not*, `default.png` (brown and cream) for the other two. Download link in `docs/PORTRAIT-ENGINE.md`.
 4. **Notes to Google** is a swipe between two full-screen apps. The wallpaper shows only in the gap. Master looked at a home screen in between and chose not to use it.
@@ -62,6 +90,7 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 | Love Me Not, landscape | Approved. v1 has the notification in the screen corner and the current YouTube layout |
 | Risalah Hati, portrait | v4 with gradient and wallpaper. Plain typing in the YouTube search comes with the next render |
 | Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Master confirmed "Mabur dhuwur" (16.6 to 18.5 s) by ear |
-| Astaga Bercanda, portrait | Claudia's v1 in 1080p, pink to purple, last line pulses on the beat to 38 s. Waits for Master's opinion and a timing check by ear |
+| Astaga Bercanda, portrait (Claudia) | v1, Master likes it. The last line pulses on the beat to 38 s |
+| Astaga Bercanda, portrait (Vio) | v1, Master likes it. Master hears the first "astaga" as slightly late and is fine with it |
 
 The first engine (`src/engine/LyricComposition.tsx`, `src/engine/scenes/`) is no longer registered. Ask Master before deleting it.

@@ -6,6 +6,18 @@ export default tseslint.config(
   {
     ignores: ["out/**", "node_modules/**", "dist/**", ".remotion/**"],
   },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        Blob: "readonly",
+        console: "readonly",
+        fetch: "readonly",
+        FormData: "readonly",
+        URL: "readonly",
+      },
+    },
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

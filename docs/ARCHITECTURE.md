@@ -1,4 +1,4 @@
-# Engine Architecture (`lyric-video`)
+# Engine Architecture (`motion-lyrics`)
 
 ## 1. Tech Stack & Tooling
 
