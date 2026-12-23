@@ -1,15 +1,19 @@
 import { LyricProjectConfig } from "../src/engine/types";
-import { astagaBercandaPortrait } from "./astaga-bercanda/data";
-import { astagaBercandaVioPortrait } from "./astaga-bercanda-vio/data";
-import { loveMeNotLandscape, loveMeNotPortrait } from "./love-me-not/data";
-import { negoroAnginPortrait } from "./negoro-angin/data";
-import { risalahHatiPortrait } from "./risalah-hati/data";
 
-export const SONG_PROJECTS: LyricProjectConfig[] = [
-  loveMeNotPortrait,
-  loveMeNotLandscape,
-  risalahHatiPortrait,
-  negoroAnginPortrait,
-  astagaBercandaPortrait,
-  astagaBercandaVioPortrait,
-];
+declare global {
+  interface ImportMeta {
+    webpackContext(
+      directory: string,
+      options: { recursive: boolean; regExp: RegExp },
+    ): { keys(): string[]; (key: string): Record<string, LyricProjectConfig> };
+  }
+}
+
+const songs = import.meta.webpackContext("./", {
+  recursive: true,
+  regExp: /^\.\/[^/]+\/data\.ts$/,
+});
+
+export const SONG_PROJECTS: LyricProjectConfig[] = songs
+  .keys()
+  .flatMap((key) => Object.values(songs(key)));

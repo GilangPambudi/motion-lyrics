@@ -31,8 +31,7 @@ npm run lint
    - `data.ts`: Export typed `LyricProjectConfig` objects for Portrait (`1080x1920`, `platform: "ios"`) and/or Landscape (`1920x1080`, `platform: "macos"`). Set `audioFadeOutStartSec` / `audioFadeOutEndSec` aligned with `scenes.finale.visualFadeOutStartSec` / `visualFadeOutEndSec` (leave `4–6` pure `#000000` frames at the end).
    - `storyboard.md`: Document the exact frame-by-frame (`30 fps`) timeline, word timestamps, camera phases, and transitions.
    - `README.md`: Document track metadata, BPM, clip duration, composition IDs, and render commands.
-5. **Register in `projects/registry.ts`**: Append the new `LyricProjectConfig` exports to `SONG_PROJECTS` so `src/Root.tsx` automatically exposes each `<Composition />`.
-6. **Add Optional NPM Scripts**: Mirror `render:<slug>:portrait`, `render:<slug>:landscape`, and `:draft` scripts in `package.json` with `--concurrency=1`.
+5. **No Registration**: `projects/registry.ts` finds `projects/<song-slug>/data.ts` by itself. Export only `LyricProjectConfig` objects from it. New songs are gitignored, so do not add them to `package.json` or the root `README.md`.
 
 ## 3. Resolved Visual & Motion Gotchas (Do Not Re-Introduce)
 

@@ -16,7 +16,7 @@
 ### Entry & Registry
 1. `src/index.ts` — Remotion root registration (`registerRoot(RemotionRoot)`).
 2. `src/Root.tsx` — Iterates `SONG_PROJECTS` from `projects/registry.ts` and registers one `<Composition />` per `LyricProjectConfig`.
-3. `projects/registry.ts` — Exports `SONG_PROJECTS: LyricProjectConfig[]` (currently `loveMeNotPortrait` and `loveMeNotLandscape`).
+3. `projects/registry.ts` — Exports `SONG_PROJECTS: LyricProjectConfig[]`, collected from every `projects/<song-slug>/data.ts` when Remotion bundles (`import.meta.webpackContext`). No song is imported by hand, and `data.ts` may export only configs.
 
 ### Core Engine (`src/engine/`)
 1. `types.ts` — All TypeScript interfaces: `PlatformStyle` (`"ios" | "macos"`), `IconStyle` (`"os27" | "neutral"`), `LiquidGlassConfig`, `TimedWord`, per-scene config types, and `LyricProjectConfig`.

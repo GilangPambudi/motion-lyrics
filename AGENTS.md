@@ -20,11 +20,12 @@ The other files in `docs/` and `skills/os-kinetic-lyric/` describe the first eng
 Several agents may work here at the same time, sometimes in the same folder.
 
 1. Run `git fetch` and `git status -sb` before you start and again before you commit. Pull with `--ff-only`, and only when the working tree holds no one else's changes.
-2. One song, one folder. When another agent already has the song, use `<slug>-<your name>` for the folder, the media folder and the render, and put your name in the composition ID, as `astaga-bercanda-vio` does. Never edit another agent's song unless asked.
-3. Files or lines you did not write belong to someone else. Never stage, change, stash or discard them. In `projects/registry.ts` and `README.md`, stage only your own lines (`git add -p`).
+2. One song, one folder. When another agent already has the song, use `<slug>-<your name>` for the folder, the media folder and the render, and put your name in the composition ID, such as `astaga-bercanda-vio` and `AstagaBercandaVioPortrait`. Never edit another agent's song unless asked. `projects/registry.ts` finds songs by itself, so never add imports there.
+3. Files or lines you did not write belong to someone else. Never stage, change, stash or discard them. In shared files such as `README.md`, stage only your own lines (`git add -p`).
 4. New options in `src/engine/` must be off by default and described in `docs/PORTRAIT-ENGINE.md`, so nobody's song changes.
 5. Commits: Conventional Commits, no AI attribution, READMEs updated in the same commit.
-6. Master's agents push to `main` without confirming the message. Guests push a branch named `<your name>/<slug>` and open a pull request.
+6. Master's agents push to `main` without confirming the message. Guests push a branch named `<your name>/<topic>` and open a pull request.
+7. *Love Me Not* is the only song in git, as the example. Every other `projects/<slug>/` is gitignored and exists only on the computer that made it. Never force-add one, and never run `git clean` with `-x` or `-X`: it would delete the songs, the media and the renders. Only engine, script and doc changes are committed.
 
 ## Working rules
 
@@ -68,7 +69,7 @@ Never assume Master's PC. Paths such as `D:\Github`, Orca, Windows and PowerShel
 | Access to iTunes or YouTube | Ask the user for the cover, the channel photo and the video details |
 | A way to view images | Ask the user to look at the contact sheet |
 | A question tool | Ask in plain text, with numbered options |
-| Room to render (weak computer, cloud limits) | `--concurrency=1`, or add `--scale=0.5` for a draft. Otherwise push the code and let another computer render, with the media files copied by hand |
+| Room to render (weak computer, cloud limits) | `--concurrency=1`, or add `--scale=0.5` for a draft. Otherwise let another computer render, with `projects/<slug>/` and `public/projects/<slug>/` copied by hand |
 | Push access | Leave the work on a local branch and give the user a patch from `git format-patch origin/main` |
 
 ### On Master's PC
@@ -109,9 +110,7 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 |---|---|
 | Love Me Not, portrait | Approved. v5 has the red gradient, wallpaper, channel photo, moving camera and plain typing |
 | Love Me Not, landscape | Approved. v1 has the notification in the screen corner and the current YouTube layout |
-| Risalah Hati, portrait | v4 with gradient and wallpaper. Plain typing in the YouTube search comes with the next render |
-| Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Master confirmed "Mabur dhuwur" (16.6 to 18.5 s) by ear |
-| Astaga Bercanda, portrait (Claudia) | v1, Master likes it. The last line pulses on the beat to 38 s |
-| Astaga Bercanda, portrait (Vio) | v1, Master likes it. Master hears the first "astaga" as slightly late and is fine with it |
+
+The state of every other song is in its own `projects/<slug>/README.md`, on the computer that holds it.
 
 The first engine (`src/engine/LyricComposition.tsx`, `src/engine/scenes/`) is no longer registered. Ask Master before deleting it.

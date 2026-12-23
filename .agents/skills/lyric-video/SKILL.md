@@ -68,7 +68,7 @@ You cannot hear the audio. Say so, and list the seconds the user should check by
 
 ## 4. Build it
 
-Read `docs/PORTRAIT-ENGINE.md`, which covers both formats, and copy the structure of `projects/astaga-bercanda/` or `projects/risalah-hati/`. For landscape set `platform: "macos"`, `width: 1920` and `height: 1080`, as `projects/love-me-not/` does.
+Read `docs/PORTRAIT-ENGINE.md`, which covers both formats, and copy the structure of `projects/love-me-not/data.ts`, which has both formats. Portrait is `platform: "ios"`, `width: 1080` and `height: 1920`; landscape is `platform: "macos"`, `width: 1920` and `height: 1080`. For one format, export one config.
 
 1. Spread the lyrics over the seven scenes in order: Notes, Google with a notification, iMessage, music player, paper, YouTube, finale. Put scene changes where the music changes.
 2. Put a line where it fits the app: a question or a punchline as the notification, back-and-forth lines in iMessage.
@@ -77,9 +77,9 @@ Read `docs/PORTRAIT-ENGINE.md`, which covers both formats, and copy the structur
 5. Paper needs three phrases. Give YouTube at least two seconds. When a held note leaves time before its lyric, the search field may type the song title.
 6. When the music runs on after the last word, set `closingPulse` and `closingPans` in the finale so the picture does not stand still.
 7. Sample the theme colours from the cover into `portraitTheme`. Set `sway: 1` for slow songs or long notes, `wallpaperGradient: true` with four `wallpaper` colours from light to dark, and `phoneWallpaperSrc` to the iOS 27 wallpaper closest to the cover. See Look in `AGENTS.md`.
-8. Use the day of the render for the Notes date, as `risalah-hati` does.
+8. Use the day of the render for the Notes date: `new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).replace(",", "")`.
 9. Tell the user which on-screen details are made up, such as the comment or the player clock.
-10. Register the song in `projects/registry.ts`, write `projects/<slug>/README.md`, and add the song to the table in the root `README.md`.
+10. Write `projects/<slug>/README.md`: which lyric goes in which scene, the sources, the made-up details and a Status line. There is nothing to register: `projects/registry.ts` finds `data.ts` by itself and makes a composition of every export, so export only configs. The song stays on this computer, because git ignores its folder.
 
 New options in shared scenes must be off by default, so existing songs keep looking the same. Compare a few stills before and after. Do not add code comments.
 
@@ -90,6 +90,6 @@ New options in shared scenes must be off by default, so existing songs keep look
 3. Ask before rendering any video. Then run the render command under Rendering in `AGENTS.md`.
 4. Do the checks listed there on the finished file.
 5. In a cloud session, if Remotion cannot download its browser, add `--browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing` to the render command.
-6. If rendering is not possible in this environment, say so and push the code. The media files have to be copied by hand to the machine that renders.
+6. If rendering is not possible in this environment, say so and give the user `projects/<slug>/` and `public/projects/<slug>/` as files to copy to the computer that renders. A cloud session must always hand over `projects/<slug>/` before it ends, because git does not keep it.
 
-Commit as described under Working together in `AGENTS.md`, after checking that `git status` shows no audio, pictures or `.env`.
+The song itself is never committed. If you also changed the engine, scripts or docs, commit those as described under Working together in `AGENTS.md`, after checking that `git status` shows no audio, pictures or `.env`.

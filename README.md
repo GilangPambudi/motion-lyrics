@@ -38,11 +38,11 @@ You need Node.js 20 or newer, `ffmpeg`, a Groq API key, and any AI agent that ca
 
 It should run on Windows, macOS and Linux, but only Windows has been tested. The first picture or render downloads a browser of about 130 MB, once. Without a Groq key, the agent asks you for the start second of each line. Other fallbacks are listed under When something is missing in [`AGENTS.md`](AGENTS.md).
 
-For an example to follow, see [`projects/astaga-bercanda/`](projects/astaga-bercanda/): its README shows which lyric goes in which scene, and `data.ts` holds every word time.
+The repository holds one example, [`projects/love-me-not/`](projects/love-me-not/), in both formats: `data.ts` shows which lyric goes in which scene and holds every word time. Songs you add stay on your computer. Git ignores their folders, so back them up yourself.
 
 Several agents can work here together. The rules are under Working together in [`AGENTS.md`](AGENTS.md).
 
-Icons and wallpapers are included. The audio and pictures of the installed songs are not, so those songs render only after you add your own files to `public/projects/<song-slug>/`.
+Icons and wallpapers are included. The audio and pictures of the example are not, so it renders only after you add your own files to `public/projects/love-me-not/`.
 
 > **Keep this repository private.** It holds Apple's icons and wallpapers, and the release holds a copyrighted song. Before making it public, delete the release and remove `public/assets/` and `docs/examples/` from the git history.
 
@@ -71,15 +71,12 @@ motion-lyrics/
 │   └── projects/
 │       └── <song-slug>/         # Audio, album cover and channel photo (audio.*, cover.*, channel.*; gitignored, supply your own)
 ├── projects/
-│   ├── registry.ts              # Central Remotion composition registry
-│   └── love-me-not/             # Song project: "Love Me Not" — Ravyn Lenae
-│       ├── README.md            # Song metadata, audio trim notes, composition IDs
-│       ├── storyboard.md        # Frame-accurate 7-scene storyboard (0–1050)
-│       └── data.ts              # Typed lyric timings, UI copy, and scene cues
-│   └── risalah-hati/            # Song project: "Risalah Hati" — Yura Yunita, Dewa 19 (portrait only)
-│   └── negoro-angin/            # Song project: "Negoro Angin" — Muslih Fvnky (portrait only)
-│   └── astaga-bercanda-vio/     # Song project: "Astaga Bercanda (Thailand Edit)" — Akbar Chalay & Mingse (Vio, portrait)
-│   └── astaga-bercanda/         # Song project: "Astaga Bercanda" — Akbar Chalay & Mingse (portrait only)
+│   ├── registry.ts              # Finds every <song-slug>/data.ts by itself; no list to edit
+│   ├── love-me-not/             # The example: "Love Me Not" — Ravyn Lenae
+│   │   ├── README.md            # Song metadata, audio trim notes, composition IDs
+│   │   ├── storyboard.md        # Frame-accurate 7-scene storyboard (0–1050)
+│   │   └── data.ts              # Typed lyric timings, UI copy, and scene cues
+│   └── <song-slug>/             # Your songs (gitignored, only on your computer)
 ├── skills/
 │   └── os-kinetic-lyric/
 │       └── SKILL.md             # Outdated, first engine: motion design, palette, easing, and sync spec
@@ -98,16 +95,14 @@ Agents start with [`AGENTS.md`](AGENTS.md): decisions, render workflow and statu
 
 ---
 
-## Installed Projects
+## Included Example
 
 | Slug | Song & Artist | Aspect Ratio & Platform | Resolution | Duration | FPS | Composition ID |
 |---|---|---|---|---|---|---|
 | `love-me-not` | Love Me Not — Ravyn Lenae | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `35.0s` (`1050` frames) | `30` | `LoveMeNotPortrait` |
 | `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "macos"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotLandscape` |
-| `risalah-hati` | Risalah Hati — Yura Yunita, Dewa 19 | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `41.0s` (`1230` frames) | `30` | `RisalahHatiPortrait` |
-| `negoro-angin` | Negoro Angin — Muslih Fvnky | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `38.0s` (`1140` frames) | `30` | `NegoroAnginPortrait` |
-| `astaga-bercanda-vio` | Astaga Bercanda (Thailand Edit) — Akbar Chalay & Mingse | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `38.0s` (`1140` frames) | `30` | `AstagaBercandaVioPortrait` |
-| `astaga-bercanda` | Astaga Bercanda (Thailand Edit) — Akbar Chalay & Mingse | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `38.0s` (`1140` frames) | `30` | `AstagaBercandaPortrait` |
+
+`npx remotion compositions src/index.ts` lists every composition on your computer, your own songs included.
 
 ---
 
@@ -129,8 +124,8 @@ To do it by hand:
    - Listen to the exact trimmed audio clip and confirm every sung word, omission of un-sung ad-libs, downbeat transitions, and tail fade timing before finalizing `data.ts`.
    - Word times can come from Groq's `whisper-large-v3` with word timestamps. Keep the key as `GROQ_API_KEY` in `.env` (gitignored). Check the result by ear.
    - For portrait, set `portraitTheme` with colours from the album cover (see [`docs/PORTRAIT-ENGINE.md`](docs/PORTRAIT-ENGINE.md)).
-5. **Register the Compositions**:
-   - Import the Portrait (iOS) and/or Landscape (macOS) `LyricProjectConfig` exports in `projects/registry.ts` and add them to `SONG_PROJECTS` so `src/Root.tsx` exposes each `<Composition />`.
+5. **No Registration Needed**:
+   - `projects/registry.ts` finds every `projects/<song-slug>/data.ts` and turns each export into a `<Composition />`. Export only `LyricProjectConfig` objects from `data.ts`, each with its own `id`.
 
 ---
 

@@ -12,3 +12,5 @@ public/projects/*/audio.*
 public/projects/*/cover.*
 public/projects/*/channel.*
 projects/*/*.jpg
+/projects/*/
+!/projects/love-me-not/
