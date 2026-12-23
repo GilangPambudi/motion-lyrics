@@ -7,8 +7,6 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
-public/assets/icons/os27/
-public/assets/wallpapers/
 referensi.mp4
 public/projects/*/audio.*
 public/projects/*/cover.*

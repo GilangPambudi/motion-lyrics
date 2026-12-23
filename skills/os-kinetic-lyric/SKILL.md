@@ -222,7 +222,7 @@ Load both `@remotion/google-fonts/Inter` (`UI_FONT_FAMILY`) and `@remotion/googl
 - **Status Bar Accuracy (`src/engine/StatusBarIcons.tsx`)**:
   - **iOS 27**: Borderless 2:1 solid two-tone battery pill (white charged left, translucent uncharged right, tiny translucent right nub with gap), 3-piece Apple Wi-Fi (2 arcs + rounded bottom wedge), 4 ascending rounded signal bars, centered Dynamic Island.
   - **macOS 27**: Transparent top menu bar with dynamic active app menus (`Notes` -> `Safari`), right-side order: borderless solid battery -> 3-piece Wi-Fi -> Spotlight magnifying glass -> Control Center (top outlined capsule with right knob, bottom filled white capsule with left cutout knob) -> `Fri Oct 23  23:42`.
-- **Dual Icon Mode (`iconStyle: "os27" | "neutral"`)**: `AppIconTile.tsx` supports local official OS 27 PNGs (`public/assets/icons/os27/`, gitignored) and built-in original neutral vector icons.
+- **Dual Icon Mode (`iconStyle: "os27" | "neutral"`)**: `AppIconTile.tsx` supports local official OS 27 PNGs (`public/assets/icons/os27/`) and built-in original neutral vector icons.
 
 | Scene | Font & Weight | Portrait `1080x1920` Size | Landscape `1920x1080` Size | Tracking (`letterSpacing`) | `scaleX` |
 |---|---|---|---|---|---|

@@ -37,7 +37,7 @@ Scene 5 (3D Ruled Notebook Paper) and Scene 7 (Kinetic Typo Finale) are full-ble
 |---|---|
 | **Frame Rate** | `30 fps` (`1050` total frames, `0–1050`) |
 | **Typography** | `Inter` (`UI_FONT_FAMILY`) for all OS chrome & UI scenes (`tabular-nums` clocks/timestamps); `Poppins` (`POPPINS_FONT_FAMILY`) for Scene 5 Notebook Paper & Scene 7 Kinetic Finale |
-| **Icon Pack Mode** | `iconStyle: "os27"` (15 local gitignored OS 27 PNGs in `public/assets/icons/os27/`) with built-in `"neutral"` vector fallback |
+| **Icon Pack Mode** | `iconStyle: "os27"` (15 OS 27 PNGs in `public/assets/icons/os27/`) with built-in `"neutral"` vector fallback |
 | **Visual Style** | 30 FPS unified 4-world 3D camera + 6 highlight systems across 7 scenes (`Notes` -> `Google Search + System Notification` -> `iMessage` -> `Music Player` -> `3D Ruled Notebook` -> `2026 YouTube Glass-Pill Player` -> `Kinetic Typo Finale`) |
 | **Watermark** | None |
 | **Lyric Sync Policy** | Ad-lib omitted in Scene 5 (`"And, oh, it's hard to see you, but I wish you were right here"`) for strict audio-visual sync |

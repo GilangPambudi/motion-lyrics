@@ -17,7 +17,7 @@ The other files in `docs/` and `skills/os-kinetic-lyric/` describe the first eng
 2. No code comments.
 3. Commit and push to `main` without confirming the message. Conventional Commits, no AI attribution. Update the READMEs in the same commit.
 4. Ask before rendering a video. Stills and short test ranges at reduced size are fine.
-5. Audio, covers, channel photos, wallpapers, icons, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key.
+5. Audio, covers, channel photos, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key. Icons and wallpapers (`public/assets/`) are in git so a clone works at once, which is why the repo must stay private. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
 6. Never delete or overwrite an earlier render: give the new file the next `-v<n>`. Once it is checked, move the older version to `out/archive/`, so `out/` holds only the latest of each song and format.
 
 ## Rendering
@@ -59,7 +59,7 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 | Song | State |
 |---|---|
 | Love Me Not, portrait | Approved. v5 has the red gradient, wallpaper, channel photo, moving camera and plain typing |
-| Love Me Not, landscape | First 1080p after the draft, with the notification in the screen corner and the current YouTube layout. Waits for Master's opinion |
+| Love Me Not, landscape | Approved. v1 has the notification in the screen corner and the current YouTube layout |
 | Risalah Hati, portrait | v4 with gradient and wallpaper. Plain typing in the YouTube search comes with the next render |
 | Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Master confirmed "Mabur dhuwur" (16.6 to 18.5 s) by ear |
 

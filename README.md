@@ -11,6 +11,33 @@ The visual language escalates through seven synchronized digital-to-analog scene
 
 ---
 
+## Example Output
+
+*Love Me Not* by Ravyn Lenae, 35 seconds, the same song in both formats:
+
+| iOS, portrait 9:16 | macOS, landscape 16:9 |
+|---|---|
+| <img src="docs/examples/love-me-not-ios.jpg" alt="Portrait version: YouTube on an iPhone with handwritten lyrics" height="400"> | <img src="docs/examples/love-me-not-macos.jpg" alt="Landscape version: YouTube in a browser window with handwritten lyrics" width="600"> |
+| [Video, 1080x1920](https://github.com/GilangPambudi/lyric-video/releases/download/example-love-me-not/love-me-not-ios-portrait.mp4) | [Video, 1920x1080](https://github.com/GilangPambudi/lyric-video/releases/download/example-love-me-not/love-me-not-macos-landscape.mp4) |
+
+The videos are in the [`example-love-me-not`](https://github.com/GilangPambudi/lyric-video/releases/tag/example-love-me-not) release, so a clone stays small. Open the links while signed in to a GitHub account with access to this repository.
+
+---
+
+## Quick Start
+
+You need Node.js, `ffmpeg`, Claude Code and a Groq API key.
+
+1. Clone the repository and run `npm install`.
+2. Create `.env` with `GROQ_API_KEY=<your key>`.
+3. Open Claude Code in the folder, attach a clip of 30 to 45 seconds, and type `/lyric-video` followed by the lyrics.
+
+Icons and wallpapers are included. The audio and pictures of the installed songs are not, so those songs render only after you add your own files to `public/projects/<song-slug>/`.
+
+> **Keep this repository private.** It holds Apple's icons and wallpapers, and the release holds a copyrighted song. Before making it public, delete the release and remove `public/assets/` and `docs/examples/` from the git history.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -18,6 +45,7 @@ lyric-video/
 ├── .claude/skills/lyric-video/  # /lyric-video: new song from a clip and its lyrics
 ├── docs/                        # Modular handoff & architecture documentation
 │   ├── README.md                # Reading order index & locked guardrails
+│   ├── examples/                # Preview pictures for this README
 │   ├── ARCHITECTURE.md          # Engine map, CameraRig math, prop contracts, determinism
 │   ├── MOTION-AND-HIGHLIGHTS.md # 30 FPS forensic camera-vs-object & 6 highlight systems
 │   ├── PORTRAIT-ENGINE.md       # Current engine for both formats: camera, motion rules, motion blur
@@ -25,8 +53,8 @@ lyric-video/
 │   └── WORKFLOW-AND-GOTCHAS.md  # Low-resource protocol, adding songs, resolved gotchas, status
 ├── public/
 │   ├── assets/
-│   │   ├── icons/os27/          # Optional local OS 27 PNG icon pack (gitignored; neutral fallback built in)
-│   │   └── wallpapers/ios27/    # iOS 27 wallpapers used by the portrait songs (gitignored; source in docs/PORTRAIT-ENGINE.md)
+│   │   ├── icons/os27/          # OS 27 PNG icon pack (neutral fallback built in)
+│   │   └── wallpapers/ios27/    # iOS 27 wallpapers used by the portrait songs (source in docs/PORTRAIT-ENGINE.md)
 │   └── projects/
 │       └── <song-slug>/         # Audio, album cover and channel photo (audio.*, cover.*, channel.*; gitignored, supply your own)
 ├── projects/
@@ -93,7 +121,7 @@ To do it by hand, follow the multi-project workflow documented in [`skills/os-ki
 
 - Optical Liquid Glass Snell's-law SVG edge-refraction approach (`src/engine/LiquidGlassSurface.tsx` and `src/engine/liquidGlass.ts`) adapted from [`subh05sus/apple-glass-skill`](https://github.com/subh05sus/apple-glass-skill) (MIT License).
 - Apple UI sizing, menu bar hierarchy, and dark-glass audit checklist informed by [`roshanjm/apple-hig-skill`](https://github.com/roshanjm/apple-hig-skill) (MIT License).
-- Optional local OS 27 system icon PNGs (`public/assets/icons/os27/`, excluded via `.gitignore`) can be toggled against built-in neutral vector icons via `iconStyle: "os27" | "neutral"`.
+- OS 27 system icon PNGs (`public/assets/icons/os27/`, property of Apple) can be toggled against built-in neutral vector icons via `iconStyle: "os27" | "neutral"`.
 
 ---
 

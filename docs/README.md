@@ -25,4 +25,4 @@ Read [`../AGENTS.md`](../AGENTS.md) first for Master's decisions, the render wor
 3. **PC Resource Discipline**: Master's PC (`i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11) must stay responsive — follow Rendering in `AGENTS.md`, use `--scale=0.5` for still audits, never run unasked builds or dev servers, and verify zero orphan Chromium/Remotion processes after rendering.
 4. **Honest Visual Audits**: Inspect rendered stills/filmstrips pixel-by-pixel before full renders; never claim UI mockups are "identical" to real Apple OS.
 5. **No Watermark**: Keep videos clean (`watermark: undefined`).
-6. **Git Hygiene**: Never add `Co-Authored-By` or AI attribution; commit and push without confirming the message; keep `public/assets/icons/os27/` and `public/assets/wallpapers/` excluded via `.gitignore`.
+6. **Git Hygiene**: Never add `Co-Authored-By` or AI attribution; commit and push without confirming the message; `public/assets/` (Apple icons and wallpapers) is in git, so the repo must stay private.
