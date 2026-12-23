@@ -4,7 +4,7 @@ Modular engineering and motion-design handoff documentation for `D:\Github\lyric
 
 ## Reading Order
 
-Read [`PORTRAIT-ENGINE.md`](PORTRAIT-ENGINE.md) first. It covers the current engine for both formats and replaces the motion and layout notes in the files below, which describe the first engine (`LyricComposition` and `src/engine/scenes/`, no longer registered).
+Read [`../AGENTS.md`](../AGENTS.md) first for Master's decisions, the render workflow and the current status, then [`PORTRAIT-ENGINE.md`](PORTRAIT-ENGINE.md). It covers the current engine for both formats and replaces the motion and layout notes in the files below, which describe the first engine (`LyricComposition` and `src/engine/scenes/`, no longer registered).
 
 1. [`ARCHITECTURE.md`](ARCHITECTURE.md) — Tech stack, repository map, TypeScript config schema (`LyricProjectConfig`), `CameraRig` CSS transform math, shared prop contracts across World A–D, and Remotion determinism rules.
 2. [`MOTION-AND-HIGHLIGHTS.md`](MOTION-AND-HIGHLIGHTS.md) — Complete 30 FPS forensic motion breakdown of `lirik.mp4` (1,059 frames), separation of Virtual 3D Camera vs. independent object motion across 4 unified 3D worlds, all 6 highlight mechanics, and exact transition timings.
@@ -22,7 +22,7 @@ Read [`PORTRAIT-ENGINE.md`](PORTRAIT-ENGINE.md) first. It covers the current eng
 
 1. **Mandatory Pre-Build & Pre-Render Platform Gate**: Always ask Master before building or rendering whether the target is Portrait `9:16` (`platform: "ios"`), Landscape `16:9` (`platform: "macos"`), or Both.
 2. **Zero Code Comments**: Keep all `.ts`, `.tsx`, `.js`, and `.mjs` files completely free of `//`, `/* */`, and JSDoc comments. Document architecture, math, and license attributions in Markdown (`docs/`, `README.md`, `SKILL.md`, `storyboard.md`).
-3. **PC Resource Discipline**: Master's PC (`i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11) must stay responsive — always cap Remotion renders at `--concurrency=1`, use `--scale=0.5` for still audits, never run unasked builds or dev servers, and verify zero orphan Chromium/Remotion processes after rendering.
+3. **PC Resource Discipline**: Master's PC (`i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11) must stay responsive — follow Rendering in `AGENTS.md`, use `--scale=0.5` for still audits, never run unasked builds or dev servers, and verify zero orphan Chromium/Remotion processes after rendering.
 4. **Honest Visual Audits**: Inspect rendered stills/filmstrips pixel-by-pixel before full renders; never claim UI mockups are "identical" to real Apple OS.
 5. **No Watermark**: Keep videos clean (`watermark: undefined`).
-6. **Git Hygiene**: Never add `Co-Authored-By` or AI attribution; confirm commit messages with Master before committing; keep `public/assets/icons/os27/` excluded via `.gitignore`.
+6. **Git Hygiene**: Never add `Co-Authored-By` or AI attribution; commit and push without confirming the message; keep `public/assets/icons/os27/` and `public/assets/wallpapers/` excluded via `.gitignore`.

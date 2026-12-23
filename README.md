@@ -51,7 +51,7 @@ lyric-video/
 └── package.json                 # Dependencies & scripts
 ```
 
-Start with [`docs/README.md`](docs/README.md) for a modular engineering and motion-design breakdown of the repository.
+Agents start with [`AGENTS.md`](AGENTS.md): decisions, render workflow and status. See [`docs/README.md`](docs/README.md) for a modular engineering and motion-design breakdown of the repository.
 
 ---
 

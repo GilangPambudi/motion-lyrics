@@ -4,7 +4,7 @@
 
 Target machine: Intel `i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11.
 
-1. **Always Cap Concurrency to 1**: `remotion.config.ts` enforces `Config.setConcurrency(1)`, `codec: "h264"`, `imageFormat: "jpeg"`. Always keep `--concurrency=1` on `remotion render` commands.
+1. **Concurrency**: `remotion.config.ts` defaults to `Config.setConcurrency(1)`, `codec: "h264"`, `imageFormat: "jpeg"`. Use `--concurrency=3` when Master is not gaming; see Rendering in [`../AGENTS.md`](../AGENTS.md).
 2. **Note on `remotion still`**: Do NOT pass `--concurrency=1` to `npx remotion still` (Remotion v4 warns it is an unknown flag on `still` and will error in v5). Use `--scale=0.5 --log=error` for fast sequential visual audits.
 3. **Audit Stills Before Full Render**: Render targeted diagnostic frames (`--scale=0.5`) covering macro framing, transitions, Notification focus, Notebook folds, YouTube search/player, and Finale flip before running a ~3-minute full `1050`-frame render.
 4. **Check Free RAM & Orphan Processes**: Never leave background dev servers (`remotion studio`) running unasked. After every render batch, verify zero lingering `chrome-headless-shell` or `remotion` processes:
@@ -55,17 +55,6 @@ npm run lint
 10. **iOS `Search` Pill & Apple Music Bottom Spacing**:
     - Keep iOS `Search` pill at `bottom: 230` (clear gap above the `bottom: 56` dock) and Apple Music transport pill padded clear of the Home Indicator during opening `1.05x` framing.
 
-## 4. Current Repository Status (As of 2026-12-23)
+## 4. Current Repository Status
 
-1. **Code & Verification**:
-   - All 7 scenes + unified World A–D 3D camera + 6 highlight mechanics are implemented and passing `npm run typecheck` (`0`) and `npm run lint` (`0`) with zero code comments.
-   - `docs/`, `skills/os-kinetic-lyric/SKILL.md`, `README.md`, and `projects/love-me-not/{README.md,storyboard.md,data.ts}` are synchronized.
-2. **Rendered Outputs (`out/`, gitignored)**:
-   - `out/love-me-not-ios-portrait.mp4` — **Rendered & verified** (`11.34 MB`, `1080x1920`, `30 fps`, H.264 + AAC, `35.008s`, 12-tile filmstrip visually audited, `OrphanCount=0`).
-   - `out/love-me-not-macos-landscape.mp4` — **Not yet rendered as full MP4** (engine updated and 4 key diagnostic frames `f0136, f0238, f0685, f0960` visually audited; ready to run `npm run render:love-me-not:landscape` when Master requests).
-3. **Git Status**:
-   - Repository initialized on `main`; **no commits created yet** (awaiting Master's approval on initial commit message; `public/assets/icons/os27/` and `out/` are gitignored).
-4. **Optional Follow-Ups**:
-   - Render `LoveMeNotLandscape` (`1920x1080` macOS 27 MP4) if Master wants landscape output.
-   - Preview `iconStyle: "neutral"` vs `"os27"` side-by-side if Master wants to compare icon packs.
-   - Create initial git commit after confirming commit message with Master.
+See Status in [`../AGENTS.md`](../AGENTS.md).
