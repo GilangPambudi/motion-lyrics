@@ -49,6 +49,8 @@ In landscape the spin is timed from `google.typingStartSec`, so `notes.transitio
 
 `sway` (0 to 1) adds a slow continuous drift to the phone, message, music and YouTube cameras and a slow pull-out to the finale. Use it for slow songs, where long notes would leave the camera still. The default is 0. *Love Me Not* uses 0.35, enough to keep the camera from stopping between moves.
 
+When music continues long after the last word, set `closingPulse` (first beat and seconds per beat) and `closingPans` (camera moves to a closing word, by index) in `scenes.finale`. The last line then pulses on the beat and the camera travels over it until the fade. Both are off by default. See *Astaga Bercanda*.
+
 ## Fonts
 
 Inter for UI, Bebas Neue for paper and finale, Nothing You Could Do for the YouTube lyrics.

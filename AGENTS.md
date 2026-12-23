@@ -62,5 +62,6 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 | Love Me Not, landscape | Approved. v1 has the notification in the screen corner and the current YouTube layout |
 | Risalah Hati, portrait | v4 with gradient and wallpaper. Plain typing in the YouTube search comes with the next render |
 | Negoro Angin, portrait | v3 with gradient and wallpaper. Plain typing comes with the next render. Master confirmed "Mabur dhuwur" (16.6 to 18.5 s) by ear |
+| Astaga Bercanda, portrait | Claudia's v1 in 1080p, pink to purple, last line pulses on the beat to 38 s. Waits for Master's opinion and a timing check by ear |
 
 The first engine (`src/engine/LyricComposition.tsx`, `src/engine/scenes/`) is no longer registered. Ask Master before deleting it.

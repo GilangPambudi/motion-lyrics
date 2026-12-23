@@ -65,6 +65,7 @@ lyric-video/
 │       └── data.ts              # Typed lyric timings, UI copy, and scene cues
 │   └── risalah-hati/            # Song project: "Risalah Hati" — Yura Yunita, Dewa 19 (portrait only)
 │   └── negoro-angin/            # Song project: "Negoro Angin" — Muslih Fvnky (portrait only)
+│   └── astaga-bercanda/         # Song project: "Astaga Bercanda" — Akbar Chalay & Mingse (portrait only)
 ├── skills/
 │   └── os-kinetic-lyric/
 │       └── SKILL.md             # Full motion design, palette, easing, and sync spec
@@ -91,6 +92,7 @@ Agents start with [`AGENTS.md`](AGENTS.md): decisions, render workflow and statu
 | `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "macos"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotLandscape` |
 | `risalah-hati` | Risalah Hati — Yura Yunita, Dewa 19 | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `41.0s` (`1230` frames) | `30` | `RisalahHatiPortrait` |
 | `negoro-angin` | Negoro Angin — Muslih Fvnky | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `38.0s` (`1140` frames) | `30` | `NegoroAnginPortrait` |
+| `astaga-bercanda` | Astaga Bercanda (Thailand Edit) — Akbar Chalay & Mingse | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `38.0s` (`1140` frames) | `30` | `AstagaBercandaPortrait` |
 
 ---
 

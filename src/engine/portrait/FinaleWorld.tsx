@@ -6,6 +6,7 @@ import {
   estimateWidth,
   joinWords,
   LONG_PAN,
+  Move,
   path,
   PUSH,
   ramp,
@@ -24,6 +25,17 @@ const wordCenter = (words: TimedWord[], index: number): number =>
     "display"
   ) +
   estimateWidth(words[index].text, FONT_SIZE, "display") / 2;
+
+const beat = (
+  seconds: number,
+  pulse: KineticFinaleSceneConfig["closingPulse"]
+): number => {
+  if (!pulse || seconds < pulse.startSec) {
+    return 0;
+  }
+  const phase = ((seconds - pulse.startSec) / pulse.intervalSec) % 1;
+  return ramp(phase, 0, 0.15) * Math.pow(1 - phase, 2);
+};
 
 const Line: React.FC<{
   words: TimedWord[];
@@ -106,13 +118,23 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
           (1 - closingWeight),
       LONG_PAN,
     ],
+    ...(config.closingPans ?? []).map(
+      ({ startSec, durationSec, word }): Move => [
+        startSec * fps,
+        durationSec * fps,
+        wordCenter(bottom, word),
+        SWING,
+      ]
+    ),
   ]);
   const settled = bottomEnd + 8;
   const closing = Math.max(1, config.visualFadeOutEndSec * fps - settled);
-  const scale = path(frame, 0.52, [
-    [start + 2, 28, 1, PUSH],
-    [settled, closing, 1 - 0.3 * sway, SWING],
-  ]);
+  const scale =
+    path(frame, 0.52, [
+      [start + 2, 28, 1, PUSH],
+      [settled, closing, 1 - 0.3 * sway, SWING],
+    ]) *
+    (1 + 0.06 * beat(frame / fps, config.closingPulse));
   const yaw = path(frame, -8, [
     [start + 4, 28, 12.5, SWING],
     [flip - 13, 40, -10, SWING],

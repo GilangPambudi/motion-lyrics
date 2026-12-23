@@ -127,6 +127,8 @@ export type KineticFinaleSceneConfig = SceneWindow & {
   flipDurationSec?: number;
   closingGroups: KineticWordGroup[];
   pulseBeatsSec?: number[];
+  closingPulse?: { startSec: number; intervalSec: number };
+  closingPans?: { startSec: number; durationSec: number; word: number }[];
   visualFadeOutStartSec: number;
   visualFadeOutEndSec: number;
 };
