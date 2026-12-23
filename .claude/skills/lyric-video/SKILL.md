@@ -44,7 +44,9 @@ printf 'header = "Authorization: Bearer %s"\n' "$GROQ_API_KEY" | curl -sS -K - \
   -F temperature=0 -F "timestamp_granularities[]=word"
 ```
 
-Without a key, ask for the start second of each line and spread the words between them.
+In a cloud session the key can be a network secret for `api.groq.com`, which never shows up as a variable. So when `GROQ_API_KEY` is empty there, try the same request once without the `Authorization` header.
+
+If that fails too, ask for the start second of each line and spread the words between them.
 
 Whisper is often wrong in these places, so check them:
 
@@ -75,6 +77,7 @@ Changes to shared scenes must leave existing songs looking the same. Compare a f
 2. Take stills of every scene and look at them: `npx remotion still src/index.ts <CompositionId> out/f120.png --frame=120 --scale=0.35`. Look for cropped lyrics, empty frames and words that leave the frame.
 3. Ask before rendering any video. Then run `npx remotion render src/index.ts <CompositionId> out/<slug>-1080p.mp4 --concurrency=1`.
 4. After the render, view one frame per second and look for frozen stretches.
-5. If rendering is not possible in this environment, say so and push the code. The media files have to be copied by hand to the machine that renders.
+5. In a cloud session, if Remotion cannot download its browser, add `--browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing`.
+6. If rendering is not possible in this environment, say so and push the code. The media files have to be copied by hand to the machine that renders.
 
 Commit in Conventional Commits style with no AI attribution, after checking that `git status` shows no audio, pictures or `.env`.
