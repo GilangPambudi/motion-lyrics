@@ -175,8 +175,10 @@ const LOVE_ME_NOT_BASE: Omit<
       channelInitials: "RL",
       channelAvatarSrc: "projects/love-me-not/channel.jpg",
       viewsLabel: "120M views",
+      subscribersLabel: "339K subscribers",
+      likesLabel: "1.2M",
       notificationBadge: "17+",
-      timestampDisplay: "2:14 / 3:39",
+      timestampDisplay: "2:14 / 3:38",
       subtitles: [
         {
           text: "All this time I'm thinking",

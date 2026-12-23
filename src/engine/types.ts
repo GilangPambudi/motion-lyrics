@@ -108,6 +108,8 @@ export type YouTubeSceneConfig = SceneWindow & {
   channelName?: string;
   channelAvatarSrc?: string;
   viewsLabel?: string;
+  subscribersLabel?: string;
+  likesLabel?: string;
   comment?: string;
   notificationBadge?: string;
   timestampDisplay?: string;

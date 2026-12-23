@@ -14,7 +14,7 @@ Project configuration and motion specification for **"Love Me Not"** by **Ravyn 
 | **Edited Duration** | `35.0s` (`1050` frames @ `30fps`) |
 | **Audio Path** | `public/projects/love-me-not/audio.ogg` |
 | **Album Cover** | `public/projects/love-me-not/cover.jpg` (gitignored; music scene. Remove `albumCoverSrc` from `data.ts` to use the plain label) |
-| **Channel Photo** | `public/projects/love-me-not/channel.jpg` (gitignored; https://www.youtube.com/@RavynLenae). Title, length and view count come from the official music video as seen on 2026-12-24 |
+| **Channel Photo** | `public/projects/love-me-not/channel.jpg` (gitignored; https://www.youtube.com/@RavynLenae). Title, length, views, likes and subscribers come from the official music video as seen on 2026-12-24 |
 | **Audio Tail Fade** | Smooth fade-out from `33.4s` to `35.0s` (`frames 1002–1050`) |
 | **Visual Tail Fade** | Global fade to `#000000` from `34.2s` to `34.85s` (`frames 1026–1046`), holding `#000000` through `35.0s` (`frame 1050`) |
 

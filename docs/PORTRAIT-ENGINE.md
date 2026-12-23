@@ -34,7 +34,8 @@ In landscape the spin is timed from `google.typingStartSec`, so `notes.transitio
 | `Phone.tsx` | iPhone body, status bar, Dynamic Island, home indicator |
 | `PhoneWorld.tsx` | Notes, swipe to Safari, search, notification banner, vertical whip |
 | `DesktopWorld.tsx` | macOS desktop, Notes and Safari windows, notification banner |
-| `BrowserWorld.tsx` | YouTube in a browser window, for landscape |
+| `BrowserWorld.tsx` | YouTube in a browser window, for landscape, in the current desktop layout |
+| `YouTubeIcon.tsx` | Icons of the desktop YouTube page |
 | `TrafficLights.tsx` | macOS window buttons |
 | `MessagesWorld.tsx` | iMessage bubbles rising from behind the input bar |
 | `MusicWorld.tsx` | Lyric lines at different depths, dolly, pan, spin out |
