@@ -1,0 +1,39 @@
+# Portrait Engine (`src/engine/portrait/`)
+
+Every project with `platform: "ios"` renders through `PortraitComposition`. Landscape (`platform: "macos"`) still uses `LyricComposition` and `src/engine/scenes/`. The iOS branches left in those older scenes are unused.
+
+The motion comes from a new frame-by-frame measurement of the reference video. Where `MOTION-AND-HIGHLIGHTS.md` disagrees with this file about portrait, this file wins.
+
+## Rules
+
+1. **Moves overlap.** Position, scale, yaw and pitch are separate tracks with their own start frames. A new move starts before the old one ends.
+2. **No springs and no expo-out starts.** Curves have a real ease-in and a long tail. They live in `motion.ts`.
+3. **Tilt is perspective.** Use `rotateY` and `rotateX` with a strong lens (760 to 1300 px), not `rotateZ`. The yaw changes side between moves.
+4. **Words are invisible until sung.** They fade in linearly. Only music words rise and only search letters lift.
+5. **Blur is a half-frame shutter.** `ShutterBlur` averages sub-frame copies of the whole picture, so fast objects smear and still ones stay sharp. It is on only in the ranges listed in `PortraitComposition`; depth 3 is 8 copies, 4 is 16, 5 is 32. More copies mean slower renders.
+6. **Everything must accept fractional frames.** `ShutterBlur` asks for times between frames, so never round `useCurrentFrame()`.
+
+## Files
+
+| File | Content |
+|---|---|
+| `motion.ts` | Curves, `path()` (overlapping moves to absolute targets), `ramp()`, text width estimates for camera aims |
+| `Stage.tsx` | Camera: puts a world point at a screen point, with scale, depth and rotation |
+| `ShutterBlur.tsx` | Motion blur |
+| `Phone.tsx` | iPhone body, status bar, Dynamic Island, home indicator |
+| `PhoneWorld.tsx` | Notes, swipe to Safari, search, notification banner, vertical whip |
+| `MessagesWorld.tsx` | iMessage bubbles rising from behind the input bar |
+| `MusicWorld.tsx` | Lyric lines at different depths, dolly, pan, spin out |
+| `PaperWorld.tsx` | Spin in, ruled paper, phrase pairs rolling as one prism |
+| `YouTubeWorld.tsx` | Search, player, handwritten lyrics. The progress bar and clock run in real time from `timestampDisplay` |
+| `FinaleWorld.tsx` | Large type, 180 degree roll, closing pan, fade |
+
+## Fonts
+
+Inter for UI, Bebas Neue for paper and finale, Nothing You Could Do for the YouTube lyrics.
+
+## Known limits
+
+- Camera aims use estimated text widths. Check a still of each scene when adding a song.
+- `PaperWorld` expects at least three phrases: two that share the first prism, and the rest, whose first two lines form the second.
+- Word times for *Love Me Not* were kept from the first version and have not been checked against the vocal.

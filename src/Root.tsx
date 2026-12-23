@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { SONG_PROJECTS } from "../projects/registry";
 import { LyricComposition } from "./engine/LyricComposition";
+import { PortraitComposition } from "./engine/portrait/PortraitComposition";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -10,7 +11,9 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           key={project.id}
           id={project.id}
-          component={LyricComposition}
+          component={
+            project.platform === "ios" ? PortraitComposition : LyricComposition
+          }
           durationInFrames={Math.round(project.durationSec * project.fps)}
           fps={project.fps}
           width={project.width}

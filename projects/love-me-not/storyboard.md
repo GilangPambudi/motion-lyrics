@@ -1,5 +1,7 @@
 # Storyboard: Love Me Not — Ravyn Lenae
 
+> Word times apply to both formats. Camera, layout and transition notes describe landscape only. For portrait see [`docs/PORTRAIT-ENGINE.md`](../../docs/PORTRAIT-ENGINE.md).
+
 - **Compositions**: `LoveMeNotPortrait` (`1080x1920`, Portrait 9:16, `platform: "ios"`) & `LoveMeNotLandscape` (`1920x1080`, Landscape 16:9, `platform: "macos"`)
 - **Frame Rate / Duration**: `30fps` | `35.0s` (`frames 0–1050`)
 - **Tempo**: ~110 BPM

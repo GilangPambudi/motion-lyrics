@@ -1,0 +1,154 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Audio,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { LyricCompositionProps, LyricProjectConfig } from "../types";
+import { FinaleWorld } from "./FinaleWorld";
+import { MessagesWorld } from "./MessagesWorld";
+import { ramp, WHIP_ACROSS } from "./motion";
+import { MusicWorld } from "./MusicWorld";
+import { PaperWorld } from "./PaperWorld";
+import { PhoneWorld } from "./PhoneWorld";
+import { ShutterBlur } from "./ShutterBlur";
+import { YouTubeWorld } from "./YouTubeWorld";
+
+const WHIP_DISTANCE = 1700;
+
+const anchors = ({ scenes }: LyricProjectConfig, fps: number) => {
+  const appSwitch =
+    (scenes.notes.transitionOutSec ?? scenes.notes.endSec - 0.45) * fps;
+  const alert = scenes.google.notification.appearSec * fps;
+  const messages = scenes.imessage.startSec * fps;
+  const music = scenes.musicPlayer.startSec * fps;
+  const paper = scenes.notebook.startSec * fps;
+  const youtube = scenes.youtube.startSec * fps;
+  const pull = scenes.youtube.zoomOutStartSec * fps;
+  const finale = scenes.finale.startSec * fps;
+  const flip = scenes.finale.flipStartSec * fps;
+  return { appSwitch, alert, messages, music, paper, youtube, pull, finale, flip };
+};
+
+const World: React.FC<LyricCompositionProps> = ({ project }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { scenes } = project;
+  const { messages, music, paper, youtube, finale } = anchors(project, fps);
+
+  const phoneExit = messages - 9;
+  const messagesEnter = messages - 3;
+  const whip = music - 21;
+  const across = ramp(frame, whip, 33, WHIP_ACROSS);
+  const youtubeEnter = youtube - 19;
+  const youtubeExit = finale - 16;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+      {frame < messagesEnter + 10 ? (
+        <PhoneWorld
+          notes={scenes.notes}
+          google={scenes.google}
+          iconStyle={project.iconStyle}
+          exitFrame={phoneExit}
+        />
+      ) : null}
+      {frame >= messagesEnter && frame < whip + 33 ? (
+        <MessagesWorld
+          config={scenes.imessage}
+          enterFrame={messagesEnter}
+          exitFrame={whip}
+          shiftX={-WHIP_DISTANCE * across}
+        />
+      ) : null}
+      {frame >= whip && frame < paper ? (
+        <MusicWorld
+          config={scenes.musicPlayer}
+          shiftX={WHIP_DISTANCE * (1 - across)}
+          backdrop={ramp(frame, whip + 9, 18)}
+        />
+      ) : null}
+      {frame >= paper && frame < youtube + 10 ? (
+        <PaperWorld config={scenes.notebook} />
+      ) : null}
+      {frame >= youtube + 4 ? (
+        <AbsoluteFill
+          style={{
+            opacity: ramp(frame, youtube + 4, 30),
+            background:
+              "linear-gradient(135deg, #0E0204 0%, #320D0D 58%, #4E1E21 100%)",
+          }}
+        />
+      ) : null}
+      {frame >= finale - 6 ? <FinaleWorld config={scenes.finale} /> : null}
+      {frame >= youtubeEnter && frame < youtubeExit + 31 ? (
+        <YouTubeWorld
+          config={scenes.youtube}
+          enterFrame={youtubeEnter}
+          exitFrame={youtubeExit}
+        />
+      ) : null}
+      <AbsoluteFill
+        style={{
+          backgroundColor: "#000000",
+          opacity: ramp(
+            frame,
+            scenes.finale.visualFadeOutStartSec * fps,
+            (scenes.finale.visualFadeOutEndSec -
+              scenes.finale.visualFadeOutStartSec) *
+              fps
+          ),
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export const PortraitComposition: React.FC<LyricCompositionProps> = ({
+  project,
+}) => {
+  const { fps } = useVideoConfig();
+  const a = anchors(project, fps);
+  const fadeStart = project.audioFadeOutStartSec;
+  const fadeEnd = project.audioFadeOutEndSec;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+      <Audio
+        src={staticFile(project.audioSrc)}
+        volume={(f) =>
+          fadeStart === undefined || fadeEnd === undefined
+            ? 1
+            : interpolate(f / fps, [fadeStart, fadeEnd], [1, 0], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })
+        }
+      />
+      <ShutterBlur
+        ranges={[
+          [3, 14],
+          [a.appSwitch - 11, a.appSwitch + 22],
+          [a.alert - 6, a.alert + 12],
+          [a.messages - 6, a.messages + 2, 5],
+          [a.messages - 9, a.messages + 14],
+          [a.music - 5, a.music + 3, 4],
+          [a.music - 44, a.music + 18],
+          [a.paper - 4, a.paper + 2, 4],
+          [a.paper - 15, a.paper + 12],
+          [a.youtube - 14, a.youtube + 6],
+          [a.pull - 2, a.pull + 20],
+          [a.finale - 12, a.finale + 4, 4],
+          [a.flip + 2, a.flip + 11, 4],
+          [a.finale - 14, a.flip + 20],
+          [a.flip + 21, a.flip + 62],
+        ]}
+      >
+        <World project={project} />
+      </ShutterBlur>
+    </AbsoluteFill>
+  );
+};
