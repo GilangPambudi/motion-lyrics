@@ -6,8 +6,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { UI_FONT_FAMILY } from "../fonts";
-import { MusicPlayerSceneConfig } from "../types";
+import {
+  ONEUI_FONT_FAMILY,
+  UI_FONT_FAMILY,
+  WINDOWS_UI_FONT_FAMILY,
+} from "../fonts";
+import { MusicPlayerSceneConfig, PlatformStyle } from "../types";
 import {
   DOLLY,
   estimateWidth,
@@ -34,24 +38,39 @@ export type MusicWorldProps = {
   config: MusicPlayerSceneConfig;
   shiftX: number;
   backdrop: number;
+  platform?: PlatformStyle;
 };
 
 export const MusicWorld: React.FC<MusicWorldProps> = ({
   config,
   shiftX,
   backdrop,
+  platform,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const theme = useTheme();
   const wide = width > height;
+  const fontFamily =
+    platform === "windows"
+      ? WINDOWS_UI_FONT_FAMILY
+      : platform === "oneui"
+        ? ONEUI_FONT_FAMILY
+        : UI_FONT_FAMILY;
+  const widthFace =
+    platform === "windows" ? "windows" : platform === "oneui" ? "oneui" : "ui";
+  const coverRadius = platform === "windows" ? 12 : platform === "oneui" ? 28 : 20;
+  const coverShadow =
+    platform === "windows" || platform === "oneui"
+      ? "0 10px 20px rgba(0, 0, 0, 0.35)"
+      : undefined;
 
   const start = config.startSec * fps;
   const cut = config.endSec * fps;
   const active = splitLines(config.activeWords);
   const activeY = (i: number) => FIRST_LINE + LINE_STEP * (i + 1);
   const lineWidth = (i: number) =>
-    estimateWidth(joinWords(active[i]), FONT_SIZE, "ui");
+    estimateWidth(joinWords(active[i]), FONT_SIZE, widthFace);
   const rows = [
     { text: config.pastLine.split(", ").pop() ?? "", y: FIRST_LINE },
     ...config.upcomingLines.map((text, i) => ({
@@ -128,7 +147,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
               display: "flex",
               alignItems: "center",
               gap: 34,
-              fontFamily: UI_FONT_FAMILY,
+              fontFamily,
               color: "#FFFFFF",
             }}
           >
@@ -138,8 +157,9 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
                 style={{
                   width: 176,
                   height: 176,
-                  borderRadius: 20,
+                  borderRadius: coverRadius,
                   objectFit: "cover",
+                  boxShadow: coverShadow,
                 }}
               />
             ) : (
@@ -147,8 +167,9 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
                 style={{
                   width: 176,
                   height: 176,
-                  borderRadius: 20,
+                  borderRadius: coverRadius,
                   backgroundColor: config.albumAccentColor ?? "#CC3424",
+                  boxShadow: coverShadow,
                   display: "flex",
                   alignItems: "flex-end",
                   padding: 18,
@@ -174,7 +195,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
               style={{
                 ...lineStyle,
                 top: row.y,
-                fontFamily: UI_FONT_FAMILY,
+                fontFamily,
                 color: theme.mutedLyric,
                 transform: `translateZ(${i === 0 ? 60 : 150 + i * 45}px)`,
                 transformOrigin: "0 50%",
@@ -189,7 +210,7 @@ export const MusicWorld: React.FC<MusicWorldProps> = ({
               style={{
                 ...lineStyle,
                 top: activeY(i),
-                fontFamily: UI_FONT_FAMILY,
+                fontFamily,
                 color: "#FFFFFF",
                 transform: `translateZ(${100 + i * 30}px)`,
               }}

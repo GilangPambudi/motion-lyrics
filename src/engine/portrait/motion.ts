@@ -58,18 +58,32 @@ const DISPLAY_WIDTHS: Array<[string, number]> = [
   ["MW", 0.51],
 ];
 
+export type WidthFace = "ui" | "display" | "mono" | "oneui" | "windows";
+
+const MONO_WIDTH = 0.6;
+
+const UI_FACE_SCALE: Record<"ui" | "oneui" | "windows", number> = {
+  ui: 1,
+  oneui: 1.05,
+  windows: 1.03,
+};
+
 export const estimateWidth = (
   text: string,
   fontSize: number,
-  face: "ui" | "display"
+  face: WidthFace
 ): number => {
-  const table = face === "ui" ? UI_WIDTHS : DISPLAY_WIDTHS;
-  const fallback = face === "ui" ? 0.58 : 0.39;
+  if (face === "mono") {
+    return text.length * MONO_WIDTH * fontSize;
+  }
+  const table = face === "display" ? DISPLAY_WIDTHS : UI_WIDTHS;
+  const fallback = face === "display" ? 0.39 : 0.58;
+  const scale = face === "display" ? 1 : UI_FACE_SCALE[face];
   let total = 0;
   for (const char of text) {
     total += table.find(([chars]) => chars.includes(char))?.[1] ?? fallback;
   }
-  return total * fontSize;
+  return total * fontSize * scale;
 };
 
 export const splitLines = (words: TimedWord[]): TimedWord[][] => {

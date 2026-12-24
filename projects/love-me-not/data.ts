@@ -245,3 +245,19 @@ export const loveMeNotLandscape: LyricProjectConfig = {
   width: 1920,
   height: 1080,
 };
+
+export const loveMeNotWindows: LyricProjectConfig = {
+  ...LOVE_ME_NOT_BASE,
+  id: "LoveMeNotWindows",
+  platform: "windows",
+  width: 1920,
+  height: 1080,
+};
+
+export const loveMeNotOneUI: LyricProjectConfig = {
+  ...LOVE_ME_NOT_BASE,
+  id: "LoveMeNotOneUI",
+  platform: "oneui",
+  width: 1080,
+  height: 1920,
+};

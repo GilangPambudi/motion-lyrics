@@ -1,6 +1,6 @@
 export type Orientation = "portrait" | "landscape";
 
-export type PlatformStyle = "ios" | "macos";
+export type PlatformStyle = "ios" | "macos" | "windows" | "oneui";
 
 export type IconStyle = "os27" | "neutral";
 

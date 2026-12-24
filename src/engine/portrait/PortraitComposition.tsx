@@ -9,22 +9,21 @@ import {
 } from "remotion";
 import { LyricCompositionProps, LyricProjectConfig } from "../types";
 import { BrowserWorld } from "./BrowserWorld";
-import { DesktopWorld } from "./DesktopWorld";
 import { FinaleWorld } from "./FinaleWorld";
 import { MessagesWorld } from "./MessagesWorld";
 import { ramp, WHIP_ACROSS } from "./motion";
 import { MusicWorld } from "./MusicWorld";
 import { PaperWorld } from "./PaperWorld";
-import { PhoneWorld } from "./PhoneWorld";
+import { PLATFORM_PROFILES } from "./platforms";
 import { ShutterBlur } from "./ShutterBlur";
 import { DEFAULT_THEME, ThemeContext, useTheme } from "./theme";
 import { YouTubeWorld } from "./YouTubeWorld";
 
 const anchors = ({ scenes, platform }: LyricProjectConfig, fps: number) => {
-  const appSwitch =
-    platform === "macos"
-      ? scenes.google.typingStartSec * fps - 14
-      : (scenes.notes.transitionOutSec ?? scenes.notes.endSec - 0.45) * fps;
+  const desktop = PLATFORM_PROFILES[platform].formFactor === "desktop";
+  const appSwitch = desktop
+    ? scenes.google.typingStartSec * fps - 14
+    : (scenes.notes.transitionOutSec ?? scenes.notes.endSec - 0.45) * fps;
   const alert = scenes.google.notification.appearSec * fps;
   const messages = scenes.imessage.startSec * fps;
   const music = scenes.musicPlayer.startSec * fps;
@@ -39,13 +38,20 @@ const anchors = ({ scenes, platform }: LyricProjectConfig, fps: number) => {
 const World: React.FC<LyricCompositionProps> = ({ project }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { scenes } = project;
+  const { scenes, platform } = project;
   const { finaleBackdrop } = useTheme();
   const { messages, music, paper, youtube, finale } = anchors(project, fps);
-  const mac = project.platform === "macos";
-  const DeviceWorld = mac ? DesktopWorld : PhoneWorld;
-  const VideoWorld = mac ? BrowserWorld : YouTubeWorld;
-  const whipDistance = mac ? 2700 : 1700;
+  const profile = PLATFORM_PROFILES[platform];
+  const desktop = profile.formFactor === "desktop";
+  const DeviceWorld = profile.DeviceWorld;
+  const whipDistance = profile.whipDistance;
+  const nowPlaying = profile.passNowPlaying
+    ? {
+        coverSrc: scenes.musicPlayer.albumCoverSrc,
+        title: scenes.musicPlayer.title,
+        accentColor: scenes.musicPlayer.albumAccentColor,
+      }
+    : undefined;
 
   const phoneExit = messages - 15;
   const messagesEnter = messages - 10;
@@ -62,6 +68,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
           google={scenes.google}
           iconStyle={project.iconStyle}
           exitFrame={phoneExit}
+          nowPlaying={nowPlaying}
         />
       ) : null}
       {frame >= messagesEnter && frame < whip + 33 ? (
@@ -70,6 +77,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
           enterFrame={messagesEnter}
           exitFrame={whip}
           shiftX={-whipDistance * across}
+          platform={platform}
         />
       ) : null}
       {frame >= whip && frame < paper ? (
@@ -77,6 +85,7 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
           config={scenes.musicPlayer}
           shiftX={whipDistance * (1 - across)}
           backdrop={ramp(frame, whip + 9, 18)}
+          platform={platform}
         />
       ) : null}
       {frame >= paper && frame < youtube + 10 ? (
@@ -92,11 +101,30 @@ const World: React.FC<LyricCompositionProps> = ({ project }) => {
       ) : null}
       {frame >= finale - 6 ? <FinaleWorld config={scenes.finale} /> : null}
       {frame >= youtubeEnter && frame < youtubeExit + 31 ? (
-        <VideoWorld
-          config={scenes.youtube}
-          enterFrame={youtubeEnter}
-          exitFrame={youtubeExit}
-        />
+        desktop ? (
+          <BrowserWorld
+            config={scenes.youtube}
+            enterFrame={youtubeEnter}
+            exitFrame={youtubeExit}
+            platform={platform}
+          />
+        ) : (
+          <YouTubeWorld
+            config={scenes.youtube}
+            enterFrame={youtubeEnter}
+            exitFrame={youtubeExit}
+            platform={platform}
+            statusTime={
+              profile.passStatusToYouTube ? scenes.notes.statusTime : undefined
+            }
+            batteryPercent={
+              profile.passStatusToYouTube
+                ? scenes.notes.batteryPercent
+                : undefined
+            }
+            nowPlaying={nowPlaying}
+          />
+        )
       ) : null}
       <AbsoluteFill
         style={{

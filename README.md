@@ -1,13 +1,15 @@
 # motion-lyrics
 
-Reusable Remotion v4 multi-UI kinetic lyric video engine, agent skill specification, and multi-song project workspace with a **Dual-Platform Architecture**.
+Reusable Remotion v4 multi-UI kinetic lyric video engine, agent skill specification, and multi-song project workspace with a **Multi-Platform Architecture**.
 
-The visual language escalates through seven synchronized digital-to-analog scenes—**Notes -> Google Search + Push Notification -> OLED iMessage -> Streaming Music Player -> 3D Ruled Notebook Paper -> 2026 YouTube Glass-Pill Search-to-Player -> Kinetic Typography Finale**—at `30fps` across two native **iOS 27 / macOS 27 Liquid Glass** OS targets:
+The visual language escalates through seven synchronized digital-to-analog scenes—**Notes/Notepad -> Google Search + Push Notification -> iMessage/WhatsApp -> Streaming Music Player -> 3D Ruled Notebook Paper -> YouTube Search-to-Player -> Kinetic Typography Finale**—at `30fps` across four OS targets:
 
-- **Portrait 9:16 (`1080x1920`, `platform: "ios"`)**: A full iPhone in 3D with full-screen apps, a swipe between Notes and Safari, a system-width notification banner, handwritten YouTube lyrics, overlapping camera moves and half-frame motion blur. `iconStyle: "os27" | "neutral"` picks the notification icon. See [`docs/PORTRAIT-ENGINE.md`](docs/PORTRAIT-ENGINE.md).
-- **Landscape 16:9 (`1920x1080`, `platform: "macos"`)**: A macOS desktop in 3D with floating Notes and Safari windows, menu bar and dock, a top-right notification banner and YouTube in a browser window. It shares the camera, motion rules, blur and remaining scenes with portrait.
+- **Portrait 9:16 (`1080x1920`, `platform: "ios"`)**: A full iPhone in 3D with full-screen apps, a swipe between Notes and Safari, a system-width notification banner, iMessage, handwritten YouTube lyrics, overlapping camera moves and half-frame motion blur. `iconStyle: "os27" | "neutral"` picks the notification icon. See [`docs/PORTRAIT-ENGINE.md`](docs/PORTRAIT-ENGINE.md).
+- **Landscape 16:9 (`1920x1080`, `platform: "macos"`)**: A macOS desktop in 3D with floating Notes and Safari windows, menu bar and dock, a top-right notification banner, iMessage, and YouTube in a browser window.
+- **Landscape 16:9 (`1920x1080`, `platform: "windows"`)**: A Windows 11 25H2/26H2 desktop (Fluent 2, 125% DPI, `OpenSans` + `CascadiaMono`) with 3-layer Mica Alt Notepad (`lyrics.txt` tab with concave flares & unsaved dot, formatting + Copilot, live `Ln/Col/characters`), Microsoft Edge (Profile, Tab Search, Copilot, Favorites star, rounded viewport bezel), taskbar Weather pill + WinUI Search + active indicators + Quick Settings pill + equal-weight clock/numeric date + unread bell, bottom-right opaque Toast (no inline reply, attribution header with `•••`/`×` + circular sender avatar), WhatsApp WebView2 (`#161717` / `#144D37`, CSS doodle tile, single floating pill composer), and YouTube in an Edge window with Windows caption buttons.
+- **Portrait 9:16 (`1080x1920`, `platform: "oneui"`)**: An Android One UI 9 / 8.5 phone (Galaxy S26 Ultra, `DMSans`) in an Armor Aluminum 2 frame (`SCREEN_RADIUS = 98`, earpiece slit, right-edge buttons, `56px` center punch-hole, `316×9` slim gesture bar) with One UI 9 status bar (`Wi-Fi → 5G+Signal → Battery Pill 27px/800` + live music Now Bar pill), Samsung Notes dark mode (floating chrome, Reading mode/Attach/`⋮`, active S Pen `#387AFF`, Highlighter, Eraser, Undo/Redo), Samsung Internet v29+ split floating bottom pills (Galaxy AI sparkle, `[3]` tabs, `≡`), opaque notification card with squircle WhatsApp icon + pure-SVG Edge Lighting sweep, WhatsApp Android (`#0A1014` / `#144D37`, CSS doodle tile, `#21C063` Mic FAB), and YouTube Android 2026 (Material `←`, red→magenta progress bar, `Like|Dislike` pill, `subscribersLabel`, Comments avatar/count, Up Next stub).
 
-> **Pre-Build & Pre-Render Platform Gate:** Always confirm before building or rendering whether the target is **Portrait 9:16 (iOS)**, **Landscape 16:9 (macOS/iPadOS)**, or **Both**.
+> **Pre-Build & Pre-Render Platform Gate:** Always confirm before building or rendering whether the target is **iOS Portrait 9:16**, **macOS Landscape 16:9**, **Windows 11 Landscape 16:9**, **Android One UI Portrait 9:16**, or a combination.
 
 ---
 
@@ -103,6 +105,8 @@ Agents start with [`AGENTS.md`](AGENTS.md): decisions, render workflow and statu
 |---|---|---|---|---|---|---|
 | `love-me-not` | Love Me Not — Ravyn Lenae | Portrait 9:16 (`platform: "ios"`) | `1080x1920` | `35.0s` (`1050` frames) | `30` | `LoveMeNotPortrait` |
 | `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "macos"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotLandscape` |
+| `love-me-not` | Love Me Not — Ravyn Lenae | Landscape 16:9 (`platform: "windows"`) | `1920x1080` | `35.0s` (`1050` frames) | `30` | `LoveMeNotWindows` |
+| `love-me-not` | Love Me Not — Ravyn Lenae | Portrait 9:16 (`platform: "oneui"`) | `1080x1920` | `35.0s` (`1050` frames) | `30` | `LoveMeNotOneUI` |
 
 `npx remotion compositions src/index.ts` lists every composition on your computer, your own songs included.
 
