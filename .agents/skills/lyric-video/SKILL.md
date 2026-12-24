@@ -20,7 +20,7 @@ Ask these together, before creating files. Use your question tool if you have on
 3. **Look.** Same fonts and layout with colours from the cover (recommended), or something else.
 4. **Ending**, only when the music runs on for more than about 3 s after the last word: cut it there, or keep the whole clip.
 
-If the audio or the lyrics are missing, ask for them. Never fill in lyrics from memory.
+If Master gives a YouTube link but no clip, get the song with the Pambudi MCP `watch` tool and cut the part that holds the lyrics. If that tool is missing or fails, ask for the clip. If the lyrics are missing, ask for them. Never fill in lyrics from memory.
 
 ## 2. Find the pictures
 
