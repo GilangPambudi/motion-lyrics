@@ -5,13 +5,14 @@ import { ThemeContext } from "../../src/engine/portrait/theme";
 import { Card } from "./card.tsx";
 import { PlaybackClock } from "./clock.ts";
 import { findLyrics } from "./lyrics.ts";
-import { DEFAULT_TINT, readTint, themeFrom } from "./palette.ts";
+import { DEFAULT_TINT, readTint, sharpestCover, themeFrom } from "./palette.ts";
 import type { Tint } from "./palette.ts";
-import { PORT_NAME } from "./playback.ts";
+import { HIDE_OVERLAY, PORT_NAME } from "./playback.ts";
 import type { PlaybackState } from "./playback.ts";
 import { HEIGHT, WIDTH } from "./remotion.tsx";
 import { Sequence } from "./sequence.tsx";
 import { planShow, runAt } from "./show.ts";
+import type { ShownSong } from "./show.ts";
 import type { Lyrics } from "./timeline.ts";
 
 type Status = "waiting" | "loading" | "ready" | "missing" | "failed" | "closed";
@@ -22,12 +23,17 @@ const OFFSET_LIMIT_MS = 3000;
 const RECONNECT_MS = 1500;
 const SETTLE_MS = 350;
 const CARD_FADE_SEC = 0.4;
+const SHARP_COVER_PX = 300;
+const IDLE_MS = 2200;
 
 const clock = new PlaybackClock();
-const tabId = Number(new URLSearchParams(location.search).get("tab"));
+const params = new URLSearchParams(location.search);
+const overlay = params.get("mode") === "overlay";
+let hideOverlay = () => {};
 const session = {
   offsetMs: 0,
   playback: null as PlaybackState | null,
+  song: null as ShownSong | null,
   status: "waiting" as Status,
   lyrics: null as Lyrics | null,
   tint: DEFAULT_TINT as Tint,
@@ -36,23 +42,51 @@ const session = {
 
 const songTime = () => clock.position(Date.now()) + session.offsetMs / 1000;
 
+const find = (id: string) => document.getElementById(id)!;
+
+const showLevel = () => {
+  const level = session.lyrics?.precision;
+  find("level").textContent =
+    level === "word" ? "Waktu per kata" : level === "line" ? "Waktu per baris" : "";
+};
+
+const showShift = () => {
+  const seconds = Math.abs(session.offsetMs / 1000).toLocaleString("id-ID", {
+    minimumFractionDigits: 1,
+  });
+  find("shift").textContent = session.offsetMs
+    ? `${session.offsetMs > 0 ? "+" : "−"}${seconds} dtk`
+    : "Pas";
+};
+
 const loadSong = async (state: PlaybackState) => {
   const stillPlaying = () => session.playback?.key === state.key;
   session.lyrics = null;
+  session.song = { ...state.song, cover: "" };
+  showLevel();
   session.status = "loading";
   session.version++;
   await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
   if (!stillPlaying()) return;
-  void readTint(state.song.cover).then((found) => {
+  const showCover = async (cover: string) => {
+    const tint = await readTint(cover);
     if (!stillPlaying()) return;
-    session.tint = found;
+    session.song = { ...state.song, cover };
+    session.tint = tint;
     session.version++;
-  });
+  };
+  const sharpest = sharpestCover(session.playback!.song.covers);
+  void sharpest.then(({ cover }) => showCover(cover));
   try {
     const found = await findLyrics(state.song);
     if (!stillPlaying()) return;
     session.lyrics = found;
     session.status = found ? "ready" : "missing";
+    const spare = found?.cover;
+    if (spare) {
+      void sharpest.then(({ width }) => (width < SHARP_COVER_PX ? showCover(spare) : undefined));
+    }
+    showLevel();
   } catch (error) {
     console.error("Lyrics could not be loaded", error);
     if (stillPlaying()) session.status = "failed";
@@ -68,24 +102,29 @@ const receive = (state: PlaybackState | null) => {
   if (!state.song.artists.length || !state.song.durationSec) return;
   if (!changed) return;
   session.offsetMs = Number(localStorage.getItem(OFFSET_KEY + state.key)) || 0;
+  showShift();
+  document.title = `${state.song.title} · Motion Lyrics`;
   void loadSong(state);
 };
 
-const connect = () => {
+const connect = async () => {
+  const tabId = overlay ? (await chrome.tabs.getCurrent())?.id : Number(params.get("tab"));
   if (!tabId) return;
   const port = chrome.tabs.connect(tabId, { name: PORT_NAME });
+  hideOverlay = () => port.postMessage(HIDE_OVERLAY);
   port.onMessage.addListener((message) => receive(message as PlaybackState | null));
   port.onDisconnect.addListener(() => {
     void chrome.runtime.lastError;
     session.playback = null;
     session.status = "closed";
     session.version++;
-    setTimeout(connect, RECONNECT_MS);
+    setTimeout(() => void connect(), RECONNECT_MS);
   });
 };
 
 const setOffset = (offset: number) => {
   session.offsetMs = Math.max(-OFFSET_LIMIT_MS, Math.min(OFFSET_LIMIT_MS, offset));
+  showShift();
   if (!session.playback) return;
   const key = OFFSET_KEY + session.playback.key;
   if (session.offsetMs) localStorage.setItem(key, String(session.offsetMs));
@@ -97,7 +136,9 @@ const shiftLyrics = (step: number) => setOffset(session.offsetMs + step);
 const toggleFullscreen = () =>
   document.fullscreenElement
     ? document.exitFullscreen()
-    : document.documentElement.requestFullscreen();
+    : document.documentElement.requestFullscreen().catch(() => undefined);
+
+const close = () => (overlay ? hideOverlay() : window.close());
 
 const cardDetail = (song: PlaybackState["song"]) => {
   if (session.status === "loading") return "Mencari lirik…";
@@ -109,8 +150,7 @@ const cardDetail = (song: PlaybackState["song"]) => {
 const App: React.FC = () => {
   const [, redraw] = useReducer((count: number) => count + 1, 0);
   const canvas = useRef<HTMLDivElement>(null);
-  const { lyrics, playback, status, tint, offsetMs } = session;
-  const song = playback?.song;
+  const { lyrics, playback, song, status, tint } = session;
   const theme = useMemo(() => themeFrom(tint), [tint]);
   const runs = useMemo(
     () => (lyrics && song ? planShow(lyrics.lines, song, theme.accent) : []),
@@ -142,7 +182,6 @@ const App: React.FC = () => {
   }, []);
 
   const time = songTime();
-  const position = time - offsetMs / 1000;
   const run = playback ? runAt(runs, time) : null;
   const before = runs.filter((item) => item.end <= time).pop();
   const after = runs.find((item) => item.start > time);
@@ -152,8 +191,7 @@ const App: React.FC = () => {
   );
 
   return (
-    <>
-      <div id="canvas" ref={canvas}>
+    <div id="canvas" ref={canvas}>
         <ThemeContext.Provider value={theme}>
           {run ? (
             <Sequence key={run.start} run={run} time={time} />
@@ -161,7 +199,7 @@ const App: React.FC = () => {
             <Card
               title={playback.song.title}
               detail={cardDetail(playback.song)}
-              cover={playback.song.cover}
+              cover={song?.cover ?? ""}
               time={time}
               opacity={Math.max(0, Math.min(1, edge / CARD_FADE_SEC))}
             />
@@ -170,8 +208,8 @@ const App: React.FC = () => {
               title={status === "closed" ? "Tab Spotify tertutup" : "Putar lagu di Spotify Web"}
               detail={
                 status === "closed"
-                  ? "Buka lagi open.spotify.com, lalu klik ikon ekstensinya."
-                  : "Kalau lagunya sudah jalan, tutup jendela ini lalu klik ikon ekstensinya lagi."
+                  ? "Buka lagi open.spotify.com, lalu klik ikon Motion Lyrics."
+                  : "Kalau lagunya sudah jalan, tutup jendela ini lalu buka lagi dari ikon Motion Lyrics."
               }
               cover=""
               time={0}
@@ -179,60 +217,45 @@ const App: React.FC = () => {
             />
           )}
         </ThemeContext.Provider>
-      </div>
-      <div id="bar">
-        <span id="clock" data-time={time} data-at={Date.now()}>
-          {`v${chrome.runtime.getManifest().version} · Spotify ${Math.floor(position / 60)}:${(position % 60).toFixed(1).padStart(4, "0")} · posisi ${playback?.exact ? "milidetik" : "per detik"}`}
-        </span>
-        <span id="precision">
-          {lyrics
-            ? `${lyrics.precision === "word" ? "Waktu per kata" : "Waktu kata diperkirakan"} · ${lyrics.source}`
-            : ""}
-        </span>
-        <button onClick={() => shiftLyrics(-OFFSET_STEP_MS)} title="Panah kiri">
-          Lebih lambat
-        </button>
-        <button
-          id="reset"
-          disabled={offsetMs === 0}
-          onClick={() => setOffset(0)}
-          title="Kembali ke 0 (tombol 0)"
-        >
-          {offsetMs === 0
-            ? "Pas"
-            : `Reset (${offsetMs > 0 ? "+" : "−"}${Math.abs(offsetMs / 1000).toFixed(1)} dtk)`}
-        </button>
-        <button onClick={() => shiftLyrics(OFFSET_STEP_MS)} title="Panah kanan">
-          Lebih cepat
-        </button>
-        <button onClick={() => void toggleFullscreen()} title="Tombol F">
-          Layar penuh
-        </button>
-      </div>
-    </>
+    </div>
   );
 };
 
 let idle = 0;
 const wake = () => {
-  document.body.classList.add("awake");
+  document.body.classList.add("show");
   clearTimeout(idle);
-  idle = window.setTimeout(() => document.body.classList.remove("awake"), 2500);
+  idle = window.setTimeout(() => document.body.classList.remove("show"), IDLE_MS);
 };
 
+find("earlier").onclick = () => shiftLyrics(-OFFSET_STEP_MS);
+find("later").onclick = () => shiftLyrics(OFFSET_STEP_MS);
+find("shift").onclick = () => setOffset(0);
+find("full").onclick = () => void toggleFullscreen();
+find("close").onclick = close;
+document.addEventListener("fullscreenchange", () => {
+  find("full").textContent = document.fullscreenElement ? "Keluar layar penuh" : "Layar penuh";
+});
+document.addEventListener("dblclick", (event) => {
+  if (!(event.target as Element).closest("#bar")) void toggleFullscreen();
+});
 document.addEventListener("mousemove", wake);
 document.addEventListener("keydown", (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
-  if (event.repeat) return;
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
   const key = event.key.toLowerCase();
-  if (key === "arrowleft") shiftLyrics(-OFFSET_STEP_MS);
-  if (key === "arrowright") shiftLyrics(OFFSET_STEP_MS);
-  if (key === "0") setOffset(0);
-  if (["arrowleft", "arrowright", "0"].includes(key)) wake();
-  if (key === "f") void toggleFullscreen();
-  if (key === "r" && session.status === "failed" && session.playback) void loadSong(session.playback);
+  if (key === "f") {
+    void toggleFullscreen();
+  } else if (key === "[" || key === "]" || key === "0") {
+    if (key === "0") setOffset(0);
+    else shiftLyrics(key === "]" ? OFFSET_STEP_MS : -OFFSET_STEP_MS);
+    wake();
+  } else if (key === "escape" && overlay && !document.fullscreenElement) {
+    close();
+  } else if (key === "r" && session.status === "failed" && session.playback) {
+    void loadSong(session.playback);
+  }
 });
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(find("root")).render(<App />);
 wake();
-connect();
+void connect();

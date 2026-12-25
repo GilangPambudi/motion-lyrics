@@ -11,7 +11,6 @@ declare const chrome: {
     id?: string;
     lastError?: { message?: string };
     getURL(path: string): string;
-    getManifest(): { version: string };
     getContexts(filter: {
       contextTypes: string[];
     }): Promise<{ windowId: number; documentUrl?: string }[]>;
@@ -21,14 +20,16 @@ declare const chrome: {
     onConnect: ExtensionEvent<(port: ExtensionPort) => void>;
   };
   tabs: {
-    query(filter: { url: string }): Promise<{ id?: number }[]>;
+    query(filter: { url: string }): Promise<{ id?: number; windowId: number }[]>;
+    getCurrent(): Promise<{ id?: number } | undefined>;
+    create(options: { url: string }): Promise<unknown>;
+    update(tabId: number, options: { active: boolean }): Promise<unknown>;
     sendMessage(tabId: number, message: unknown): Promise<unknown>;
     connect(tabId: number, options: { name: string }): ExtensionPort;
   };
   scripting: {
     executeScript(options: { target: { tabId: number }; files: string[] }): Promise<unknown>;
   };
-  action: { onClicked: ExtensionEvent<() => void> };
   windows: {
     create(options: {
       url: string;

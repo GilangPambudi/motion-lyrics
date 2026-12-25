@@ -4,18 +4,20 @@ import { PlaybackClock } from "../src/clock.ts";
 import { chooseRecord, cleanTitle, pickLyrics } from "../src/lyrics.ts";
 import type { LyricRecord } from "../src/lyrics.ts";
 import { dominantTint } from "../src/palette.ts";
-import { largeCover, readClock } from "../src/playback.ts";
+import { largeCovers, readClock } from "../src/playback.ts";
 import type { PlaybackState, Song } from "../src/playback.ts";
 import { planShow, runAt, SCENES } from "../src/show.ts";
 import type { Scene } from "../src/show.ts";
 import { localTime, makePace } from "../src/pace.ts";
-import { fromLrc, fromLyricsFile, fromMux, spreadWords } from "../src/timeline.ts";
+import { fromLrc, fromLyricsFile, fromMux, wholeLine } from "../src/timeline.ts";
 import type { LyricLine } from "../src/timeline.ts";
 
-const song: Song = { title: "Song", artists: ["Band"], cover: "", durationSec: 200 };
+const song: Song & { cover: string } = {
+  title: "Song", artists: ["Band"], covers: [], cover: "", durationSec: 200,
+};
 
 const state = (change: Partial<PlaybackState>): PlaybackState => ({
-  song, key: "a", positionSec: 10, exact: true, measuredAt: 0, playing: true, ...change,
+  song, key: "a", positionSec: 10, measuredAt: 0, playing: true, ...change,
 });
 
 const record = (change: Partial<LyricRecord>): LyricRecord => ({
@@ -42,10 +44,12 @@ test("page values are read", () => {
   assert.equal(readClock("3:57"), 237);
   assert.equal(readClock("1:02:03"), 3723);
   assert.equal(readClock("--:--"), null);
-  assert.equal(
-    largeCover("https://i.scdn.co/image/ab67616d00004851abc"),
-    "https://i.scdn.co/image/ab67616d0000b273abc"
-  );
+  const id = "0123456789abcdef01234567";
+  assert.deepEqual(largeCovers(`https://i.scdn.co/image/ab67616d00004851${id}`), [
+    `https://i.scdn.co/image/ab67616d0000b273${id}`,
+  ]);
+  assert.equal(largeCovers(`https://cdn.example/image/ab67706c0000da84${id}`).length, 2);
+  assert.deepEqual(largeCovers("https://cdn.example/cover.jpg"), []);
 });
 
 test("word times are kept, pieces of one word are joined", () => {
@@ -75,10 +79,11 @@ test("word times are kept, pieces of one word are joined", () => {
   ]);
 });
 
-test("LRC lines get estimated words inside the line", () => {
+test("lines without word times come in whole, at their own time", () => {
   const lines = fromLrc("[ar:x]\n[00:10.50]halo dunia\n[00:12.00]\n[00:20.00][00:30.00]lagi");
   assert.deepEqual(lines.map((line) => line[0].start), [10.5, 20, 30]);
-  assert.ok(lines[0].at(-1)!.end <= 12);
+  assert.ok(lines.flat().every((word) => word.whole));
+  assert.ok(wholeLine("a b c d e f g h i j", 5, 12).at(-1)!.start - 5 <= 0.4);
 });
 
 test("records match title, artist and length, word times first", () => {
@@ -102,12 +107,15 @@ test("a duet gets the times of the duet, not of another version", () => {
     record({ artistName: "Band & Singer", duration: 201 }),
   ];
   assert.equal(chooseRecord(records, duet), records[1]);
-  const lyrics = (precision: "word" | "line", source: string) => ({ precision, source, lines: [] });
-  const mux = lyrics("line", "mux");
-  assert.equal(pickLyrics(mux, { ...lyrics("line", "lib"), sameVersion: true })?.source, "lib");
-  assert.equal(pickLyrics(mux, lyrics("line", "lib"))?.source, "mux");
-  assert.equal(pickLyrics(mux, lyrics("word", "lib"))?.source, "lib");
-  assert.equal(pickLyrics(lyrics("word", "mux"), lyrics("word", "lib"))?.source, "mux");
+  const found = (precision: "word" | "line", source: string, sameVersion: boolean) => ({
+    precision, source, sameVersion, lines: [],
+  });
+  const pick = (...pair: Parameters<typeof pickLyrics>) => pickLyrics(...pair)?.source;
+  assert.equal(pick(found("word", "mux", true), found("line", "lib", true)), "lib");
+  assert.equal(pick(found("word", "mux", true), found("word", "lib", false)), "mux");
+  assert.equal(pick(found("word", "mux", false), found("line", "lib", false)), "lib");
+  assert.equal(pick(found("line", "mux", true), found("line", "lib", false)), "lib");
+  assert.equal(pick(found("line", "mux", true), null), "mux");
 });
 
 test("the strongest cover colour is found", () => {
@@ -116,6 +124,14 @@ test("the strongest cover colour is found", () => {
   assert.ok(dominantTint([...red, ...grey]).hue < 20);
   assert.ok(dominantTint(grey).saturation < 0.1);
 });
+
+const spreadWords = (text: string, start: number, end: number): LyricLine => {
+  const words = text.trim().split(/\s+/);
+  const step = (end - start) / words.length;
+  return words.map((word, i) => ({
+    text: word, start: start + i * step, end: start + (i + 1) * step,
+  }));
+};
 
 const lyric = (count: number, step: number, words: string, from = 5): LyricLine[] =>
   Array.from({ length: count }, (_, i) =>
@@ -153,6 +169,8 @@ const cases: [string, LyricLine[]][] = [
   ["single words", lyric(30, 3, "").map((line) => line.slice(0, 1))],
   ["fast lines", lyric(120, 1.1, "cepat sekali lagu ini jalan")],
   ["long lines", lyric(20, 7, "ini baris yang panjang sekali sampai harus dibagi dua supaya muat")],
+  ["whole lines", Array.from({ length: 31 }, (_, i) => wholeLine(`satu baris utuh ${i}`, 5 + i * 5, 10 + i * 5))],
+  ["whole and timed lines", [...lyric(4, 3, "satu dua"), wholeLine("baris utuh", 18, 22), wholeLine("lagi", 23, 26), ...lyric(6, 3, "tiga empat lima", 27)]],
   [
     "gaps",
     [...lyric(5, 3, "satu dua tiga"), ...lyric(3, 3, "empat lima", 40), ...lyric(9, 3, "enam", 90)],
@@ -199,7 +217,7 @@ test("a pace runs at normal speed while words are sung and hurries in between", 
 });
 
 test("gaps leave room for the title card", () => {
-  const runs = planShow(cases[4][1], song, "#a00");
+  const runs = planShow(cases[6][1], song, "#a00");
   assert.equal(runAt(runs, 30), null);
   assert.ok(runAt(runs, 41));
 });

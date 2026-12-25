@@ -50,6 +50,20 @@ export const themeFrom = ({ hue, saturation }: Tint): PortraitTheme & { accent: 
 
 export const DEFAULT_TINT: Tint = { hue: 352, saturation: 0.6 };
 
+const widthOf = (source: string): Promise<number> =>
+  new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image.naturalWidth);
+    image.onerror = () => resolve(0);
+    image.src = source;
+  });
+
+export const sharpestCover = async (covers: string[]): Promise<{ cover: string; width: number }> => {
+  const widths = await Promise.all(covers.map(widthOf));
+  const width = Math.max(0, ...widths);
+  return { cover: covers[widths.indexOf(width)] ?? "", width };
+};
+
 export const readTint = async (cover: string): Promise<Tint> => {
   if (!cover) return DEFAULT_TINT;
   try {

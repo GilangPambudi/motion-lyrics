@@ -47,13 +47,16 @@ export type Run = { start: number; end: number; fade: number; scenes: Scene[] };
 
 type Take = { id: SceneId; lines: LyricLine[]; index: number };
 
-const GAP_SEC = 6;
+const GAP_SEC = 12;
 const MIN_SCENE_SEC = 2.6;
 const MAX_WORD_SEC = 2.5;
 const LONG_LINE = { words: 9, chars: 44 };
 
+export type ShownSong = Song & { cover: string };
+
 const FRAME = 1 / 30;
 const EARLY = 0.06;
+const WHOLE_LEAD = 0.2;
 const HOLD = 0.2;
 const MIN_ENTRY = 0.12;
 const WHIP_FRAMES = 21;
@@ -70,6 +73,16 @@ const LEADS = {
   subtitle: 0.9,
   finale: 0.6,
   flip: 0.5,
+};
+
+const WHOLE_LINES: Record<SceneId, number> = {
+  notes: 1,
+  google: 2,
+  chat: 2,
+  music: 1,
+  paper: Infinity,
+  youtube: 2,
+  finale: 2,
 };
 
 const LIMITS: Record<SceneId, { words: number; chars: number }> = {
@@ -130,10 +143,12 @@ const balance = (words: LyricWord[], count: number): LyricWord[][] => {
 export const prepare = (lines: LyricLine[]): LyricLine[] =>
   lines
     .map((line) =>
-      line.map((word) => ({ ...word, end: Math.min(word.end, word.start + MAX_WORD_SEC) }))
+      line.map((word) =>
+        word.whole ? word : { ...word, end: Math.min(word.end, word.start + MAX_WORD_SEC) }
+      )
     )
     .flatMap((line) => {
-      if (line.length <= LONG_LINE.words || textOf(line).length <= LONG_LINE.chars) return [line];
+      if (line[0].whole || line.length <= LONG_LINE.words || textOf(line).length <= LONG_LINE.chars) return [line];
       const cut = splitBest(line);
       return [line.slice(0, cut), line.slice(cut)];
     });
@@ -157,6 +172,31 @@ const allot = (lines: LyricLine[]): Take[][][] => {
     let at = 0;
     if (SCENES[turn] === "google") turn = 0;
     while (at < group.length) {
+      const whole = group.slice(at).findIndex((line) => !line[0].whole);
+      const wholeCount = whole < 0 ? group.length - at : whole;
+      if (wholeCount > 0) {
+        const fitting = SCENES.findIndex((id, i) => i >= turn && WHOLE_LINES[id] <= wholeCount);
+        if (fitting < 0) {
+          if (run.length) runs.push(run);
+          run = [];
+          turn = 0;
+          continue;
+        }
+        if (SCENES[fitting] === "google" && !run.length) {
+          turn = 0;
+          continue;
+        }
+        const lines = group.slice(at, at + WHOLE_LINES[SCENES[fitting]]);
+        run.push({ id: SCENES[fitting], lines, index });
+        index += lines.length;
+        at += lines.length;
+        turn = (fitting + 1) % SCENES.length;
+        if (turn === 0) {
+          runs.push(run);
+          run = [];
+        }
+        continue;
+      }
       let id = SCENES[turn];
       const { words, chars } = LIMITS[id];
       const lines = [group[at]];
@@ -166,6 +206,7 @@ const allot = (lines: LyricLine[]): Take[][][] => {
       while (
         (until() - lines[0][0].start < MIN_SCENE_SEC || wordCount() < words) &&
         group[at + lines.length] &&
+        !group[at + lines.length][0].whole &&
         charsOf([...lines, group[at + lines.length]]) <= chars
       ) {
         lines.push(group[at + lines.length]);
@@ -228,6 +269,9 @@ const wordLead = (id: SceneId, word: LyricWord, next: LyricWord | undefined) => 
 
 const cueLines = (id: SceneId, lines: LyricLine[], after: number): Cue[][] => {
   const words = lines.flat();
+  if (words[0].whole) {
+    return lines.map((line) => line.map((word) => ({ ...word, cue: word.start - WHOLE_LEAD })));
+  }
   let previous = Number.isFinite(after) ? after + 0.6 * (words[0].start - after) : after;
   let place = 0;
   return lines.map((line) =>
@@ -244,6 +288,7 @@ type Draft = { id: SceneId; index: number; lines: Cue[][]; parts: Cue[][] };
 
 const partsOf = (id: SceneId, lines: Cue[][]): Cue[][] => {
   const words = lines.flat();
+  if (words[0].whole && lines.length > 1 && id !== "chat") return lines;
   const cutBy = (fits?: (left: string, right: string) => boolean) => {
     const cut = splitBest(words, fits) as number;
     return [words.slice(0, cut), words.slice(cut)];
@@ -287,7 +332,7 @@ const zonesOf = ({ id, parts }: Draft): Zone[] => {
 
 export const planShow = (
   source: LyricLine[],
-  song: Song,
+  song: ShownSong,
   accent: string,
   today = new Date()
 ): Run[] => {
@@ -497,7 +542,7 @@ export const planShow = (
       const end = following
         ? enters.get(following[0])!
         : Math.min(
-            lastWord(last(run)).end + 1.2,
+            lastWord(last(run)).end + 3,
             nextGroup ? Math.max(lastWord(last(run)).start + 0.3, firstCue(nextGroup) - 1.4) : Infinity
           );
       const fade = following ? 0.1 : 0.5;

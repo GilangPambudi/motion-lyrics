@@ -12,6 +12,7 @@ export type LyricRecord = {
 };
 
 type MuxAnswer = {
+  track?: { duration?: number; cover?: { big?: string } };
   meta?: { level?: string; source?: { name?: string } };
   lines?: Parameters<typeof fromMux>[0];
 };
@@ -80,7 +81,9 @@ const request = async (url: string, params: Record<string, string>): Promise<unk
   throw problem;
 };
 
-const fromLrcMux = async (song: Song): Promise<Lyrics | null> => {
+export type Found = Lyrics & { sameVersion: boolean };
+
+const fromLrcMux = async (song: Song): Promise<Found | null> => {
   let answer: MuxAnswer | null = null;
   for (const title of new Set([song.title, cleanTitle(song.title)])) {
     answer = (await request("https://api.lrcmux.dev/get", {
@@ -98,10 +101,12 @@ const fromLrcMux = async (song: Song): Promise<Lyrics | null> => {
     precision: answer?.meta?.level === "word" ? "word" : "line",
     source: `LRCMux, ${answer?.meta?.source?.name ?? "?"}`,
     lines,
+    cover: answer?.track?.cover?.big,
+    sameVersion:
+      !answer?.track?.duration ||
+      Math.abs(answer.track.duration - song.durationSec) <= DURATION_TOLERANCE_SEC,
   };
 };
-
-type Found = Lyrics & { sameVersion?: boolean };
 
 const fromLrcLib = async (song: Song): Promise<Found | null> => {
   const title = cleanTitle(song.title);
@@ -126,11 +131,10 @@ const fromLrcLib = async (song: Song): Promise<Found | null> => {
   return lines.length ? { precision: "line", source: "LRCLIB", lines, sameVersion } : null;
 };
 
-export const pickLyrics = (mux: Lyrics | null, lib: Found | null): Lyrics | null => {
+export const pickLyrics = (mux: Found | null, lib: Found | null): Lyrics | null => {
   if (lib?.sameVersion) return lib;
-  if (mux?.precision === "word") return mux;
-  if (lib?.precision === "word") return lib;
-  return mux ?? lib;
+  if (mux?.precision === "word" && mux.sameVersion) return mux;
+  return lib ?? mux;
 };
 
 export const findLyrics = async (song: Song): Promise<Lyrics | null> => {
@@ -139,7 +143,9 @@ export const findLyrics = async (song: Song): Promise<Lyrics | null> => {
     mux.status === "fulfilled" ? mux.value : null,
     lib.status === "fulfilled" ? lib.value : null
   );
-  if (found) return found;
+  if (found) {
+    return { ...found, cover: mux.status === "fulfilled" ? mux.value?.cover : undefined };
+  }
   for (const answer of [mux, lib]) if (answer.status === "rejected") throw answer.reason;
   return null;
 };

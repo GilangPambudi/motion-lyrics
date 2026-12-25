@@ -1,4 +1,12 @@
-import { largeCover, PING, PORT_NAME, readClock } from "./playback.ts";
+import {
+  HIDE_OVERLAY,
+  imageId,
+  largeCovers,
+  PING,
+  PORT_NAME,
+  readClock,
+  SHOW_OVERLAY,
+} from "./playback.ts";
 import type { PlaybackState, Song } from "./playback.ts";
 
 type Port = Parameters<Parameters<typeof chrome.runtime.onConnect.addListener>[0]>[0];
@@ -18,7 +26,6 @@ const start = () => {
   let positionSec = 0;
   let measuredAt = 0;
   let playing = false;
-  let exact = false;
   let playingIcon = "";
   let lastIcon = "";
   let current: PlaybackState | null = null;
@@ -30,9 +37,21 @@ const start = () => {
 
   const readPosition = (): number | null => {
     const value = find("playback-duration")?.dataset.testPosition;
-    exact = Boolean(value) && Number.isFinite(Number(value));
-    if (exact) return Number(value) / 1000;
+    if (value && Number.isFinite(Number(value))) return Number(value) / 1000;
     return readClock(find("playback-position")?.textContent);
+  };
+
+  const readCovers = (bar: Element): string[] => {
+    const shown =
+      find<HTMLImageElement>("cover-art-image", bar) ??
+      bar.querySelector<HTMLImageElement>('img[src*="/image/"]');
+    const small = shown?.currentSrc || shown?.src || "";
+    const id = imageId(small);
+    const listed = (navigator.mediaSession.metadata?.artwork ?? []).map(({ src }) => src);
+    const twins = id
+      ? [...document.images].map((image) => image.src).filter((source) => source.includes(id))
+      : [];
+    return [...new Set([...largeCovers(small), ...listed, ...twins, small])].filter(Boolean);
   };
 
   const readSong = (): Song | null => {
@@ -52,11 +71,7 @@ const start = () => {
     return {
       title,
       artists: [...new Set(artists)],
-      cover: largeCover(
-        find<HTMLImageElement>("cover-art-image", bar)?.src ??
-          bar.querySelector<HTMLImageElement>('img[src*="i.scdn.co"]')?.src ??
-          ""
-      ),
+      covers: readCovers(bar),
       durationSec:
         (Number(range?.max) || 0) / 1000 ||
         (readClock(find("playback-duration")?.textContent) ?? 0),
@@ -91,8 +106,8 @@ const start = () => {
       positionSec = position;
       measuredAt = now;
     }
-    current = { song, key, positionSec, exact, measuredAt, playing };
-    const text = JSON.stringify(current);
+    current = { song, key, positionSec, measuredAt, playing };
+    const text = JSON.stringify({ ...current, song: { ...song, covers: [] } });
     if (text === sent) return;
     sent = text;
     for (const port of ports) port.postMessage(current);
@@ -115,14 +130,36 @@ const start = () => {
     update();
   };
 
+  let overlay: HTMLIFrameElement | null = null;
+  const hideOverlay = () => {
+    overlay?.remove();
+    overlay = null;
+    window.focus();
+  };
+  const showOverlay = () => {
+    if (overlay) return;
+    overlay = document.createElement("iframe");
+    overlay.src = chrome.runtime.getURL("stage.html?mode=overlay");
+    overlay.allow = "fullscreen";
+    overlay.title = "Motion Lyrics";
+    overlay.style.cssText =
+      "position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:2147483647;background:#000;color-scheme:normal";
+    overlay.addEventListener("load", () => overlay?.focus());
+    document.documentElement.append(overlay);
+  };
+
   chrome.runtime.onMessage.addListener((message, _sender, reply) => {
-    if (message !== PING) return;
+    if (message === SHOW_OVERLAY) showOverlay();
+    if (message !== PING && message !== SHOW_OVERLAY) return;
     update();
-    reply({ playing, song: current?.song.title ?? "" });
+    reply(current);
   });
   chrome.runtime.onConnect.addListener((port) => {
     if (port.name !== PORT_NAME) return;
     ports.add(port);
+    port.onMessage.addListener((message) => {
+      if (message === HIDE_OVERLAY) hideOverlay();
+    });
     port.onDisconnect.addListener(() => ports.delete(port));
     update();
     port.postMessage(current);

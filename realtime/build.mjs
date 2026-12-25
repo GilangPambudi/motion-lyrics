@@ -8,7 +8,7 @@ const ASSETS = ["fonts/selawik", "icons/windows11", "icons/whatsapp"];
 rmSync(path("dist"), { recursive: true, force: true });
 mkdirSync(path("dist"));
 await build({
-  entryPoints: ["spotify.ts", "background.ts", "stage.tsx"].map((name) => path(`src/${name}`)),
+  entryPoints: ["spotify.ts", "popup.ts", "stage.tsx"].map((name) => path(`src/${name}`)),
   outdir: path("dist"),
   bundle: true,
   minify: true,
@@ -27,8 +27,11 @@ await build({
   ],
 });
 copyFileSync(path("manifest.json"), path("dist/manifest.json"));
-for (const name of ["stage.html", "stage.css"]) {
+for (const name of ["stage.html", "stage.css", "popup.html", "ui.css", "fonts.css"]) {
   copyFileSync(path(`src/${name}`), path(`dist/${name}`));
+}
+for (const name of ["icons", "fonts"]) {
+  cpSync(path(name), path(`dist/${name}`), { recursive: true });
 }
 for (const name of ASSETS) {
   cpSync(path(`../public/assets/${name}`), path(`dist/assets/${name}`), { recursive: true });

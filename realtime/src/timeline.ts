@@ -1,54 +1,25 @@
 import { load } from "js-yaml";
 
-export type LyricWord = { text: string; start: number; end: number };
+export type LyricWord = { text: string; start: number; end: number; whole?: boolean };
 export type LyricLine = LyricWord[];
-export type Lyrics = { precision: "word" | "line"; source: string; lines: LyricLine[] };
+export type Lyrics = { precision: "word" | "line"; source: string; lines: LyricLine[]; cover?: string };
 
 export type RawWord = { text?: unknown; start?: number; end?: number };
 export type RawLine = { text?: unknown; start?: number; end?: number; words?: RawWord[] };
 
-const LAST_LINE_SEC = 5;
-const SYLLABLE_SEC = 0.38;
-const SUNG_SHARE = 0.6;
+const LAST_LINE_SEC = 6;
 const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
 
-const weigh = (word: string) =>
-  Math.max(1, word.toLowerCase().match(/[aiueoyàèìòùáéíóúâêîôûäëïöü]+/g)?.length ?? 1);
-
-const syllablesIn = (text: string) =>
-  text
-    .split(/\s+/)
-    .filter(Boolean)
-    .reduce((sum, word) => sum + weigh(word), 0);
-
-const syllablePace = (rows: RawLine[]): number => {
-  const paces = rows
-    .slice(0, -1)
-    .map((row, i) => {
-      const syllables = syllablesIn(String(row.text ?? ""));
-      return syllables ? ((rows[i + 1].start! - row.start!) * SUNG_SHARE) / syllables : 0;
-    })
-    .filter((pace) => pace > 0)
-    .sort((a, b) => a - b);
-  const middle = paces[paces.length >> 1] ?? SYLLABLE_SEC;
-  return Math.min(0.9, Math.max(0.15, middle));
-};
-
-export const spreadWords = (
-  text: string,
-  start: number,
-  end: number,
-  pace = SYLLABLE_SEC
-): LyricLine => {
+export const wholeLine = (text: string, start: number, end: number): LyricLine => {
   const words = text.split(/\s+/).filter(Boolean);
-  const total = syllablesIn(text);
-  const syllable = Math.min(pace, (end - start) / Math.max(1, total));
-  let at = start;
-  return words.map((word) => {
-    const from = at;
-    at += weigh(word) * syllable;
-    return { text: word, start: from, end: at };
-  });
+  const step = Math.min(0.06, 0.4 / words.length);
+  const stop = Math.max(start + 0.5, Math.min(end, start + words.length * 1.8 + 1.5));
+  return words.map((word, i) => ({
+    text: word,
+    start: start + i * step,
+    end: stop,
+    whole: true,
+  }));
 };
 
 const joinPieces = (pieces: RawWord[], lineEnd: number): LyricLine => {
@@ -79,7 +50,6 @@ const joinPieces = (pieces: RawWord[], lineEnd: number): LyricLine => {
 
 export const toLines = (rows: RawLine[]): LyricLine[] => {
   const timed = rows.filter((row) => Number.isFinite(row.start));
-  const pace = syllablePace(timed);
   return timed
     .map((row, i) => {
       const next = timed[i + 1]?.start;
@@ -90,7 +60,7 @@ export const toLines = (rows: RawLine[]): LyricLine[] => {
       const pieces = (row.words ?? []).filter((word) => Number.isFinite(word.start));
       return pieces.length
         ? joinPieces(pieces, end)
-        : spreadWords(String(row.text ?? ""), row.start!, end, pace);
+        : wholeLine(String(row.text ?? ""), row.start!, end);
     })
     .filter((line) => line.length > 0);
 };

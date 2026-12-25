@@ -114,9 +114,10 @@ Decided on 2026-12-25. The extension is in `realtime/`; read its `README.md` fir
 
 1. Source: Spotify Web only. The way it reads the position comes from Master's own `GilangPambudi/poptify`. Test song: *everything u are* by Hindia.
 2. The look is this repo's seven scenes, always in their own order (Notes, Google, Chat, Music, Paper, YouTube, Finale), not at random. Do not copy the scenes of Poptify or of other people's lyric videos.
-3. A title card with the cover fills the intro and gaps of six seconds or more. The order goes on after a gap.
+3. A title card with the cover fills the intro and gaps of twelve seconds or more. The order goes on after a gap.
 4. Windows 11 is the first mode. The other three follow.
-5. The scenes are imported from `src/engine/portrait/`, never copied. What the live version needs from them is an optional setting, off by default.
+5. Popup, control bar, shortcuts, colours and font are copied from Poptify. Never design new ones. Never guess word times.
+6. The scenes are imported from `src/engine/portrait/`, never copied. What the live version needs from them is an optional setting, off by default.
 
 ## Status on 2026-12-24
 

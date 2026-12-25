@@ -1,13 +1,24 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Motion Lyrics</title>
-    <link rel="stylesheet" href="stage.css" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script src="stage.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<title>Motion Lyrics</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="stage.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="bar">
+  <span id="level"></span>
+  <div class="shift" role="group" aria-label="Waktu lirik">
+    <button id="earlier" title="Tombol [">Lebih lambat</button>
+    <button id="shift" title="Kembali ke Pas (tombol 0)">Pas</button>
+    <button id="later" title="Tombol ]">Lebih cepat</button>
+  </div>
+  <button id="full" title="Tombol F">Layar penuh</button>
+  <button id="close" title="Tombol Esc">Tutup</button>
+</div>
+<script src="stage.js"></script>
+</body>
 </html>

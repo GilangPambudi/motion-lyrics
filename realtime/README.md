@@ -11,20 +11,23 @@ A Chrome and Edge extension that plays the seven Motion Lyrics scenes live, in t
 
 After a new build, press the reload button of the extension, close the lyrics window and click the icon again.
 
-| Control | Action |
+The icon offers two choices: a separate window, or on top of Spotify Web.
+
+| Key | Action |
 |---|---|
-| Mouse move | Shows the version, the song time, how the position is read and the lyrics source |
-| `F` | Full screen |
-| Left and right arrow | Lyrics 0.1 seconds later or sooner, 3 seconds at most. Kept for that song only |
-| `0` or Reset | Back to no shift |
-| `R` | Try again after a failed lyrics request |
+| `F` or double-click | Full screen |
+| `[` and `]` | Lyrics later or earlier by 0.1 seconds, 3 seconds at most, kept for that song only |
+| `0`, or the middle button | Back to no shift |
+| `Esc` | Close the lyrics on top of Spotify |
+
+The popup, the control bar, their colours and font are those of Poptify. Copy changes from there; do not design new controls. The logo is `icons/logo.png`, flat red.
 
 ## How it works
 
 | File in `src/` | Content |
 |---|---|
 | `spotify.ts` | Runs in the Spotify page. Reads the song, cover, position and play state. The method comes from [Poptify](https://github.com/GilangPambudi/poptify) |
-| `background.ts` | Finds the Spotify tab and opens the lyrics window |
+| `popup.*` | The choices behind the extension icon |
 | `clock.ts` | Runs between the readings, smooths small drift and jumps on a seek |
 | `lyrics.ts` | Finds the lyrics |
 | `timeline.ts` | Turns the lyrics formats into lines of words with times |
@@ -37,8 +40,8 @@ After a new build, press the reload button of the extension, close the lyrics wi
 | `stage.*` | The lyrics window |
 
 1. **Position**: Spotify Web keeps the position in milliseconds in `data-test-position`. If that is gone, the clock on the page is used, which has whole seconds only.
-2. **Lyrics**: word times from [LRCMux](https://lrcmux.dev), then from [LRCLIB](https://lrclib.net), as in Poptify, then line times with the words estimated from their syllables and the pace of the song. For a song with several artists, an LRCLIB record that credits all of them comes first, because other versions have other times. The title, artist and length of the song are sent to these two services and nothing else.
-3. **Scenes**: always Notes, Google, Chat, Music, Paper, YouTube, Finale. One scene takes one lyric line, or more when a line is shorter than 2.4 seconds or has too few words for the scene. After the finale it starts again. Gaps of six seconds or more show the title card.
+2. **Lyrics**: word times from [LRCMux](https://lrcmux.dev) when the length of its recording matches, then word or line times from [LRCLIB](https://lrclib.net), then line times from LRCMux. For a song with several artists, an LRCLIB record that credits all of them comes first, because other versions have other times. Word times are never guessed: a line without them comes in whole, at its own time. The title, artist and length of the song are sent to these two services and nothing else.
+3. **Scenes**: always Notes, Google, Chat, Music, Paper, YouTube, Finale. One scene takes one lyric line, or more when a line is shorter than 2.4 seconds or has too few words for the scene. After the finale it starts again. Gaps of twelve seconds or more show the title card. Paper needs word times, so it is left out for songs that only have line times.
 4. **On the word**: letters and fades start early enough to be readable when the word is sung. The video engine starts them on the word, which looks late when live.
 5. **Time only**: every frame follows from the song time, so pausing and seeking always land on the right picture.
 6. **Fonts** other than Segoe UI are loaded from Google Fonts, once.

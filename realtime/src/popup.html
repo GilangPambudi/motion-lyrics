@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Motion Lyrics</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ui.css">
+<style>
+body { width: 300px; background: #1a00e0; color: #d8ff00; }
+header { padding: 20px 20px 18px; }
+h1 { margin: 0; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+p { margin: 6px 0 0; color: #fff; font-size: 13px; overflow-wrap: anywhere; }
+main { background: #d8ff00; padding: 16px 20px 20px; display: grid; gap: 8px; }
+main button { background: #1b00b0; color: #fff; text-align: left; }
+main button:hover { background: #1a00e0; }
+main button.second { background: #fff; color: #1b00b0; }
+main button.second:hover { background: #fff3e6; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header><h1 id="title">Motion Lyrics</h1><p id="note">Memeriksa Spotify Web</p></header>
+<main>
+  <button id="window" hidden>Buka jendela lirik</button>
+  <button id="overlay" class="second" hidden>Tutupi Spotify dengan lirik</button>
+  <button id="spotify" hidden>Buka Spotify Web</button>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
