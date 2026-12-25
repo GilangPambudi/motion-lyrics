@@ -46,7 +46,7 @@ Instead of flat CSS `backdrop-filter: blur(...)` wash, `<LiquidGlassSurface>` im
 ## 5. Dual Icon System (`src/engine/AppIconTile.tsx`)
 
 Controlled by `project.iconStyle?: "os27" | "neutral"` (defaults to `"os27"`):
-1. **`"os27"`**: Loads 15 local official Apple OS 27 PNG icons from `public/assets/icons/os27/` (`finder`, `apps`, `safari`, `mail`, `maps`, `photos`, `facetime`, `calendar`, `reminders`, `notes`, `music`, `messages`, `phone`, `app-store`, `settings`) via Remotion's `<Img src={staticFile(...)} />`. Sourced from `zagnut531/macOS-27-Icons` (Beta 5 — note: `music.png` must be the colored Beta 5 icon, NOT the monochrome 27.2 template). These are Apple proprietary assets, committed only because the repo is **private**.
+1. **`"os27"`**: Loads 15 local official Apple OS 27 PNG icons from `public/assets/icons/os27/` (`finder`, `apps`, `safari`, `mail`, `maps`, `photos`, `facetime`, `calendar`, `reminders`, `notes`, `music`, `messages`, `phone`, `app-store`, `settings`) via Remotion's `<Img src={staticFile(...)} />`. Sourced from `zagnut531/macOS-27-Icons` (Beta 5 — note: `music.png` must be the colored Beta 5 icon, NOT the monochrome 27.2 template). These are Apple proprietary assets.
 2. **`"neutral"`**: Built-in original clean vector squircle icons in `AppIconTile.tsx` for copyright-safe public distribution or side-by-side comparison.
 
 ## 6. 2026 YouTube Glass-Pill Video Player (`YouTubeScene.tsx`)
