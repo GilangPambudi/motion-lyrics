@@ -56,7 +56,7 @@ The first command prints start, end and word for the whole clip. The second does
 
 Set `language` to the language sung; use `id` for Javanese and other regional languages. The lyrics are a hint for Whisper, so the result is good for timing but does not prove that a word is sung. Words in the answer that are not in the lyrics mean Whisper lost the vocal there.
 
-In a cloud session the key can be a network secret for `api.groq.com`, which never shows up as a variable. The script then sends the request without a key, which is fine there.
+In a cloud session the key can be a network secret for `api.groq.com`, which never shows up as a variable. The script then sends the request without a key through the proxy of the session, which adds it. A 401 there usually means that the request skipped the proxy (`NODE_USE_ENV_PROXY=1` makes Node use it), not that the key is wrong. Check with `curl https://api.groq.com/openai/v1/models` before asking for the key again.
 
 If Groq is not available, ask for the start second of each line and spread the words between them.
 
