@@ -22,7 +22,7 @@ The visual language escalates through seven synchronized digital-to-analog scene
 | <img src="docs/examples/love-me-not-ios.jpg" alt="Portrait version: YouTube on an iPhone with handwritten lyrics" height="400"> | <img src="docs/examples/love-me-not-macos.jpg" alt="Landscape version: YouTube in a browser window with handwritten lyrics" width="600"> |
 | [Video, 1080x1920](https://github.com/GilangPambudi/motion-lyrics/releases/download/example-love-me-not/love-me-not-ios-portrait.mp4) | [Video, 1920x1080](https://github.com/GilangPambudi/motion-lyrics/releases/download/example-love-me-not/love-me-not-macos-landscape.mp4) |
 
-The videos are in the [`example-love-me-not`](https://github.com/GilangPambudi/motion-lyrics/releases/tag/example-love-me-not) release, so a clone stays small. Open the links while signed in to a GitHub account with access to this repository.
+The videos are in the [`example-love-me-not`](https://github.com/GilangPambudi/motion-lyrics/releases/tag/example-love-me-not) release, so a clone stays small.
 
 ---
 
@@ -46,7 +46,7 @@ Several agents can work here together. The rules are under Working together in [
 
 Icons and wallpapers are included. The audio and pictures of the example are not, so it renders only after you add your own files to `public/projects/love-me-not/`.
 
-> **Keep this repository private.** It holds Apple's icons and wallpapers, and the release holds a copyrighted song. Before making it public, delete the release and remove `public/assets/` and `docs/examples/` from the git history.
+> This repository is public. The icons and wallpapers in `public/assets/` belong to their owners, and so does the song in the example release.
 
 ---
 
