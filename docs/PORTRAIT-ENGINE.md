@@ -11,7 +11,7 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 | Notes, Google, notification | `PhoneWorld`: swipe between apps, banner from the top | `DesktopWorld`: the Notes window spins once while Safari swings open, banner from the right | `WindowsDesktopWorld`: Windows 11 25H2/26H2 (Fluent 2, 125% DPI) 3-layer Mica Alt Notepad (`lyrics.txt` tab with concave flares & unsaved dot), Edge + Google, opaque bottom-right Toast (no inline reply) above taskbar | `OneUIWorld`: One UI 9 / 8.5 (Galaxy S26 Ultra) Armor Aluminum 2 frame, live Now Bar status bar, Samsung Notes dark mode, Samsung Internet v29+ split floating bottom pills + Google, opaque notification card with pure-SVG Edge Lighting sweep |
 | YouTube | `YouTubeWorld`: phone app | `BrowserWorld`: browser window (macOS traffic lights) | `BrowserWorld`: Edge dark tab with mandatory rounded viewport bezel & Windows caption buttons | `YouTubeWorld`: YouTube Android 2026 (Material `←`, red→magenta progress bar, `Like\|Dislike` pill, `subscribersLabel`, Comments avatar/count, Up Next stub) |
 | Chat | iMessage | iMessage | WhatsApp WebView2 (`#161717` / `#144D37`, doodle lines from a transparent PNG, single floating pill composer) | WhatsApp Android (`#0A1014` / `#144D37`, doodle lines from a transparent PNG, `#21C063` Mic FAB with `#0A1014` icon) |
-| Music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall | shared (Segoe UI or Selawik, `12px` cover radius), wider framing | shared (`DMSans`, `28px` cover radius) |
+| Music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall | shared (Segoe UI or Selawik, `12px` cover radius), wider framing | shared (`GoogleSans`, `28px` cover radius) |
 
 For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typingStartSec`, so `notes.transitionOutSec` is not used. `MessagesWorld` switches to WhatsApp dark themes for `windows` and `oneui` (defaulting to iMessage for `ios` and `macos`).
 
@@ -25,7 +25,7 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
   - Toast notification: bottom-right opaque Toast **without** inline reply, attribution header with `•••`/`×`, and circular sender avatar.
   - WhatsApp WebView2: `#161717` canvas / `#144D37` outgoing bubble, transparent doodle PNG, single floating pill composer.
 - **Android One UI 9 / 8.5 (Galaxy S26 Ultra, `platform: "oneui"`, `1080x1920`):**
-  - Font & frame: `DMSans`, Armor Aluminum 2 chassis (`SCREEN_RADIUS = 98`, earpiece slit, right-edge buttons, `56px` center punch-hole, `316×9` slim gesture bar).
+  - Font & frame: `GoogleSans`, Armor Aluminum 2 chassis (`SCREEN_RADIUS = 98`, earpiece slit, right-edge buttons, `56px` center punch-hole, `316×9` slim gesture bar).
   - Status bar: `Wi-Fi → 5G+Signal → Battery Pill (27px/800)` plus live music Now Bar pill next to the clock.
   - Samsung Notes dark mode: floating chrome, Reading mode/Attach/`⋮`, active S Pen (`#387AFF`), Highlighter, Eraser, Undo/Redo.
   - Samsung Internet v29+: split floating bottom pills with Galaxy AI Browsing Assist sparkle, `[3]` tabs, and `≡` menu.
@@ -83,7 +83,7 @@ When music continues long after the last word, set `closingPulse` (first beat an
 
 ## Fonts
 
-Inter for `ios`/`macos` UI, Segoe UI (Selawik where it is missing) + `CascadiaMono` Notepad for `windows`, `DMSans` for `oneui`, Bebas Neue for paper and finale, and Nothing You Could Do for the YouTube handwritten lyrics.
+Inter for `ios`/`macos` UI, Segoe UI (Selawik where it is missing) + `CascadiaMono` Notepad for `windows`, `GoogleSans` for `oneui`, Bebas Neue for paper and finale, and Nothing You Could Do for the YouTube handwritten lyrics.
 
 ## Known limits
 

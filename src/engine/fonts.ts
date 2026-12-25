@@ -1,6 +1,6 @@
 import * as BebasNeue from "@remotion/google-fonts/BebasNeue";
 import * as CascadiaMono from "@remotion/google-fonts/CascadiaMono";
-import * as DMSans from "@remotion/google-fonts/DMSans";
+import * as GoogleSans from "@remotion/google-fonts/GoogleSans";
 import * as Inter from "@remotion/google-fonts/Inter";
 import * as NothingYouCouldDo from "@remotion/google-fonts/NothingYouCouldDo";
 import * as OpenSans from "@remotion/google-fonts/OpenSans";
@@ -41,7 +41,7 @@ CascadiaMono.loadFont("normal", {
   subsets: ["latin"],
 });
 
-DMSans.loadFont("normal", {
+GoogleSans.loadFont("normal", {
   weights: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
@@ -79,7 +79,7 @@ export const WINDOWS_UI_FONT_FAMILY = `"${WINDOWS_FONT_NAME}", ${OpenSans.fontFa
 
 export const WINDOWS_MONO_FONT_FAMILY = `${CascadiaMono.fontFamily}, "Cascadia Mono", Consolas, monospace`;
 
-export const ONEUI_FONT_FAMILY = `${DMSans.fontFamily}, "One UI Sans", "Samsung Sans", Roboto, system-ui, sans-serif`;
+export const ONEUI_FONT_FAMILY = `${GoogleSans.fontFamily}, "One UI Sans", "Samsung Sans", Roboto, system-ui, sans-serif`;
 
 export const POPPINS_FONT_FAMILY = Poppins.fontFamily;
 
