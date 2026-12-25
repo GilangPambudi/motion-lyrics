@@ -16,32 +16,34 @@ export type OneUIPhoneProps = {
 };
 
 const OneUIWifiIcon: React.FC<{ color: string }> = ({ color }) => (
-  <svg width={42} height={32} viewBox="0 0 42 32" fill="none">
+  <svg width={44} height={32} viewBox="0 0 44 32" fill="none">
     <path
-      d="M4 11.4C13.6 2.8 28.4 2.8 38 11.4"
+      d="M2.5 11.4C10.8 3.6 24.2 3.6 32.5 11.4"
       stroke={color}
-      strokeWidth="4.0"
+      strokeWidth="3.2"
       strokeLinecap="round"
     />
     <path
-      d="M11 18.2C16.6 13 25.4 13 31 18.2"
+      d="M8.2 17.6C13.3 12.8 21.7 12.8 26.8 17.6"
       stroke={color}
-      strokeWidth="4.0"
+      strokeWidth="3.2"
       strokeLinecap="round"
     />
     <path
-      d="M16.8 23.6C19.2 21.4 22.8 21.4 25.2 23.6L21 28.6L16.8 23.6Z"
+      d="M13.8 22.8C15.9 20.9 19.1 20.9 21.2 22.8L17.5 27L13.8 22.8Z"
       fill={color}
     />
+    <path d="M31.5 21L34.5 16L37.5 21H31.5Z" fill={color} />
+    <path d="M36.5 23L39.5 28L42.5 23H36.5Z" fill={color} opacity="0.55" />
   </svg>
 );
 
 const OneUISignalIcon: React.FC<{ color: string }> = ({ color }) => (
-  <svg width={40} height={32} viewBox="0 0 40 32" fill="none">
-    <rect x="2" y="20" width="6.2" height="9" rx="2.4" fill={color} />
-    <rect x="11.6" y="14.5" width="6.2" height="14.5" rx="2.4" fill={color} />
-    <rect x="21.2" y="9" width="6.2" height="20" rx="2.4" fill={color} />
-    <rect x="30.8" y="3.5" width="6.2" height="25.5" rx="2.4" fill={color} />
+  <svg width={34} height={28} viewBox="0 0 34 28" fill="none">
+    <rect x="1.5" y="18.5" width="5.2" height="7.5" rx="1.6" fill={color} />
+    <rect x="9.9" y="13.5" width="5.2" height="12.5" rx="1.6" fill={color} />
+    <rect x="18.3" y="8.2" width="5.2" height="17.8" rx="1.6" fill={color} />
+    <rect x="26.7" y="3" width="5.2" height="23" rx="1.6" fill={color} />
   </svg>
 );
 
@@ -54,47 +56,47 @@ const OneUIBatteryPill: React.FC<{
   const pillClipId = `oneui-bat-pill-${safeId}`;
   const fillClipId = `oneui-bat-fill-${safeId}`;
   const clamped = Math.max(10, Math.min(100, percent));
-  const fillWidth = (76 * clamped) / 100;
+  const fillWidth = (68 * clamped) / 100;
   const trackBg = darkText ? "rgba(0,0,0,0.22)" : "rgba(255,255,255,0.34)";
   const fillBg = darkText ? "#161618" : "#FFFFFF";
   const textOnFill = darkText ? "#FFFFFF" : "#111113";
   const label = `${Math.round(percent)}`;
 
   return (
-    <svg width={76} height={38} viewBox="0 0 76 38" fill="none">
+    <svg width={68} height={34} viewBox="0 0 68 34" fill="none">
       <defs>
         <clipPath id={pillClipId}>
-          <rect x="0" y="0" width="76" height="38" rx="19" />
+          <rect x="0" y="0" width="68" height="34" rx="17" />
         </clipPath>
         <clipPath id={fillClipId}>
-          <rect x="0" y="0" width={fillWidth} height="38" />
+          <rect x="0" y="0" width={fillWidth} height="34" />
         </clipPath>
       </defs>
-      <rect x="0" y="0" width="76" height="38" rx="19" fill={trackBg} />
+      <rect x="0" y="0" width="68" height="34" rx="17" fill={trackBg} />
       <g clipPath={`url(#${pillClipId})`}>
-        <rect x="0" y="0" width={fillWidth} height="38" fill={fillBg} />
+        <rect x="0" y="0" width={fillWidth} height="34" fill={fillBg} />
         <text
-          x="38"
-          y="19.5"
+          x="34"
+          y="17.5"
           textAnchor="middle"
           dominantBaseline="central"
           fontFamily={ONEUI_FONT_FAMILY}
-          fontSize="27"
-          fontWeight="800"
-          letterSpacing="-0.04em"
+          fontSize="22"
+          fontWeight="700"
+          letterSpacing="-0.03em"
           fill={fillBg}
         >
           {label}
         </text>
         <text
-          x="38"
-          y="19.5"
+          x="34"
+          y="17.5"
           textAnchor="middle"
           dominantBaseline="central"
           fontFamily={ONEUI_FONT_FAMILY}
-          fontSize="27"
-          fontWeight="800"
-          letterSpacing="-0.04em"
+          fontSize="22"
+          fontWeight="700"
+          letterSpacing="-0.03em"
           fill={textOnFill}
           clipPath={`url(#${fillClipId})`}
         >
@@ -108,25 +110,28 @@ const OneUIBatteryPill: React.FC<{
 const NowBarMusicPill: React.FC<{
   nowPlaying: NowPlayingInfo;
   frame: number;
-}> = ({ nowPlaying, frame }) => (
+  darkText: boolean;
+}> = ({ nowPlaying, frame, darkText }) => (
   <div
     style={{
-      height: 48,
-      borderRadius: 24,
-      padding: "5px 14px 5px 5px",
+      height: 38,
+      borderRadius: 19,
+      padding: "4px 12px 4px 4px",
       boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
-      gap: 10,
-      backgroundColor: "#111215",
-      boxShadow: "inset 0 0 0 1.5px rgba(255, 255, 255, 0.14)",
+      gap: 8,
+      backgroundColor: darkText ? "rgba(22, 22, 28, 0.90)" : "#1A1B20",
+      boxShadow: darkText
+        ? "inset 0 0 0 1px rgba(0, 0, 0, 0.12)"
+        : "inset 0 0 0 1px rgba(255, 255, 255, 0.14)",
     }}
   >
     <div
       style={{
-        width: 38,
-        height: 38,
-        borderRadius: 19,
+        width: 30,
+        height: 30,
+        borderRadius: 15,
         overflow: "hidden",
         flexShrink: 0,
         backgroundColor: nowPlaying.accentColor ?? "#387AFF",
@@ -135,7 +140,7 @@ const NowBarMusicPill: React.FC<{
       {nowPlaying.coverSrc ? (
         <Img
           src={staticFile(nowPlaying.coverSrc)}
-          style={{ width: 38, height: 38, objectFit: "cover" }}
+          style={{ width: 30, height: 30, objectFit: "cover" }}
         />
       ) : null}
     </div>
@@ -143,18 +148,18 @@ const NowBarMusicPill: React.FC<{
       style={{
         display: "flex",
         alignItems: "center",
-        gap: 3,
-        height: 22,
+        gap: 2.5,
+        height: 18,
       }}
     >
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
           style={{
-            width: 4,
-            borderRadius: 2,
+            width: 3,
+            borderRadius: 1.5,
             backgroundColor: "#FFFFFF",
-            height: 8 + 12 * (0.5 + 0.5 * Math.sin(frame * 0.28 + i * 1.4)),
+            height: 6 + 10 * (0.5 + 0.5 * Math.sin(frame * 0.28 + i * 1.4)),
           }}
         />
       ))}
@@ -237,8 +242,8 @@ export const OneUIPhone: React.FC<OneUIPhoneProps> = ({
             top: 0,
             left: 0,
             right: 0,
-            height: 108,
-            padding: "0 58px",
+            height: 116,
+            padding: "0 52px",
             boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
@@ -249,7 +254,7 @@ export const OneUIPhone: React.FC<OneUIPhoneProps> = ({
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <span
               style={{
-                fontSize: 39,
+                fontSize: 36,
                 fontWeight: 600,
                 letterSpacing: "-0.02em",
                 fontVariantNumeric: "tabular-nums",
@@ -259,24 +264,16 @@ export const OneUIPhone: React.FC<OneUIPhoneProps> = ({
               {time}
             </span>
             {nowPlaying ? (
-              <NowBarMusicPill nowPlaying={nowPlaying} frame={frame} />
+              <NowBarMusicPill
+                nowPlaying={nowPlaying}
+                frame={frame}
+                darkText={darkText}
+              />
             ) : null}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <OneUIWifiIcon color={fg} />
-            <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <span
-                style={{
-                  fontSize: 24,
-                  fontWeight: 800,
-                  letterSpacing: "-0.04em",
-                  lineHeight: 1,
-                }}
-              >
-                5G
-              </span>
-              <OneUISignalIcon color={fg} />
-            </div>
+            <OneUISignalIcon color={fg} />
             <OneUIBatteryPill percent={batteryPercent} darkText={darkText} />
           </div>
         </div>

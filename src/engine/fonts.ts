@@ -47,7 +47,7 @@ DMSans.loadFont("normal", {
 
 export const UI_FONT_FAMILY = `${Inter.fontFamily}, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif`;
 
-export const WINDOWS_UI_FONT_FAMILY = `${OpenSans.fontFamily}, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif`;
+export const WINDOWS_UI_FONT_FAMILY = `"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", ${OpenSans.fontFamily}, system-ui, sans-serif`;
 
 export const WINDOWS_MONO_FONT_FAMILY = `${CascadiaMono.fontFamily}, "Cascadia Mono", Consolas, monospace`;
 

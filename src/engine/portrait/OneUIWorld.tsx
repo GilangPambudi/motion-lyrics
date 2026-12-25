@@ -75,26 +75,50 @@ const GalaxyAISparkles: React.FC<{ size?: number }> = ({ size = 44 }) => {
   );
 };
 
+const ONEUI_SQUIRCLE_PATH =
+  "M48 0C16 0 0 16 0 48C0 80 16 96 48 96C80 96 96 80 96 48C96 16 80 0 48 0Z";
+
 const OneUIWhatsAppSquircle: React.FC<{ size?: number }> = ({ size = 96 }) => {
   const rawId = useId();
   const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
   const gradId = `oneui-wa-sq-${safeId}`;
+  const clipId = `oneui-wa-clip-${safeId}`;
   return (
-    <svg width={size} height={size} viewBox="0 0 96 96" fill="none" style={{ flexShrink: 0 }}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 96 96"
+      fill="none"
+      style={{
+        flexShrink: 0,
+        filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.34))",
+      }}
+    >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#34E072" />
-          <stop offset="100%" stopColor="#19BD56" />
+          <stop offset="0%" stopColor="#35E172" />
+          <stop offset="100%" stopColor="#16B954" />
         </linearGradient>
+        <clipPath id={clipId}>
+          <path d={ONEUI_SQUIRCLE_PATH} />
+        </clipPath>
       </defs>
-      <rect x="0" y="0" width="96" height="96" rx="30" fill={`url(#${gradId})`} />
+      <path d={ONEUI_SQUIRCLE_PATH} fill={`url(#${gradId})`} />
+      <g clipPath={`url(#${clipId})`}>
+        <path d="M0 0 H96 V38 Q48 16 0 38 Z" fill="rgba(255,255,255,0.10)" />
+        <image
+          href={staticFile("assets/icons/oneui/whatsapp.svg")}
+          x="10"
+          y="10"
+          width="76"
+          height="76"
+        />
+      </g>
       <path
-        d="M48 22C33.6 22 22 33.4 22 47.4C22 52.3 23.4 57 25.9 60.9L23 73L35.6 69.9C39.3 71.9 43.6 72.9 48 72.9C62.4 72.9 74 61.5 74 47.4C74 33.4 62.4 22 48 22Z"
-        fill="#FFFFFF"
-      />
-      <path
-        d="M41.3 36.7C40.7 35.4 40.1 35.4 39.5 35.4H37.9C37.3 35.4 36.4 35.6 35.7 36.4C34.9 37.3 32.8 39.2 32.8 43.2C32.8 47.1 35.7 50.9 36.1 51.4C36.5 52 41.7 60.2 49.9 63.4C56.7 66.1 58.1 65.5 59.6 65.4C61 65.2 64.4 63.4 65 61.5C65.7 59.6 65.7 58 65.5 57.6C65.3 57.3 64.7 57.1 63.9 56.7C63.1 56.3 59.1 54.3 58.4 54.1C57.6 53.8 57.1 53.7 56.5 54.5C56 55.3 54.4 57.1 53.9 57.6C53.5 58.2 53 58.3 52.2 57.9C51.4 57.5 48.8 56.6 45.7 53.9C43.3 51.8 41.7 49.1 41.2 48.3C40.8 47.5 41.2 47.1 41.6 46.7C41.9 46.3 42.4 45.8 42.8 45.3C43.2 44.8 43.3 44.5 43.6 44C43.8 43.4 43.7 42.9 43.5 42.5C43.3 42.1 41.9 38.1 41.3 36.7Z"
-        fill={`url(#${gradId})`}
+        d={ONEUI_SQUIRCLE_PATH}
+        stroke="rgba(255,255,255,0.16)"
+        strokeWidth="1.5"
+        fill="none"
       />
     </svg>
   );
@@ -109,12 +133,22 @@ const SamsungNotesApp: React.FC<{
   fps: number;
 }> = ({ config, frame, fps }) => {
   const lines = splitLines(config.words);
+  let activeLine = 0;
+  let activeWord = -1;
+  lines.forEach((line, li) => {
+    line.forEach((w, wi) => {
+      if (w.startSec * fps - 3 <= frame) {
+        activeLine = li;
+        activeWord = wi;
+      }
+    });
+  });
   return (
     <div style={{ position: "absolute", inset: 0, backgroundColor: "#000000" }}>
       <div
         style={{
           position: "absolute",
-          top: 118,
+          top: 126,
           left: 0,
           right: 0,
           height: 108,
@@ -142,7 +176,7 @@ const SamsungNotesApp: React.FC<{
         <span
           style={{
             marginLeft: 24,
-            fontSize: 42,
+            fontSize: 44,
             fontWeight: 600,
             color: "#F5F5F7",
             lineHeight: 1,
@@ -172,7 +206,7 @@ const SamsungNotesApp: React.FC<{
           <Stroke
             size={42}
             color="#F5F5F7"
-            d="M19 11L11.5 18.5A4.5 4.5 0 0 1 5 12L12.5 4.5A3 3 0 0 1 17 9L9.8 16.2A1.5 1.5 0 0 1 7.6 14L14 7.6"
+            d="M12 5V19M5 12H19"
           />
           <VerticalDots size={42} color="#F5F5F7" />
         </div>
@@ -180,54 +214,62 @@ const SamsungNotesApp: React.FC<{
       <div
         style={{
           position: "absolute",
-          top: 248,
-          left: 44,
-          right: 44,
-          height: 1,
-          backgroundColor: "rgba(255,255,255,0.08)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: 338,
+          top: 266,
           left: 60,
+          right: 60,
           display: "flex",
           alignItems: "center",
-          gap: 18,
+          justifyContent: "space-between",
         }}
       >
-        <div
-          style={{
-            height: 50,
-            padding: "0 20px",
-            borderRadius: 25,
-            backgroundColor: "#16161A",
-            boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.08)",
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            boxSizing: "border-box",
-          }}
-        >
-          <Stroke
-            size={26}
-            color="#B4B4BC"
-            d="M3.5 7.5A2 2 0 0 1 5.5 5.5H9.5L11.5 8H18.5A2 2 0 0 1 20.5 10V17A2 2 0 0 1 18.5 19H5.5A2 2 0 0 1 3.5 17V7.5Z"
-          />
-          <span
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div
             style={{
-              fontSize: 28,
-              fontWeight: 500,
-              color: "#B4B4BC",
-              lineHeight: 1,
+              height: 50,
+              padding: "0 20px",
+              borderRadius: 25,
+              backgroundColor: "#16161A",
+              boxShadow: "inset 0 0 0 1.5px rgba(255,255,255,0.08)",
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              boxSizing: "border-box",
             }}
           >
-            Notes
+            <svg width={26} height={26} viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3.5 7.5A2 2 0 0 1 5.5 5.5H9.5L11.5 8H18.5A2 2 0 0 1 20.5 10V17A2 2 0 0 1 18.5 19H5.5A2 2 0 0 1 3.5 17V7.5Z"
+                fill="rgba(255,255,255,0.22)"
+                stroke="#C6C6CE"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span
+              style={{
+                fontSize: 28,
+                fontWeight: 500,
+                color: "#C6C6CE",
+                lineHeight: 1,
+              }}
+            >
+              Notes
+            </span>
+          </div>
+          <span style={{ fontSize: 32, color: "#8A8A92", lineHeight: 1 }}>
+            {config.statusDate}, {config.statusTime}
           </span>
         </div>
-        <span style={{ fontSize: 32, color: "#8A8A92", lineHeight: 1 }}>
-          {config.statusDate}, {config.statusTime}
+        <span
+          style={{
+            fontSize: 28,
+            fontWeight: 500,
+            color: "#6C6C74",
+            fontVariantNumeric: "tabular-nums",
+            lineHeight: 1,
+          }}
+        >
+          1/1
         </span>
       </div>
       {lines.map((line, i) => (
@@ -250,7 +292,22 @@ const SamsungNotesApp: React.FC<{
               key={j}
               style={{ opacity: ramp(frame, word.startSec * fps - 3, 13) }}
             >
-              {word.text + (j < line.length - 1 ? " " : "")}
+              {word.text}
+              {i === activeLine && j === activeWord ? (
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 5,
+                    height: NOTE_SIZE - 8,
+                    marginLeft: 3,
+                    marginRight: -8,
+                    verticalAlign: "-6px",
+                    borderRadius: 2.5,
+                    backgroundColor: "#387AFF",
+                  }}
+                />
+              ) : null}
+              {j < line.length - 1 ? " " : ""}
             </span>
           ))}
         </div>
@@ -260,7 +317,7 @@ const SamsungNotesApp: React.FC<{
           position: "absolute",
           left: 40,
           right: 40,
-          bottom: 74,
+          bottom: 66,
           height: 122,
           borderRadius: 61,
           backgroundColor: "#1C1C21",
@@ -269,17 +326,19 @@ const SamsungNotesApp: React.FC<{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "0 30px",
+          padding: "0 28px",
           boxSizing: "border-box",
         }}
       >
+        <GalaxyAISparkles size={44} />
         <Stroke
-          size={46}
+          size={44}
           color="#F2F2F5"
           d="M5 7.5L6.8 9.3L9.8 6.3M13 8H19M5 16.5L6.8 18.3L9.8 15.3M13 17H19"
         />
         <div
           style={{
+            position: "relative",
             width: 78,
             height: 78,
             borderRadius: 39,
@@ -291,24 +350,36 @@ const SamsungNotesApp: React.FC<{
           }}
         >
           <Stroke
-            size={46}
+            size={44}
             color="#387AFF"
             d="M16.8 4.2L19.8 7.2L8.4 18.6L4.5 19.5L5.4 15.6L16.8 4.2ZM14.5 6.5L17.5 9.5"
           />
+          <div
+            style={{
+              position: "absolute",
+              right: 11,
+              bottom: 11,
+              width: 11,
+              height: 11,
+              borderRadius: 5.5,
+              backgroundColor: "#387AFF",
+              boxShadow: "0 0 0 2px #1C1C21",
+            }}
+          />
         </div>
         <Stroke
-          size={46}
+          size={44}
           color="#F2F2F5"
           d="M14.5 4.5L19.5 9.5L11.2 17.8L6.2 12.8L14.5 4.5ZM6.2 12.8L4.5 19.5L11.2 17.8M4 20.5H13.5"
         />
         <Stroke
-          size={46}
+          size={44}
           color="#F2F2F5"
           d="M16.2 4.8L20.2 8.8L10.8 18.2H6.4L3.8 15.6L16.2 4.8ZM9.6 11.4L13.6 15.4M10.8 18.2H20"
         />
         <div
           style={{
-            width: 46,
+            width: 44,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -318,7 +389,7 @@ const SamsungNotesApp: React.FC<{
         >
           <span
             style={{
-              fontSize: 44,
+              fontSize: 42,
               fontWeight: 600,
               color: "#F2F2F5",
               lineHeight: 0.9,
@@ -343,14 +414,14 @@ const SamsungNotesApp: React.FC<{
           }}
         />
         <Stroke
-          size={44}
+          size={42}
           color="#F2F2F5"
-          d="M8.5 7.5L4.5 11.5L8.5 15.5M5 11.5H14.5A5 5 0 0 1 19.5 16.5V17.5"
+          d="M9 5L4.5 9.5L9 14M5 9.5H14.5C17.5 9.5 19.5 11.5 19.5 14.5C19.5 17.5 17.5 19.5 14.5 19.5H11"
         />
         <Stroke
-          size={44}
+          size={42}
           color="#66666E"
-          d="M15.5 7.5L19.5 11.5L15.5 15.5M19 11.5H9.5A5 5 0 0 0 4.5 16.5V17.5"
+          d="M15 5L19.5 9.5L15 14M19 9.5H9.5C6.5 9.5 4.5 11.5 4.5 14.5C4.5 17.5 6.5 19.5 9.5 19.5H13"
         />
       </div>
     </div>
@@ -679,7 +750,7 @@ const OneUINotificationBanner: React.FC<{
         height: 188,
         borderRadius: 54,
         transform: `translateY(${-340 * (1 - enter)}px)`,
-        backgroundColor: "#1E2025",
+        background: "linear-gradient(90deg, #1A2421 0%, #1E2025 55%)",
         boxShadow:
           "0 10px 20px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 0 0 1.5px rgba(255,255,255,0.08)",
         display: "flex",
@@ -698,6 +769,9 @@ const OneUINotificationBanner: React.FC<{
             fontWeight: 700,
             lineHeight: "52px",
             color: "#FFFFFF",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
           }}
         >
           {config.notification.sender}
@@ -707,6 +781,9 @@ const OneUINotificationBanner: React.FC<{
             fontSize: 39,
             lineHeight: "48px",
             color: "#E2E5EC",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
           }}
         >
           {config.notification.message}
@@ -758,7 +835,7 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { wallpaper, phoneWallpaperSrc } = useTheme();
+  const { wallpaper } = useTheme();
 
   const lines = splitLines(notes.words);
   const lineStart = (i: number) => lines[i][0].startSec * fps;
@@ -884,14 +961,10 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
           darkText={switched > 0.5}
           nowPlaying={nowPlaying}
         >
-          {phoneWallpaperSrc ? (
-            <Img
-              src={staticFile(phoneWallpaperSrc)}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          ) : (
-            <Wallpaper />
-          )}
+          <Img
+            src={staticFile("assets/wallpapers/s26/default.jpg")}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
           {zoomOut > 0 ? (
             <div
               style={{

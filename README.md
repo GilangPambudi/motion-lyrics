@@ -114,7 +114,7 @@ Agents start with [`AGENTS.md`](AGENTS.md): decisions, render workflow and statu
 
 ## Adding a New Song
 
-With an agent, see [Quick Start](#quick-start). The steps in [`.agents/skills/lyric-video/SKILL.md`](.agents/skills/lyric-video/SKILL.md) ask for the orientation, find the cover and channel photo, time the words and build the project.
+With an agent, see [Quick Start](#quick-start). The steps in [`.agents/skills/lyric-video/SKILL.md`](.agents/skills/lyric-video/SKILL.md) ask for the platform mode(s) (`iOS`, `macOS`, `Windows 11`, or `Android One UI 9`), find the cover and channel photo, time the words and build the project.
 
 To do it by hand:
 

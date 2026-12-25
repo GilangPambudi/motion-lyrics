@@ -113,6 +113,7 @@ export type YouTubeSceneConfig = SceneWindow & {
   comment?: string;
   notificationBadge?: string;
   timestampDisplay?: string;
+  videoPath?: string;
   subtitles: YouTubeSubtitleLine[];
 };
 

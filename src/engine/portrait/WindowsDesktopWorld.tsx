@@ -1,5 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Easing, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import {
   POPPINS_FONT_FAMILY,
   WINDOWS_MONO_FONT_FAMILY,
@@ -23,13 +30,13 @@ import { useTheme } from "./theme";
 import {
   WhatsAppLogoIcon,
   WinBatteryIcon,
+  WinChevronUpIcon,
   WinCopilotIcon,
   WindowsCaptionButtons,
   WindowsTaskbarIcon,
   WinGoogleGIcon,
   WinIconName,
   WinNotificationBellIcon,
-  WinSearchGlyph,
   WinVolumeIcon,
   WinWeatherIcon,
   WinWifiIcon,
@@ -61,11 +68,14 @@ const TOAST_SHADOW =
   "0 10px 20px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.10)";
 
 const PINNED_APPS: WinIconName[] = [
-  "explorer",
+  "taskview",
   "edge",
-  "notepad",
+  "explorer",
+  "store",
   "whatsapp",
   "music",
+  "copilot",
+  "notepad",
   "settings",
 ];
 
@@ -111,28 +121,16 @@ const formatNumericDate = (raw: string): string => {
 };
 
 const NotepadSpiralIcon: React.FC = () => (
-  <svg
-    width={20}
-    height={20}
-    viewBox="0 0 24 24"
-    fill="none"
-    style={{ display: "block", flexShrink: 0 }}
-  >
-    <rect x={4} y={4.5} width={16} height={17} rx={2.5} fill="#2B9BF0" />
-    <path
-      d="M4 7C4 5.62 5.12 4.5 6.5 4.5H17.5C18.88 4.5 20 5.62 20 7V8.2H4V7Z"
-      fill="#0078D4"
-    />
-    <rect x={7} y={2.2} width={1.8} height={4.2} rx={0.9} fill="#CBEAFF" />
-    <rect x={11.1} y={2.2} width={1.8} height={4.2} rx={0.9} fill="#CBEAFF" />
-    <rect x={15.2} y={2.2} width={1.8} height={4.2} rx={0.9} fill="#CBEAFF" />
-    <path
-      d="M7.5 11.6H16.5M7.5 14.8H16.5M7.5 18H13.5"
-      stroke="#FFFFFF"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-    />
-  </svg>
+  <Img
+    src={staticFile("assets/icons/windows11/notepad-win11.png")}
+    style={{
+      width: 20,
+      height: 20,
+      objectFit: "contain",
+      display: "block",
+      flexShrink: 0,
+    }}
+  />
 );
 
 const TabConcaveFlares: React.FC<{ color: string }> = ({ color }) => (
@@ -246,27 +244,6 @@ const Desktop: React.FC<{
 
       <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
         <WindowsTaskbarIcon name="start" />
-        <div
-          style={{
-            width: 272,
-            height: 40,
-            borderRadius: 20,
-            margin: "0 6px",
-            backgroundColor: "rgba(255, 255, 255, 0.12)",
-            boxShadow:
-              "inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08)",
-            padding: "0 16px",
-            boxSizing: "border-box",
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-          }}
-        >
-          <WinSearchGlyph size={19} />
-          <span style={{ fontSize: 16, color: "rgba(255, 255, 255, 0.82)" }}>
-            Search
-          </span>
-        </div>
         {PINNED_APPS.map((name) => (
           <WindowsTaskbarIcon
             key={name}
@@ -282,6 +259,7 @@ const Desktop: React.FC<{
                     : "active"
                   : "closed"
             }
+            badgeCount={name === "whatsapp" && hasToast ? 1 : 0}
           />
         ))}
       </div>
@@ -289,48 +267,49 @@ const Desktop: React.FC<{
       <div
         style={{
           position: "absolute",
-          right: 12,
+          right: 14,
           top: 0,
           height: 60,
           display: "flex",
           alignItems: "center",
-          gap: 4,
+          gap: 2,
           color: "#FFFFFF",
         }}
       >
         <div
           style={{
-            width: 34,
-            height: 48,
+            width: 30,
+            height: 44,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Stroke
-            size={14}
-            color="rgba(255, 255, 255, 0.85)"
-            d="M6 15L12 9L18 15"
-          />
+          <WinChevronUpIcon size={16} color="rgba(255, 255, 255, 0.9)" />
         </div>
         <div
           style={{
-            height: 48,
-            padding: "0 10px",
+            height: 44,
+            padding: "0 8px",
             gap: 10,
             display: "flex",
             alignItems: "center",
           }}
         >
-          <WinWifiIcon size={20} />
-          <WinVolumeIcon size={20} />
-          <WinBatteryIcon percent={notes.batteryPercent} width={25} height={14} />
+          <WinWifiIcon size={20} color="rgba(255, 255, 255, 0.94)" />
+          <WinVolumeIcon size={20} color="rgba(255, 255, 255, 0.94)" />
+          <WinBatteryIcon
+            percent={notes.batteryPercent}
+            width={22}
+            height={22}
+            color="rgba(255, 255, 255, 0.94)"
+          />
         </div>
         <div
           style={{
-            height: 48,
-            padding: "0 10px",
-            gap: 10,
+            height: 44,
+            padding: "0 6px 0 10px",
+            gap: 8,
             display: "flex",
             alignItems: "center",
           }}
@@ -341,17 +320,17 @@ const Desktop: React.FC<{
               flexDirection: "column",
               alignItems: "flex-end",
               fontVariantNumeric: "tabular-nums",
-              color: "#FFFFFF",
+              color: "rgba(255, 255, 255, 0.94)",
             }}
           >
-            <span style={{ fontSize: 15, fontWeight: 400, lineHeight: "19px" }}>
+            <span style={{ fontSize: 14, fontWeight: 400, lineHeight: "17px" }}>
               {notes.statusTime}
             </span>
-            <span style={{ fontSize: 15, fontWeight: 400, lineHeight: "19px" }}>
+            <span style={{ fontSize: 13.5, fontWeight: 400, lineHeight: "16px" }}>
               {formatNumericDate(notes.statusDate)}
             </span>
           </div>
-          <WinNotificationBellIcon size={20} unreadCount={hasToast ? 1 : 0} />
+          {hasToast ? <WinNotificationBellIcon size={18} unreadCount={1} /> : null}
         </div>
       </div>
     </div>
@@ -1089,8 +1068,8 @@ export const WindowsDesktopWorld: React.FC<WindowsDesktopWorldProps> = ({
     [spin, 26, WIDTH / 2],
     [typing + 2, 22, queryX + queryWidth * 0.3, PUSH],
     [typing + 24, typingEnd - typing - 18, queryX + queryWidth * 0.56],
-    [alert - 8, 24, cornerX(2.25), REFRAME],
-    [alert + 4, hold, cornerX(2.55), PUSH],
+    [alert - 8, 24, cornerX(1.65), REFRAME],
+    [alert + 4, hold, cornerX(1.82), PUSH],
   ]);
   const aimY = path(frame, HEIGHT / 2, [
     [1, 15, lineY(0) + 20, PUSH],
@@ -1102,8 +1081,8 @@ export const WindowsDesktopWorld: React.FC<WindowsDesktopWorldProps> = ({
     [spin, 26, HEIGHT / 2],
     [typing + 2, 24, pillY - 40, PUSH],
     [typing + 26, 40, pillY],
-    [alert - 8, 24, cornerY(2.25), REFRAME],
-    [alert + 4, hold, cornerY(2.55), PUSH],
+    [alert - 8, 24, cornerY(1.65), REFRAME],
+    [alert + 4, hold, cornerY(1.82), PUSH],
   ]);
   const scale = path(frame, 1, [
     [1, 15, lineZoom(0), PUSH],
@@ -1112,11 +1091,11 @@ export const WindowsDesktopWorld: React.FC<WindowsDesktopWorldProps> = ({
       28,
       lineZoom(i + 1),
     ]),
-    [spin, 26, 1],
+    [spin, 26, 0.96],
     [typing + 2, 24, queryZoom * 0.82, PUSH],
     [typing + 26, 44, queryZoom],
-    [alert - 8, 24, 2.25, REFRAME],
-    [alert + 4, hold, 2.55, PUSH],
+    [alert - 8, 24, 1.65, REFRAME],
+    [alert + 4, hold, 1.82, PUSH],
   ]);
   const rotateY = path(frame, 0, [
     [1, 15, 11, PUSH],

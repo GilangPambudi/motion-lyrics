@@ -830,7 +830,9 @@ export const BrowserWorld: React.FC<BrowserWorldProps> = ({
                   }}
                 >
                   <span style={{ color: "#F3F3F3" }}>youtube.com</span>
-                  <span style={{ color: "#9A9A9A" }}>/watch</span>
+                  <span style={{ color: "#9A9A9A" }}>
+                    {config.videoPath ?? "/watch"}
+                  </span>
                 </span>
                 <div style={{ flex: 1 }} />
                 <div style={{ display: "flex", flexShrink: 0 }}>

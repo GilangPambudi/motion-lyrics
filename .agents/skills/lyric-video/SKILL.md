@@ -15,7 +15,11 @@ You need Node.js 20 or newer, `ffmpeg` and `ffprobe` on the PATH, and `npm insta
 
 Ask these together, before creating files. Use your question tool if you have one, otherwise a short numbered list:
 
-1. **Orientation, always.** Portrait 9:16 (iPhone), landscape 16:9 (macOS desktop), or both.
+1. **Platform mode, always** (one or more):
+   - `iOS` — Portrait 9:16 (`1080x1920`, `platform: "ios"`)
+   - `macOS` — Landscape 16:9 (`1920x1080`, `platform: "macos"`)
+   - `Windows 11` — Landscape 16:9 (`1920x1080`, `platform: "windows"`)
+   - `Android One UI 9` — Portrait 9:16 (`1080x1920`, `platform: "oneui"`)
 2. **Song, artist and version**, as a guess from the lyrics to confirm. Studio, live and remake versions have different covers and titles.
 3. **Look.** Same fonts and layout with colours from the cover (recommended), or something else.
 4. **Ending**, only when the music runs on for more than about 3 s after the last word: cut it there, or keep the whole clip.
@@ -68,7 +72,7 @@ You cannot hear the audio. Say so, and list the seconds the user should check by
 
 ## 4. Build it
 
-Read `docs/PORTRAIT-ENGINE.md`, which covers both formats, and copy the structure of `projects/love-me-not/data.ts`, which has both formats. Portrait is `platform: "ios"`, `width: 1080` and `height: 1920`; landscape is `platform: "macos"`, `width: 1920` and `height: 1080`. For one format, export one config.
+Read `docs/PORTRAIT-ENGINE.md`, which covers all four platforms, and copy the structure of `projects/love-me-not/data.ts`, which exports all four: `platform: "ios"` (`1080x1920`), `platform: "macos"` (`1920x1080`), `platform: "windows"` (`1920x1080`), and `platform: "oneui"` (`1080x1920`). Export only the mode(s) the user picked.
 
 1. Spread the lyrics over the seven scenes in order: Notes, Google with a notification, iMessage, music player, paper, YouTube, finale. Put scene changes where the music changes.
 2. Put a line where it fits the app: a question or a punchline as the notification, back-and-forth lines in iMessage.

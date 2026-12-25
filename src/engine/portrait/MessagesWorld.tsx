@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   ONEUI_FONT_FAMILY,
   UI_FONT_FAMILY,
@@ -25,31 +25,7 @@ const BUBBLE_HEIGHT = 142;
 const SLOT = 162;
 const PADDING = 46;
 
-const buildWhatsAppDoodle = (stroke: string, opacity: string): string => {
-  const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">`,
-    `<g fill="none" stroke="${stroke}" stroke-opacity="${opacity}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">`,
-    `<path transform="translate(56 54) rotate(-10)" d="M-12 -8h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-13l-7 6v-6h-4a4 4 0 0 1-4-4v-12a4 4 0 0 1 4-4z"/>`,
-    `<path transform="translate(162 48) rotate(8)" d="M-6 10v-18l16-4v18M-6 10a4 4 0 1 1-4-4 4 4 0 0 1 4 4zm16-4a4 4 0 1 1-4-4 4 4 0 0 1 4 4z"/>`,
-    `<path transform="translate(268 58) rotate(-12)" d="M0 11c-9-6-13-11-13-16a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 5-4 10-13 16z"/>`,
-    `<path transform="translate(348 64) rotate(14)" d="M0-13l3.6 7.8 8.4 1-6.2 5.8 1.6 8.4L0 5.8-7.4 10l1.6-8.4-6.2-5.8 8.4-1z"/>`,
-    `<path transform="translate(70 158) rotate(18)" d="M-9-11c1.5-2 4.5-2 6 0l2.5 4c1 1.5.5 3.5-1 4.5l-1.5 1c2 3.5 5 6.5 8.5 8.5l1-1.5c1-1.5 3-2 4.5-1l4 2.5c2 1.5 2 4.5 0 6l-2 2c-3 3-9.5 1.5-16.5-5.5S-14-6-11-9z"/>`,
-    `<g transform="translate(184 146) rotate(-8)"><circle r="12"/><path d="M-5 3a6 6 0 0 0 10 0"/><path d="M-4-3h.1M4-3h.1"/></g>`,
-    `<path transform="translate(294 150) rotate(-10)" d="M-13-1l26-10-9 25-5-9-12-6zm12 6l14-16"/>`,
-    `<g transform="translate(346 244) rotate(11)"><path d="M-13-5h5l2-4h12l2 4h5v16h-26z"/><circle cy="3" r="5"/></g>`,
-    `<path transform="translate(58 262) rotate(-7)" d="M-11 4v-5a11 11 0 0 1 22 0v5m-22 0a3 3 0 0 1 3-3h2v8h-2a3 3 0 0 1-3-3zm22 0a3 3 0 0 0-3-3h-2v8h2a3 3 0 0 0 3-3z"/>`,
-    `<path transform="translate(158 254) rotate(16)" d="M4-12a12 12 0 1 0 10 18 9.5 9.5 0 1 1-10-18z"/>`,
-    `<path transform="translate(254 258) rotate(-8)" d="M-10-6h16v11a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zm16 1h4a4 4 0 0 1 0 8h-4m-11-14v-3m6 3v-3"/>`,
-    `<path transform="translate(86 350) rotate(12)" d="M2-13l-11 14h8l-2 12 12-14h-8z"/>`,
-    `<path transform="translate(196 346) rotate(-10)" d="M0-13a4.5 4.5 0 0 1 4.5 4.5v8a4.5 4.5 0 0 1-9 0v-8A4.5 4.5 0 0 1 0-13zm-9 12a9 9 0 0 0 18 0m-9 9v5m-5 0h10"/>`,
-    `<path transform="translate(316 342) rotate(8)" d="M-13-8h26v16h-26zm0 0l13 9 13-9"/>`,
-    `</g></svg>`,
-  ].join("");
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-};
-
-const WA_DOODLE_ONEUI = buildWhatsAppDoodle("#E9EDEF", "0.048");
-const WA_DOODLE_WINDOWS = buildWhatsAppDoodle("#FFFFFF", "0.055");
+const WA_DOODLE_TILE = `url("${staticFile("assets/icons/whatsapp/doodle-dark.png")}")`;
 
 export type MessagesWorldProps = {
   config: IMessageSceneConfig;
@@ -79,15 +55,23 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       ? ONEUI_FONT_FAMILY
       : UI_FONT_FAMILY;
   const widthFace = isWin ? "windows" : isOneUI ? "oneui" : "ui";
-  const canvasColor = isWin ? "#161717" : isOneUI ? "#0A1014" : "#000000";
+  const canvasColor = whatsapp ? "#0B141A" : "#000000";
   const waLeft = isWin && wide ? -120 : inputLeft;
   const waWidth = isWin && wide ? 1154 : 1034 - inputLeft;
   const doodleStyle: React.CSSProperties | undefined = whatsapp
     ? {
-        backgroundImage: isWin ? WA_DOODLE_WINDOWS : WA_DOODLE_ONEUI,
+        backgroundImage: WA_DOODLE_TILE,
         backgroundRepeat: "repeat",
-        backgroundSize: "400px 400px",
+        backgroundSize: "760px 1396px",
         backgroundPosition: "0px 0px",
+      }
+    : undefined;
+  const doodleMaskStyle: React.CSSProperties | undefined = whatsapp
+    ? {
+        backgroundImage: WA_DOODLE_TILE,
+        backgroundRepeat: "repeat",
+        backgroundSize: "760px 1396px",
+        backgroundPosition: "0px -1500px",
       }
     : undefined;
   const waTime =
@@ -98,11 +82,12 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
     ""
   );
 
+  const waSlot = whatsapp ? 154 : SLOT;
   const bubbles = config.bubbles.map((bubble, i) => {
     const width =
       estimateWidth(bubble.text, FONT_SIZE, widthFace) * 0.94 +
       PADDING * 2 +
-      (whatsapp ? 116 : 0);
+      (whatsapp ? 174 : 0);
     const zoom = Math.min(1.62, (wide ? 1300 : 950) / width);
     const lookLeft = wide
       ? Math.max(0, Math.min(190, (1500 / zoom - width) / 2))
@@ -127,7 +112,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
     rest.map((bubble, i): Move => [
       bubble.birth - bubble.lead,
       28 + bubble.lead,
-      -SLOT * (i + 1),
+      -waSlot * (i + 1),
       bubble.lead > 2 ? PULL_BACK : LIST_RISE,
     ])
   );
@@ -182,7 +167,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
         style={{
           position: "absolute",
           left: -2600,
-          top: whatsapp ? -1496 : -1500,
+          top: whatsapp ? -1396 : -1500,
           width: 6000,
           height: 6000,
           backgroundColor: canvasColor,
@@ -194,7 +179,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
           style={{
             position: "absolute",
             left: isWin && wide ? waLeft : inputLeft - 40,
-            top: listY - 250,
+            top: listY - 196,
             width: isWin && wide ? waWidth : 1120 - inputLeft,
             textAlign: "center",
             fontFamily,
@@ -203,13 +188,13 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
           <div
             style={{
               display: "inline-block",
-              padding: "12px 32px",
-              borderRadius: 24,
-              backgroundColor: isWin ? "#1D1F1F" : "#161D22",
-              color: isWin ? "#A3A6A6" : "#8696A0",
-              fontSize: 32,
+              padding: "12px 34px",
+              borderRadius: 20,
+              backgroundColor: "#182229",
+              color: "#8696A0",
+              fontSize: 38,
               fontWeight: 500,
-              boxShadow: "0 2px 6px rgba(0,0,0,0.28)",
+              boxShadow: "0 3px 6px rgba(0,0,0,0.28)",
             }}
           >
             {waDateLabel}
@@ -260,23 +245,23 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
             style={{
               position: "absolute",
               right: -RIGHT_EDGE,
-              top: listY + SLOT * i - BUBBLE_HEIGHT / 2 + late,
+              top: listY + waSlot * i - BUBBLE_HEIGHT / 2 + late,
               height: BUBBLE_HEIGHT,
-              padding: whatsapp ? "0 162px 0 46px" : `0 ${PADDING}px`,
+              padding: whatsapp ? "0 218px 0 44px" : `0 ${PADDING}px`,
               borderRadius: whatsapp
                 ? i === 0
-                  ? "28px 0px 28px 28px"
-                  : 28
+                  ? "38px 0px 38px 38px"
+                  : 38
                 : BUBBLE_HEIGHT / 2,
-              backgroundColor: whatsapp ? "#144D37" : "#0A84FF",
+              backgroundColor: whatsapp ? "#005C4B" : "#0A84FF",
               ...(whatsapp
-                ? { boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.04)" }
+                ? { boxShadow: "0 5px 3px rgba(11,20,26,0.22)" }
                 : undefined),
               opacity,
               fontFamily: whatsapp ? fontFamily : UI_FONT_FAMILY,
               fontSize: FONT_SIZE,
               lineHeight: `${BUBBLE_HEIGHT - 4}px`,
-              letterSpacing: "-0.02em",
+              letterSpacing: whatsapp ? 0 : "-0.02em",
               whiteSpace: "pre",
               color: whatsapp ? "#E9EDEF" : "#FFFFFF",
             }}
@@ -284,14 +269,19 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
             {whatsapp ? (
               i === 0 ? (
                 <svg
-                  width="26"
-                  height="38"
-                  viewBox="0 0 26 38"
-                  style={{ position: "absolute", right: -24, top: 0 }}
+                  width="44"
+                  height="71"
+                  viewBox="0 0 8 13"
+                  style={{ position: "absolute", right: -42, top: 0 }}
                 >
                   <path
-                    d="M0 0 H21.5 C25.2 0 26.8 4.4 24.3 7.3 C16.5 16.4 8.5 24.8 0 36 V0 Z"
-                    fill="#144D37"
+                    opacity="0.13"
+                    fill="#0B141A"
+                    d="M5.188,1H0v11.193l6.467-8.625 C7.526,2.156,6.958,1,5.188,1z"
+                  />
+                  <path
+                    fill="#005C4B"
+                    d="M5.188,0H0v11.193l6.467-8.625C7.526,1.156,6.958,0,5.188,0z"
                   />
                 </svg>
               ) : null
@@ -327,14 +317,14 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
                   bottom: 18,
                   display: "flex",
                   alignItems: "center",
-                  gap: 8,
+                  gap: 10,
                   opacity: ramp(frame, bubble.birth, 6),
                 }}
               >
                 <span
                   style={{
-                    fontSize: 24,
-                    lineHeight: "24px",
+                    fontSize: 38,
+                    lineHeight: "38px",
                     color: "rgba(233,237,239,0.62)",
                     fontVariantNumeric: "tabular-nums",
                     letterSpacing: 0,
@@ -342,20 +332,10 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
                 >
                   {waTime}
                 </span>
-                <svg width="34" height="22" viewBox="0 0 28 18" fill="none">
+                <svg width="52" height="36" viewBox="0 0 16 11" fill="none">
                   <path
-                    d="M1.8 9.5L6.6 14.3L15.8 3.7"
-                    stroke="#53BDEB"
-                    strokeWidth="2.3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M12.2 11.5L15 14.3L24.6 3.7"
-                    stroke="#53BDEB"
-                    strokeWidth="2.3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    fill="#53BDEB"
+                    d="M11.0714 0.652832C10.991 0.585124 10.8894 0.55127 10.7667 0.55127C10.6186 0.55127 10.4916 0.610514 10.3858 0.729004L4.19688 8.36523L1.79112 6.09277C1.7488 6.04622 1.69802 6.01025 1.63877 5.98486C1.57953 5.95947 1.51817 5.94678 1.45469 5.94678C1.32351 5.94678 1.20925 5.99544 1.11192 6.09277L0.800883 6.40381C0.707784 6.49268 0.661235 6.60482 0.661235 6.74023C0.661235 6.87565 0.707784 6.98991 0.800883 7.08301L3.79698 10.0791C3.94509 10.2145 4.11224 10.2822 4.29844 10.2822C4.40424 10.2822 4.5058 10.259 4.60313 10.2124C4.70046 10.1659 4.78086 10.1003 4.84434 10.0156L11.4903 1.59863C11.5623 1.5013 11.5982 1.40186 11.5982 1.30029C11.5982 1.14372 11.5348 1.01888 11.4078 0.925781L11.0714 0.652832ZM8.6212 8.32715C8.43077 8.20866 8.2488 8.09017 8.0753 7.97168C7.99489 7.89128 7.8891 7.85107 7.75791 7.85107C7.6098 7.85107 7.4892 7.90397 7.3961 8.00977L7.10411 8.33984C7.01947 8.43717 6.97715 8.54508 6.97715 8.66357C6.97715 8.79476 7.0237 8.90902 7.1168 9.00635L8.1959 10.0791C8.33132 10.2145 8.49636 10.2822 8.69102 10.2822C8.79681 10.2822 8.89838 10.259 8.99571 10.2124C9.09304 10.1659 9.17556 10.1003 9.24327 10.0156L15.8639 1.62402C15.9358 1.53939 15.9718 1.43994 15.9718 1.32568C15.9718 1.1818 15.9125 1.05697 15.794 0.951172L15.4386 0.678223C15.3582 0.610514 15.2587 0.57666 15.1402 0.57666C14.9964 0.57666 14.8715 0.635905 14.7657 0.754395L8.6212 8.32715Z"
                   />
                 </svg>
               </div>
@@ -371,7 +351,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
           width: 6000,
           height: 4000,
           backgroundColor: canvasColor,
-          ...doodleStyle,
+          ...doodleMaskStyle,
         }}
       />
       {isWin ? (
@@ -381,11 +361,11 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
             left: waLeft,
             top: 126,
             width: waWidth,
-            height: 112,
-            borderRadius: 56,
-            backgroundColor: "#242626",
+            height: 108,
+            borderRadius: 54,
+            backgroundColor: "#2A3942",
             boxShadow:
-              "0 8px 18px rgba(0,0,0,0.38), inset 0 0 0 1px rgba(255,255,255,0.07)",
+              "0 6px 14px rgba(0,0,0,0.34), inset 0 0 0 1px rgba(255,255,255,0.06)",
             display: "flex",
             alignItems: "center",
             gap: 26,
@@ -430,7 +410,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
               fontSize: 44,
               color: "#A3A6A6",
               flex: 1,
-              lineHeight: "110px",
+              lineHeight: "108px",
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
