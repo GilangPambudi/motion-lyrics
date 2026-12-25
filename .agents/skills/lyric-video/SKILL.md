@@ -76,14 +76,15 @@ Read `docs/PORTRAIT-ENGINE.md`, which covers all four platforms, and copy the st
 
 1. Spread the lyrics over the seven scenes in order: Notes, Google with a notification, iMessage, music player, paper, YouTube, finale. Put scene changes where the music changes.
 2. Put a line where it fits the app: a question or a punchline as the notification, back-and-forth lines in iMessage.
-3. Fill gaps by holding the last sung word. Never show a word before it is sung. A notification appears whole, so keep it short.
-4. Keep the last Notes line short, because the camera moves past its first word.
-5. Paper needs three phrases. Give YouTube at least two seconds. When a held note leaves time before its lyric, the search field may type the song title.
-6. When the music runs on after the last word, set `closingPulse` and `closingPans` in the finale so the picture does not stand still.
-7. Sample the theme colours from the cover into `portraitTheme`. Set `sway: 1` for slow songs or long notes, `wallpaperGradient: true` with four `wallpaper` colours from light to dark, and `phoneWallpaperSrc` to the iOS 27 wallpaper closest to the cover. See Look in `AGENTS.md`.
-8. Use the day of the render for the Notes date: `new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).replace(",", "")`.
-9. Tell the user which on-screen details are made up, such as the comment or the player clock.
-10. Write `projects/<slug>/README.md`: which lyric goes in which scene, the sources, the made-up details and a Status line. There is nothing to register: `projects/registry.ts` finds `data.ts` by itself and makes a composition of every export, so export only configs. The song stays on this computer, because git ignores its folder.
+3. In the music player every line starts with a capital letter, `pastLine` included, as in a published lyric. The scene takes any number of lines. In landscape keep a line of the given lyrics whole; in portrait break one that is too wide for the phone with `lineBreakBefore`.
+4. Fill gaps by holding the last sung word. Never show a word before it is sung. A notification appears whole, so keep it short.
+5. Keep the last Notes line short, because the camera moves past its first word.
+6. Paper needs three phrases. Give YouTube at least two seconds. When a held note leaves time before its lyric, the search field may type the song title.
+7. When the music runs on after the last word, set `closingPulse` and `closingPans` in the finale so the picture does not stand still.
+8. Sample the theme colours from the cover into `portraitTheme`. Set `sway: 1` for slow songs or long notes, `wallpaperGradient: true` with four `wallpaper` colours from light to dark, and `phoneWallpaperSrc` to the iOS 27 wallpaper closest to the cover. See Look in `AGENTS.md`.
+9. Use the day of the render for the Notes date: `new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).replace(",", "")`.
+10. Tell the user which on-screen details are made up, such as the comment or the player clock.
+11. Write `projects/<slug>/README.md`: which lyric goes in which scene, the sources, the made-up details and a Status line. There is nothing to register: `projects/registry.ts` finds `data.ts` by itself and makes a composition of every export, so export only configs. The song stays on this computer, because git ignores its folder.
 
 New options in shared scenes must be off by default, so existing songs keep looking the same. Compare a few stills before and after. Do not add code comments.
 

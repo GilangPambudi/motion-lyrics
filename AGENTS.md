@@ -104,7 +104,8 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 
 1. The text always comes from Master's lyrics. Groq is only for timing.
 2. Whisper misheard Javanese completely until it got the lyrics as `prompt` and `language=id`. Do the same for any regional language, then move word starts to the vocal onsets in a spectrogram.
-3. Agents cannot hear the clip. List the seconds Master should check by ear.
+3. In the music player every lyric line starts with a capital letter. The scene does not need exactly two lines.
+4. Agents cannot hear the clip. List the seconds Master should check by ear.
 
 ## Status on 2026-12-24
 
