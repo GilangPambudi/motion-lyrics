@@ -269,7 +269,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
         </div>
         <div style={{ marginTop: 12, fontSize: 33, lineHeight: "42px" }}>
           <span style={{ color: "#AAAAAA" }}>
-            {`${config.viewsLabel ?? "1.4M views"}  ·  2w ago  `}
+            {`${config.viewsLabel ?? "1.4M views"}  ·  ${config.publishedLabel ?? "2w ago"}  `}
           </span>
           <span style={{ color: "#F1F1F1", fontWeight: 500 }}>...more</span>
         </div>
@@ -471,7 +471,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
                 Comments
               </span>
               <span style={{ fontSize: 33, fontWeight: 400, color: "#AAAAAA" }}>
-                4.8K
+                {config.commentsLabel ?? "4.8K"}
               </span>
             </div>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none">

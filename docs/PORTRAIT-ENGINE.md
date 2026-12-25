@@ -81,6 +81,8 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
 
 When music continues long after the last word, set `closingPulse` (first beat and seconds per beat) and `closingPans` (camera moves to a closing word, by index) in `scenes.finale`. The last line then pulses on the beat and the camera travels over it until the fade. Both are off by default. See *Astaga Bercanda*.
 
+In the One UI YouTube scene, `publishedLabel` and `commentsLabel` replace the default "2w ago" and "4.8K". Set them from the real video.
+
 ## Fonts
 
 Inter for `ios`/`macos` UI, Segoe UI (Selawik where it is missing) + `CascadiaMono` Notepad for `windows`, `GoogleSans` for `oneui`, Bebas Neue for paper and finale, and Nothing You Could Do for the YouTube handwritten lyrics.
