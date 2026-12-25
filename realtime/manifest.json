@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Motion Lyrics Realtime",
   "description": "Tujuh scene Motion Lyrics yang mengikuti lagu di Spotify Web.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minimum_chrome_version": "120",
   "permissions": ["scripting"],
   "host_permissions": [

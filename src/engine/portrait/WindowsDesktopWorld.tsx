@@ -935,9 +935,10 @@ const EdgeWindow: React.FC<{
 const Toast: React.FC<{
   config: GoogleSearchSceneConfig;
   frame: number;
+  fps: number;
   start: number;
   avatarColor: string;
-}> = ({ config, frame, start, avatarColor }) => (
+}> = ({ config, frame, fps, start, avatarColor }) => (
   <div
     style={{
       position: "absolute",
@@ -1010,7 +1011,18 @@ const Toast: React.FC<{
             color: "rgba(255,255,255,0.82)",
           }}
         >
-          {config.notification.message}
+          {config.notification.wordStartsSec
+            ? letterFrames(
+                config.notification.message,
+                start,
+                Infinity,
+                config.notification.wordStartsSec.map((second) => second * fps)
+              ).map((letter, i) => (
+                <span key={i} style={{ opacity: ramp(frame, letter, 3) }}>
+                  {Array.from(config.notification.message)[i]}
+                </span>
+              ))
+            : config.notification.message}
         </div>
       </div>
     </div>
@@ -1182,6 +1194,7 @@ export const WindowsDesktopWorld: React.FC<WindowsDesktopWorldProps> = ({
             <Toast
               config={google}
               frame={frame}
+              fps={fps}
               start={alert - 3}
               avatarColor={avatar}
             />

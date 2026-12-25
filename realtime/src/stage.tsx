@@ -9,7 +9,7 @@ import { DEFAULT_TINT, readTint, themeFrom } from "./palette.ts";
 import type { Tint } from "./palette.ts";
 import { PORT_NAME } from "./playback.ts";
 import type { PlaybackState } from "./playback.ts";
-import { FPS, FrameProvider, HEIGHT, WIDTH } from "./remotion.tsx";
+import { HEIGHT, WIDTH } from "./remotion.tsx";
 import { Sequence } from "./sequence.tsx";
 import { planShow, runAt } from "./show.ts";
 import type { Lyrics } from "./timeline.ts";
@@ -147,9 +147,7 @@ const App: React.FC = () => {
       <div id="canvas" ref={canvas}>
         <ThemeContext.Provider value={theme}>
           {run ? (
-            <FrameProvider value={(time - run.start) * FPS}>
-              <Sequence key={run.start} run={run} />
-            </FrameProvider>
+            <Sequence key={run.start} run={run} time={time} />
           ) : playback ? (
             <Card
               title={playback.song.title}
@@ -174,6 +172,9 @@ const App: React.FC = () => {
         </ThemeContext.Provider>
       </div>
       <div id="bar">
+        <span id="clock" data-time={time} data-at={Date.now()}>
+          {`v${chrome.runtime.getManifest().version} · ${Math.floor(time / 60)}:${(time % 60).toFixed(1).padStart(4, "0")} · posisi ${playback?.exact ? "milidetik" : "per detik"}`}
+        </span>
         <span id="precision">
           {lyrics
             ? `${lyrics.precision === "word" ? "Waktu per kata" : "Waktu kata diperkirakan"} · ${lyrics.source}`

@@ -7,14 +7,15 @@ import { dominantTint } from "../src/palette.ts";
 import { largeCover, readClock } from "../src/playback.ts";
 import type { PlaybackState, Song } from "../src/playback.ts";
 import { planShow, runAt, SCENES } from "../src/show.ts";
-import type { Run } from "../src/show.ts";
+import type { Scene } from "../src/show.ts";
+import { localTime, makePace } from "../src/pace.ts";
 import { fromLrc, fromLyricsFile, fromMux, spreadWords } from "../src/timeline.ts";
 import type { LyricLine } from "../src/timeline.ts";
 
 const song: Song = { title: "Song", artists: ["Band"], cover: "", durationSec: 200 };
 
 const state = (change: Partial<PlaybackState>): PlaybackState => ({
-  song, key: "a", positionSec: 10, measuredAt: 0, playing: true, ...change,
+  song, key: "a", positionSec: 10, exact: true, measuredAt: 0, playing: true, ...change,
 });
 
 const record = (change: Partial<LyricRecord>): LyricRecord => ({
@@ -106,38 +107,31 @@ const lyric = (count: number, step: number, words: string, from = 5): LyricLine[
     spreadWords(`${words} ${i}`, from + i * step, from + (i + 1) * step)
   );
 
-const sungIn = (run: Run): number[] =>
-  run.scenes.flatMap((scene) => {
-    switch (scene.id) {
-      case "notes":
-        return scene.config.words.map((word) => word.startSec);
-      case "google":
-        return [
-          ...scene.config.wordStartsSec!,
-          ...Array.from(
-            { length: scene.config.notification.message.split(" ").length },
-            () => scene.config.notification.appearSec
-          ),
-        ];
-      case "chat":
-        return scene.config.bubbles.flatMap((bubble) => bubble.wordStartsSec!);
-      case "music":
-        return scene.config.activeWords.map((word) => word.startSec);
-      case "paper":
-        return scene.config.phrases.flatMap((phrase) => phrase.words!.map((word) => word.startSec));
-      case "youtube":
-        return [
-          ...scene.config.wordStartsSec!,
-          ...scene.config.subtitles.flatMap((row) => row.wordStartsSec!),
-        ];
-      case "finale":
-        return [
-          ...(scene.config.openerWords ?? []),
-          ...scene.config.flipLineWords,
-          ...scene.config.closingGroups[0].words,
-        ].map((word) => word.startSec);
-    }
-  });
+const startsIn = (scene: Scene): number[] => {
+  switch (scene.id) {
+    case "notes":
+      return scene.config.words.map((word) => word.startSec);
+    case "google":
+      return [...scene.config.wordStartsSec!, ...scene.config.notification.wordStartsSec!];
+    case "chat":
+      return scene.config.bubbles.flatMap((bubble) => bubble.wordStartsSec!);
+    case "music":
+      return scene.config.activeWords.map((word) => word.startSec);
+    case "paper":
+      return scene.config.phrases.flatMap((phrase) => phrase.words!.map((word) => word.startSec));
+    case "youtube":
+      return [
+        ...scene.config.wordStartsSec!,
+        ...scene.config.subtitles.flatMap((row) => row.wordStartsSec!),
+      ];
+    case "finale":
+      return [
+        ...(scene.config.openerWords ?? []),
+        ...scene.config.flipLineWords,
+        ...scene.config.closingGroups[0].words,
+      ].map((word) => word.startSec);
+  }
+};
 
 const cases: [string, LyricLine[]][] = [
   ["ordinary lines", lyric(40, 3.5, "satu dua tiga empat")],
@@ -151,22 +145,43 @@ const cases: [string, LyricLine[]][] = [
 ];
 
 for (const [name, lines] of cases) {
-  test(`the show holds every word in order: ${name}`, () => {
+  test(`every word is shown once, in order and never late: ${name}`, () => {
     const runs = planShow(lines, song, "#a00");
     const words = lines.flat();
-    const sung = runs.flatMap((run) => sungIn(run).map((start) => start + run.start));
-    assert.equal(sung.length, words.length);
-    sung.forEach((start, i) => assert.ok(i === 0 || start >= sung[i - 1] - 1e-6));
+    let place = 0;
     for (const [i, run] of runs.entries()) {
       assert.ok(run.end > run.start);
-      if (i > 0) assert.ok(run.start >= runs[i - 1].end);
+      if (i > 0) assert.ok(run.start >= runs[i - 1].end - 1e-6);
       const order = run.scenes.map((scene) => SCENES.indexOf(scene.id));
-      order.forEach((place, j) => assert.ok(j === 0 || place > order[j - 1]));
+      order.forEach((position, j) => assert.ok(j === 0 || position > order[j - 1]));
       assert.ok(run.scenes[0].id !== "google");
-      for (const start of sungIn(run)) assert.ok(start >= 0 && start < run.end - run.start);
+      for (const scene of run.scenes) {
+        assert.ok(scene.leave > scene.enter);
+        let previous = -Infinity;
+        for (const start of startsIn(scene)) {
+          const word = words[place++];
+          assert.ok(start >= previous - 1e-6);
+          assert.ok(start <= localTime(scene.pace, word.start) + 1e-6);
+          assert.ok(word.start > run.start && word.start < run.end);
+          previous = start;
+        }
+      }
     }
+    assert.equal(place, words.length);
   });
 }
+
+test("a pace runs at normal speed while words are sung and hurries in between", () => {
+  const pace = makePace(10, [
+    { first: 10.2, last: 12, lead: 1 },
+    { first: 12.5, last: 14, lead: 0.9 },
+  ]);
+  near(localTime(pace, 10), 0);
+  near(localTime(pace, 10.2), 1);
+  near(localTime(pace, 11.2), 2);
+  near(localTime(pace, 12.5) - localTime(pace, 12.15), 0.9);
+  near(localTime(pace, 14) - localTime(pace, 13), 1);
+});
 
 test("gaps leave room for the title card", () => {
   const runs = planShow(cases[4][1], song, "#a00");

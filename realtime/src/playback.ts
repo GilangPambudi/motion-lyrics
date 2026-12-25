@@ -9,6 +9,7 @@ export type PlaybackState = {
   song: Song;
   key: string;
   positionSec: number;
+  exact: boolean;
   measuredAt: number;
   playing: boolean;
 };

@@ -39,6 +39,7 @@ export type GoogleNotificationConfig = {
   message: string;
   timeLabel: string;
   appearSec: number;
+  wordStartsSec?: number[];
 };
 
 export type GoogleSearchSceneConfig = SceneWindow & {

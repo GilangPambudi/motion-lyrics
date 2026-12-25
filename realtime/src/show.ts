@@ -10,6 +10,8 @@ import type {
   YouTubeSceneConfig,
 } from "../../src/engine/types.ts";
 import type { Song } from "./playback.ts";
+import { localTime, makePace } from "./pace.ts";
+import type { Pace, Zone } from "./pace.ts";
 import type { LyricLine, LyricWord } from "./timeline.ts";
 
 export const SCENES = [
@@ -23,29 +25,52 @@ export const SCENES = [
 ] as const;
 export type SceneId = (typeof SCENES)[number];
 
-export type Scene =
-  | { id: "notes"; start: number; config: NotesSceneConfig }
-  | { id: "google"; start: number; config: GoogleSearchSceneConfig }
-  | { id: "chat"; start: number; config: IMessageSceneConfig }
-  | { id: "music"; start: number; config: MusicPlayerSceneConfig }
-  | { id: "paper"; start: number; config: NotebookPaperSceneConfig }
-  | { id: "youtube"; start: number; config: YouTubeSceneConfig }
-  | { id: "finale"; start: number; config: KineticFinaleSceneConfig };
-
-export type Run = {
-  start: number;
-  end: number;
-  fade: number;
-  tail: number;
-  scenes: Scene[];
+type Timed<Id extends SceneId, Config> = {
+  id: Id;
+  enter: number;
+  leave: number;
+  settled: number;
+  pace: Pace;
+  config: Config;
 };
+
+export type Scene =
+  | Timed<"notes", NotesSceneConfig>
+  | Timed<"google", GoogleSearchSceneConfig>
+  | Timed<"chat", IMessageSceneConfig>
+  | Timed<"music", MusicPlayerSceneConfig>
+  | Timed<"paper", NotebookPaperSceneConfig>
+  | Timed<"youtube", YouTubeSceneConfig>
+  | Timed<"finale", KineticFinaleSceneConfig>;
+
+export type Run = { start: number; end: number; fade: number; scenes: Scene[] };
 
 type Take = { id: SceneId; lines: LyricLine[]; index: number };
 
 const GAP_SEC = 6;
-const MIN_SCENE_SEC = 2.4;
+const MIN_SCENE_SEC = 2.6;
 const MAX_WORD_SEC = 2.5;
 const LONG_LINE = { words: 9, chars: 44 };
+
+const FRAME = 1 / 30;
+const EARLY = 0.06;
+const HOLD = 0.2;
+const MIN_ENTRY = 0.12;
+const WHIP_FRAMES = 21;
+
+const LEADS = {
+  notes: 0.6,
+  query: 1.1,
+  toast: 0.65,
+  chat: 0.45,
+  music: 0.85,
+  paper: 0.6,
+  closing: 0.45,
+  youtube: 1.3,
+  subtitle: 0.9,
+  finale: 0.6,
+  flip: 0.5,
+};
 
 const LIMITS: Record<SceneId, { words: number; chars: number }> = {
   notes: { words: 1, chars: 64 },
@@ -174,6 +199,92 @@ const pad = (value: number) => String(value).padStart(2, "0");
 const minutes = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${pad(Math.floor(seconds % 60))}`;
 
+type Cue = LyricWord & { cue: number };
+
+const letterLead = (word: LyricWord, frames: number) =>
+  Math.min(0.36, (Array.from(word.text).length * frames + 2) * FRAME + EARLY);
+
+const fadeLead = (gapFrames: number, least: number, most: number) =>
+  (0.6 * Math.min(most, Math.max(least, gapFrames)) - 3) * FRAME + EARLY;
+
+const wordLead = (id: SceneId, word: LyricWord, next: LyricWord | undefined) => {
+  const gap = next ? (next.start - word.start) / FRAME : 16;
+  switch (id) {
+    case "notes":
+      return fadeLead(13, 13, 13);
+    case "paper":
+      return fadeLead(gap + 1, 6, 13);
+    case "finale":
+      return fadeLead(gap + 2, 7, 16);
+    case "chat":
+      return letterLead(word, 1.2);
+    case "google":
+    case "youtube":
+      return letterLead(word, 1.5);
+    case "music":
+      return 0;
+  }
+};
+
+const cueLines = (id: SceneId, lines: LyricLine[], after: number): Cue[][] => {
+  const words = lines.flat();
+  let previous = Number.isFinite(after) ? after + 0.6 * (words[0].start - after) : after;
+  let place = 0;
+  return lines.map((line) =>
+    line.map((word) => {
+      const lead = wordLead(id, word, words[++place]);
+      const cue = Math.min(word.start, Math.max(previous + FRAME, word.start - lead));
+      previous = cue;
+      return { ...word, cue };
+    })
+  );
+};
+
+type Draft = { id: SceneId; index: number; lines: Cue[][]; parts: Cue[][] };
+
+const partsOf = (id: SceneId, lines: Cue[][]): Cue[][] => {
+  const words = lines.flat();
+  const cutBy = (fits?: (left: string, right: string) => boolean) => {
+    const cut = splitBest(words, fits) as number;
+    return [words.slice(0, cut), words.slice(cut)];
+  };
+  switch (id) {
+    case "google":
+      return cutBy((left, right) => left.length <= 46 && right.length <= 38);
+    case "youtube":
+      return cutBy((left, right) => left.length <= 50 && right.length <= 72);
+    case "finale":
+      return cutBy();
+    case "paper":
+      return balance(words, Math.min(4, words.length)) as Cue[][];
+    default:
+      return [words];
+  }
+};
+
+const zonesOf = ({ id, parts }: Draft): Zone[] => {
+  const zone = (words: Cue[], lead: number): Zone => ({
+    first: words[0].cue,
+    last: last(words).start,
+    lead,
+  });
+  switch (id) {
+    case "google":
+      return [zone(parts[0], LEADS.query), zone(parts[1], LEADS.toast)];
+    case "youtube":
+      return [zone(parts[0], LEADS.youtube), zone(parts[1], LEADS.subtitle)];
+    case "finale":
+      return [zone(parts[0], LEADS.finale), zone(parts[1], LEADS.flip)];
+    case "paper":
+      return [
+        zone(parts.slice(0, 2).flat(), LEADS.paper),
+        zone(parts.slice(2).flat(), LEADS.closing),
+      ];
+    default:
+      return [zone(parts[0], LEADS[id])];
+  }
+};
+
 export const planShow = (
   source: LyricLine[],
   song: Song,
@@ -181,7 +292,6 @@ export const planShow = (
   today = new Date()
 ): Run[] => {
   const lines = prepare(source);
-  const groups = allot(lines);
   const clock = `${pad(today.getHours())}:${pad(today.getMinutes())}`;
   const status = {
     statusTime: clock,
@@ -190,136 +300,134 @@ export const planShow = (
   };
   const artist = song.artists[0] ?? "";
 
-  const build = (take: Take, begin: number, offset: number, end: number): Scene => {
-    const at = (second: number) => second - offset;
-    const words = take.lines.flat();
-    const timed = (items: LyricWord[], row = 0, upper = false): TimedWord[] =>
+  const build = (
+    { id, index, lines: cued, parts }: Draft,
+    pace: Pace,
+    enter: number,
+    leave: number,
+    fade: number
+  ): Scene => {
+    const at = (second: number) => localTime(pace, second);
+    const words = cued.flat();
+    const window = { startSec: at(enter), endSec: at(leave) };
+    const scene = { enter, leave, settled: words[0].start, pace };
+    const timed = (items: Cue[], row = 0, upper = false): TimedWord[] =>
       items.map((word, i) => ({
         text: upper ? word.text.toLocaleUpperCase() : word.text,
-        startSec: at(word.start),
+        startSec: at(word.cue),
         endSec: at(word.end),
         lineBreakBefore: row > 0 && i === 0,
       }));
-    const stacked = (items: LyricWord[], limit: number, upper = false) =>
+    const stacked = (items: Cue[], limit: number, upper = false) =>
       rowsOf(items, limit).flatMap((row, i) => timed(row, i, upper));
-    const starts = (items: LyricWord[]) => items.map((word) => at(word.start));
-    const window = { startSec: at(begin), endSec: at(end) };
-    const halves = (fits?: (left: string, right: string) => boolean) => {
-      const cut = splitBest(words, fits);
-      return [words.slice(0, cut), words.slice(cut)];
-    };
+    const starts = (items: Cue[]) => items.map((word) => at(word.cue));
 
-    switch (take.id) {
+    switch (id) {
       case "notes":
         return {
-          id: "notes",
-          start: window.startSec,
+          ...scene,
+          id,
           config: { ...window, ...status, words: stacked(words, 18) },
         };
       case "google": {
-        const [query, message] = halves((left, right) => left.length <= 46 && right.length <= 38);
-        const appearSec = at(message[0].start);
+        const [query, message] = parts;
+        const typingStartSec = at(query[0].cue) - 0.35;
         return {
-          id: "google",
-          start: window.startSec,
+          ...scene,
+          id,
           config: {
             ...window,
             ...status,
             domain: "google.com",
             queryText: textOf(query),
-            typingStartSec: at(query[0].start),
-            typingEndSec: Math.max(
-              at(query[0].start) + 0.2,
-              Math.min(at(last(query).end), appearSec - 0.05)
-            ),
+            typingStartSec,
+            typingEndSec: at(last(query).start) + 0.1,
             wordStartsSec: starts(query),
             notification: {
               sender: "???",
               message: capital(textOf(message)),
               timeLabel: "now",
-              appearSec,
+              appearSec: at(message[0].cue) - 0.35,
+              wordStartsSec: starts(message),
             },
           },
         };
       }
       case "chat":
         return {
-          id: "chat",
-          start: window.startSec,
+          ...scene,
+          id,
           config: {
             ...window,
             timestampLabel: `Today ${clock.replace(":", ".")}`,
             inputPlaceholder: "Type a message",
-            bubbles: take.lines.flatMap((line) =>
+            bubbles: cued.flatMap((line) =>
               rowsOf(line, 28).map((row): ChatBubbleItem => ({
                 text: textOf(row),
-                appearSec: at(row[0].start),
+                appearSec: at(row[0].cue) - 0.1,
                 wordStartsSec: starts(row),
               }))
             ),
           },
         };
       case "music": {
-        const capitalised = take.lines.flatMap((line) =>
+        const rows = cued.flatMap((line) =>
           rowsOf(line, 24).map((row) => [
             { ...row[0], text: capital(row[0].text) },
             ...row.slice(1),
           ])
         );
+        const following = index + cued.length;
         const upcoming = lines
-          .slice(take.index + take.lines.length, take.index + take.lines.length + 6)
+          .slice(following, following + 6)
           .map((line) => capital(textOf(line)));
-        const previous = lines[take.index - 1];
+        const previous = lines[index - 1];
         const pastLine = previous ? capital(textOf(previous)).replace(/, /g, " ") : "";
         return {
-          id: "music",
-          start: window.startSec,
+          ...scene,
+          id,
           config: {
             ...window,
+            startSec: window.startSec + WHIP_FRAMES * FRAME,
             title: song.title,
             artist: song.artists.join(", "),
             albumLabelMain: song.title,
             albumAccentColor: accent,
             albumCoverSrc: song.cover || undefined,
             pastLine,
-            activeWords: capitalised.flatMap((row, i) => timed(row, i)),
+            activeWords: rows.flatMap((row, i) => timed(row, i)),
             upcomingLines: [...new Set(upcoming)].filter((text) => text !== pastLine).slice(0, 3),
           },
         };
       }
-      case "paper": {
-        const groups = balance(words, Math.min(4, words.length));
+      case "paper":
         return {
-          id: "paper",
-          start: window.startSec,
+          ...scene,
+          id,
           config: {
             ...window,
+            transitionOutSec: window.endSec,
             accentColor: accent,
-            phrases: groups.map((group, i) => ({
-              lines: [textOf(group)],
-              startSec: at(group[0].start),
-              words: i < 2 ? stacked(group, 12, true) : timed(group, i - 2, true),
+            phrases: parts.map((part, i) => ({
+              lines: [textOf(part)],
+              startSec: at(part[0].cue),
+              words: i < 2 ? stacked(part, 12, true) : timed(part, i - 2, true),
             })),
           },
         };
-      }
       case "youtube": {
-        const [query, sung] = halves((left, right) => left.length <= 50 && right.length <= 72);
+        const [query, sung] = parts;
         const rows = rowsOf(sung, Math.max(24, Math.ceil(textOf(sung).length / 2) + 4));
-        const from = at(sung[0].start);
         return {
-          id: "youtube",
-          start: window.startSec,
+          ...scene,
+          id,
           config: {
             ...window,
             searchQuery: textOf(query),
-            typingStartSec: at(query[0].start),
-            typingEndSec: Math.max(
-              at(query[0].start) + 0.2,
-              Math.min(at(last(query).end), from - 0.05)
-            ),
+            typingStartSec: at(query[0].cue) - 0.1,
+            typingEndSec: at(last(query).start) + 0.1,
             wordStartsSec: starts(query),
-            zoomOutStartSec: from - 0.1,
+            zoomOutStartSec: at(sung[0].cue) - 0.6,
             videoTitle: `${artist} - ${song.title}`,
             channelName: artist,
             channelAvatarSrc: song.cover || undefined,
@@ -327,7 +435,7 @@ export const planShow = (
             timestampDisplay: `${minutes(sung[0].start)} / ${minutes(song.durationSec)}`,
             subtitles: rows.map((row) => ({
               text: textOf(row),
-              startSec: at(row[0].start),
+              startSec: at(row[0].cue),
               endSec: at(last(row).end),
               wordStartsSec: starts(row),
             })),
@@ -335,18 +443,17 @@ export const planShow = (
         };
       }
       case "finale": {
-        const [top, bottom] = halves();
-        const from = at(bottom[0].start);
+        const [top, bottom] = parts;
         return {
-          id: "finale",
-          start: window.startSec,
+          ...scene,
+          id,
           config: {
             ...window,
             openerWords: top.length > 1 ? timed(top.slice(0, 1), 0, true) : undefined,
             flipLineWords: timed(top.length > 1 ? top.slice(1) : top, 0, true),
-            flipStartSec: Math.max(at(last(top).start) + 0.1, from - 0.45),
+            flipStartSec: at(bottom[0].cue) - 0.4,
             closingGroups: [{ words: timed(bottom, 0, true) }],
-            visualFadeOutStartSec: window.endSec - 0.3,
+            visualFadeOutStartSec: window.endSec - fade,
             visualFadeOutEndSec: window.endSec,
           },
         };
@@ -354,36 +461,59 @@ export const planShow = (
     }
   };
 
-  const firstWord = (run: Take[]) => run[0].lines[0][0].start;
-  const lastWord = (run: Take[]) => last(last(last(run).lines));
   const shows: Run[] = [];
-  groups.forEach((runs, g) => {
+  const groups = allot(lines);
+  let sung = -Infinity;
+  const drafted = groups.map((runs) =>
+    runs.map((run) =>
+      run.map((take): Draft => {
+        const cued = cueLines(take.id, take.lines, sung);
+        sung = last(last(cued)).start;
+        return { id: take.id, index: take.index, lines: cued, parts: partsOf(take.id, cued) };
+      })
+    )
+  );
+  const firstCue = (draft: Draft) => draft.lines[0][0].cue;
+  const lastWord = (draft: Draft) => last(last(draft.lines));
+
+  drafted.forEach((runs, g) => {
+    const enters = new Map<Draft, number>();
+    runs.flat().forEach((draft, i, all) => {
+      const first = firstCue(draft);
+      const lead = zonesOf(draft)[0].lead;
+      if (i === 0) {
+        enters.set(draft, Math.max(0, first - 1));
+        return;
+      }
+      const before = lastWord(all[i - 1]).start;
+      const middle = before + 0.5 * (draft.lines[0][0].start - before);
+      const wanted = Math.min(first - MIN_ENTRY, Math.max(first - lead, before + HOLD));
+      enters.set(draft, Math.max(Math.min(middle, first), wanted));
+    });
     runs.forEach((run, r) => {
-      const joined = r > 0;
       const following = runs[r + 1];
-      const after = following ?? groups[g + 1]?.[0];
-      const start = joined
-        ? last(shows).end
-        : Math.max(0, firstWord(run) - 1);
+      const nextGroup = drafted[g + 1]?.[0][0];
+      const start = enters.get(run[0])!;
       const end = following
-        ? Math.min(
-            firstWord(following) - 0.05,
-            Math.max(lastWord(run).start + 0.35, firstWord(following) - 0.7)
-          )
-        : Math.min(lastWord(run).end + 1.2, after ? firstWord(after) - 1.2 : Infinity);
-      const tail = end - start + 1.2;
-      const begins = run.map((take, i) =>
-        i === 0 && take.id === "notes" ? start : take.lines[0][0].start - 0.04
-      );
-      shows.push({
-        start,
-        end,
-        fade: following ? 0.18 : 0.5,
-        tail,
-        scenes: run.map((take, i) =>
-          build(take, begins[i], start, begins[i + 1] ?? start + tail)
-        ),
+        ? enters.get(following[0])!
+        : Math.min(
+            lastWord(last(run)).end + 1.2,
+            nextGroup ? Math.max(lastWord(last(run)).start + 0.3, firstCue(nextGroup) - 1.4) : Infinity
+          );
+      const fade = following ? 0.1 : 0.5;
+      let desk: Pace | null = null;
+      const scenes = run.map((draft, i) => {
+        const enter = enters.get(draft)!;
+        const leave = run[i + 1] ? enters.get(run[i + 1])! : end + 0.6;
+        const google = draft.id === "notes" && run[i + 1]?.id === "google" ? run[i + 1] : null;
+        const pace =
+          draft.id === "google" && desk
+            ? desk
+            : makePace(enter, [...zonesOf(draft), ...(google ? zonesOf(google) : [])]);
+        desk = pace;
+        return build(draft, pace, enter, leave, fade);
       });
+      shows.push({ start, end, fade, scenes });
     });
   });
   return shows;

@@ -13,6 +13,7 @@ After a new build, press the reload button of the extension, close the lyrics wi
 
 | Control | Action |
 |---|---|
+| Mouse move | Shows the version, the song time, how the position is read and the lyrics source |
 | `F` | Full screen |
 | Left and right arrow | Lyrics 50 ms later or sooner, for Bluetooth delay. Kept for the next time |
 | `R` | Try again after a failed lyrics request |
@@ -27,6 +28,7 @@ After a new build, press the reload button of the extension, close the lyrics wi
 | `lyrics.ts` | Finds the lyrics |
 | `timeline.ts` | Turns the lyrics formats into lines of words with times |
 | `show.ts` | Puts the lines into the seven scenes and fills their settings |
+| `pace.ts` | Lets the moves between scenes run faster, so they end before the first word |
 | `sequence.tsx` | Draws the scenes and the moves between them, without `ShutterBlur` |
 | `card.tsx` | Title card for the intro, gaps and messages |
 | `palette.ts` | Theme from the main colour of the cover |
@@ -34,10 +36,11 @@ After a new build, press the reload button of the extension, close the lyrics wi
 | `stage.*` | The lyrics window |
 
 1. **Position**: Spotify Web keeps the position in milliseconds in `data-test-position`. If that is gone, the clock on the page is used, which has whole seconds only.
-2. **Lyrics**: word times from [LRCLIB](https://lrclib.net), then from [LRCMux](https://lrcmux.dev), then line times with the words estimated from their syllables. The title, artist and length of the song are sent to these two services and nothing else.
+2. **Lyrics**: word times from [LRCMux](https://lrcmux.dev), then from [LRCLIB](https://lrclib.net), as in Poptify, then line times with the words estimated from their syllables. The title, artist and length of the song are sent to these two services and nothing else.
 3. **Scenes**: always Notes, Google, Chat, Music, Paper, YouTube, Finale. One scene takes one lyric line, or more when a line is shorter than 2.4 seconds or has too few words for the scene. After the finale it starts again. Gaps of six seconds or more show the title card.
-4. **Time only**: every frame follows from the song time, so pausing and seeking always land on the right picture.
-5. **Fonts** other than Segoe UI are loaded from Google Fonts, once.
+4. **On the word**: letters and fades start early enough to be readable when the word is sung. The video engine starts them on the word, which looks late when live.
+5. **Time only**: every frame follows from the song time, so pausing and seeking always land on the right picture.
+6. **Fonts** other than Segoe UI are loaded from Google Fonts, once.
 
 ## Checks
 

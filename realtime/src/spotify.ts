@@ -18,6 +18,7 @@ const start = () => {
   let positionSec = 0;
   let measuredAt = 0;
   let playing = false;
+  let exact = false;
   let playingIcon = "";
   let lastIcon = "";
   let current: PlaybackState | null = null;
@@ -28,8 +29,9 @@ const start = () => {
     root.querySelector<T>(`[data-testid="${id}"]`);
 
   const readPosition = (): number | null => {
-    const exact = find("playback-duration")?.dataset.testPosition;
-    if (exact && Number.isFinite(Number(exact))) return Number(exact) / 1000;
+    const value = find("playback-duration")?.dataset.testPosition;
+    exact = Boolean(value) && Number.isFinite(Number(value));
+    if (exact) return Number(value) / 1000;
     return readClock(find("playback-position")?.textContent);
   };
 
@@ -89,7 +91,7 @@ const start = () => {
       positionSec = position;
       measuredAt = now;
     }
-    current = { song, key, positionSec, measuredAt, playing };
+    current = { song, key, positionSec, exact, measuredAt, playing };
     const text = JSON.stringify(current);
     if (text === sent) return;
     sent = text;

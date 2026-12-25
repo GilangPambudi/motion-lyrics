@@ -11,6 +11,7 @@ declare const chrome: {
     id?: string;
     lastError?: { message?: string };
     getURL(path: string): string;
+    getManifest(): { version: string };
     getContexts(filter: {
       contextTypes: string[];
     }): Promise<{ windowId: number; documentUrl?: string }[]>;

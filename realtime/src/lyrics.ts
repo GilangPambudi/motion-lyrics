@@ -71,13 +71,17 @@ const request = async (url: string, params: Record<string, string>): Promise<unk
 };
 
 const fromLrcMux = async (song: Song): Promise<Lyrics | null> => {
-  const answer = (await request("https://api.lrcmux.dev/get", {
-    artist: song.artists[0],
-    title: cleanTitle(song.title),
-    duration: String(Math.round(song.durationSec)),
-    level: "word",
-    format: "json",
-  })) as MuxAnswer | null;
+  let answer: MuxAnswer | null = null;
+  for (const title of new Set([song.title, cleanTitle(song.title)])) {
+    answer = (await request("https://api.lrcmux.dev/get", {
+      artist: song.artists[0],
+      title,
+      duration: String(Math.round(song.durationSec)),
+      level: "word",
+      format: "json",
+    })) as MuxAnswer | null;
+    if (answer?.lines?.length) break;
+  }
   const lines = fromMux(answer?.lines ?? []);
   if (!lines.length) return null;
   return {
@@ -111,9 +115,9 @@ export const findLyrics = async (song: Song): Promise<Lyrics | null> => {
       return null;
     }
   };
-  const first = await attempt(fromLrcLib);
+  const first = await attempt(fromLrcMux);
   if (first?.precision === "word") return first;
-  const second = await attempt(fromLrcMux);
+  const second = await attempt(fromLrcLib);
   if (second?.precision === "word") return second;
   const found = first ?? second;
   if (!found && problems.length) throw problems[0];
