@@ -5,6 +5,7 @@ import * as Inter from "@remotion/google-fonts/Inter";
 import * as NothingYouCouldDo from "@remotion/google-fonts/NothingYouCouldDo";
 import * as OpenSans from "@remotion/google-fonts/OpenSans";
 import * as Poppins from "@remotion/google-fonts/Poppins";
+import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 
 BebasNeue.loadFont("normal", { weights: ["400"], subsets: ["latin"] });
 
@@ -47,7 +48,34 @@ DMSans.loadFont("normal", {
 
 export const UI_FONT_FAMILY = `${Inter.fontFamily}, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif`;
 
-export const WINDOWS_UI_FONT_FAMILY = `"Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", ${OpenSans.fontFamily}, system-ui, sans-serif`;
+const WINDOWS_FONT_NAME = "Windows UI";
+
+const WINDOWS_FONT_FACES = [
+  { weight: "400", names: ["Segoe UI"] },
+  { weight: "600", names: ["Segoe UI Semibold", "SegoeUI-Semibold"] },
+  { weight: "700", names: ["Segoe UI Bold", "SegoeUI-Bold"] },
+];
+
+if (typeof document !== "undefined") {
+  const handle = delayRender("Loading the Windows UI font");
+  Promise.all(
+    WINDOWS_FONT_FACES.map(({ weight, names }) => {
+      const sources = [
+        ...names.map((name) => `local("${name}")`),
+        `url("${staticFile(`assets/fonts/selawik/selawik-${weight}.woff2`)}") format("woff2")`,
+      ];
+      const face = new FontFace(WINDOWS_FONT_NAME, sources.join(", "), {
+        weight,
+      });
+      document.fonts.add(face);
+      return face.load();
+    })
+  )
+    .then(() => continueRender(handle))
+    .catch((error) => cancelRender(error));
+}
+
+export const WINDOWS_UI_FONT_FAMILY = `"${WINDOWS_FONT_NAME}", ${OpenSans.fontFamily}, sans-serif`;
 
 export const WINDOWS_MONO_FONT_FAMILY = `${CascadiaMono.fontFamily}, "Cascadia Mono", Consolas, monospace`;
 

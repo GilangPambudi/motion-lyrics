@@ -1,5 +1,5 @@
 import React from "react";
-import { staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   ONEUI_FONT_FAMILY,
   UI_FONT_FAMILY,
@@ -25,7 +25,31 @@ const BUBBLE_HEIGHT = 142;
 const SLOT = 162;
 const PADDING = 46;
 
-const WA_DOODLE_TILE = `url("${staticFile("assets/icons/whatsapp/doodle-dark.png")}")`;
+const DOODLE = { width: 1520, height: 2792, left: -480, top: -1396 };
+
+const Doodle: React.FC<{ offsetX: number; offsetY: number }> = ({
+  offsetX,
+  offsetY,
+}) => (
+  <>
+    {[-1, 0, 1].flatMap((column) =>
+      [0, 1].map((row) => (
+        <Img
+          key={`${column}:${row}`}
+          src={staticFile("assets/icons/whatsapp/doodle-lines.png")}
+          style={{
+            position: "absolute",
+            left: DOODLE.left + column * DOODLE.width - offsetX,
+            top: DOODLE.top + row * DOODLE.height - offsetY,
+            width: DOODLE.width,
+            height: DOODLE.height,
+            transform: `scale(${column === 0 ? 1 : -1}, ${row === 0 ? 1 : -1})`,
+          }}
+        />
+      ))
+    )}
+  </>
+);
 
 export type MessagesWorldProps = {
   config: IMessageSceneConfig;
@@ -55,25 +79,9 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
       ? ONEUI_FONT_FAMILY
       : UI_FONT_FAMILY;
   const widthFace = isWin ? "windows" : isOneUI ? "oneui" : "ui";
-  const canvasColor = whatsapp ? "#0B141A" : "#000000";
+  const canvasColor = isWin ? "#161717" : isOneUI ? "#0A1014" : "#000000";
   const waLeft = isWin && wide ? -120 : inputLeft;
   const waWidth = isWin && wide ? 1154 : 1034 - inputLeft;
-  const doodleStyle: React.CSSProperties | undefined = whatsapp
-    ? {
-        backgroundImage: WA_DOODLE_TILE,
-        backgroundRepeat: "repeat",
-        backgroundSize: "760px 1396px",
-        backgroundPosition: "0px 0px",
-      }
-    : undefined;
-  const doodleMaskStyle: React.CSSProperties | undefined = whatsapp
-    ? {
-        backgroundImage: WA_DOODLE_TILE,
-        backgroundRepeat: "repeat",
-        backgroundSize: "760px 1396px",
-        backgroundPosition: "0px -1500px",
-      }
-    : undefined;
   const waTime =
     config.timestampLabel.match(/\d{1,2}[:.]\d{2}/)?.[0].replace(".", ":") ??
     "21:48";
@@ -171,9 +179,11 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
           width: 6000,
           height: 6000,
           backgroundColor: canvasColor,
-          ...doodleStyle,
+          overflow: "hidden",
         }}
-      />
+      >
+        {whatsapp ? <Doodle offsetX={-2600} offsetY={-1396} /> : null}
+      </div>
       {whatsapp ? (
         <div
           style={{
@@ -190,8 +200,8 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
               display: "inline-block",
               padding: "12px 34px",
               borderRadius: 20,
-              backgroundColor: "#182229",
-              color: "#8696A0",
+              backgroundColor: isWin ? "#1D1F1F" : "#12181C",
+              color: isWin ? "rgba(255,255,255,0.6)" : "#8D9599",
               fontSize: 38,
               fontWeight: 500,
               boxShadow: "0 3px 6px rgba(0,0,0,0.28)",
@@ -253,7 +263,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
                   ? "38px 0px 38px 38px"
                   : 38
                 : BUBBLE_HEIGHT / 2,
-              backgroundColor: whatsapp ? "#005C4B" : "#0A84FF",
+              backgroundColor: whatsapp ? "#144D37" : "#0A84FF",
               ...(whatsapp
                 ? { boxShadow: "0 5px 3px rgba(11,20,26,0.22)" }
                 : undefined),
@@ -280,7 +290,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
                     d="M5.188,1H0v11.193l6.467-8.625 C7.526,2.156,6.958,1,5.188,1z"
                   />
                   <path
-                    fill="#005C4B"
+                    fill="#144D37"
                     d="M5.188,0H0v11.193l6.467-8.625C7.526,1.156,6.958,0,5.188,0z"
                   />
                 </svg>
@@ -351,9 +361,11 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
           width: 6000,
           height: 4000,
           backgroundColor: canvasColor,
-          ...doodleMaskStyle,
+          overflow: "hidden",
         }}
-      />
+      >
+        {whatsapp ? <Doodle offsetX={-2600} offsetY={104} /> : null}
+      </div>
       {isWin ? (
         <div
           style={{
@@ -363,7 +375,7 @@ export const MessagesWorld: React.FC<MessagesWorldProps> = ({
             width: waWidth,
             height: 108,
             borderRadius: 54,
-            backgroundColor: "#2A3942",
+            backgroundColor: "#242626",
             boxShadow:
               "0 6px 14px rgba(0,0,0,0.34), inset 0 0 0 1px rgba(255,255,255,0.06)",
             display: "flex",

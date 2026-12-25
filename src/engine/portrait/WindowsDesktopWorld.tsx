@@ -330,7 +330,7 @@ const Desktop: React.FC<{
               {formatNumericDate(notes.statusDate)}
             </span>
           </div>
-          {hasToast ? <WinNotificationBellIcon size={18} unreadCount={1} /> : null}
+          <WinNotificationBellIcon size={22} unreadCount={hasToast ? 1 : 0} />
         </div>
       </div>
     </div>

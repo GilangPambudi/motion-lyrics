@@ -10,27 +10,27 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 |---|---|---|---|---|
 | Notes, Google, notification | `PhoneWorld`: swipe between apps, banner from the top | `DesktopWorld`: the Notes window spins once while Safari swings open, banner from the right | `WindowsDesktopWorld`: Windows 11 25H2/26H2 (Fluent 2, 125% DPI) 3-layer Mica Alt Notepad (`lyrics.txt` tab with concave flares & unsaved dot), Edge + Google, opaque bottom-right Toast (no inline reply) above taskbar | `OneUIWorld`: One UI 9 / 8.5 (Galaxy S26 Ultra) Armor Aluminum 2 frame, live Now Bar status bar, Samsung Notes dark mode, Samsung Internet v29+ split floating bottom pills + Google, opaque notification card with pure-SVG Edge Lighting sweep |
 | YouTube | `YouTubeWorld`: phone app | `BrowserWorld`: browser window (macOS traffic lights) | `BrowserWorld`: Edge dark tab with mandatory rounded viewport bezel & Windows caption buttons | `YouTubeWorld`: YouTube Android 2026 (Material `←`, red→magenta progress bar, `Like\|Dislike` pill, `subscribersLabel`, Comments avatar/count, Up Next stub) |
-| Chat | iMessage | iMessage | WhatsApp WebView2 (`#161717` / `#144D37`, CSS doodle tile, single floating pill composer) | WhatsApp Android (`#0A1014` / `#144D37`, CSS doodle tile, `#21C063` Mic FAB with `#0A1014` icon) |
-| Music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall | shared (`OpenSans` UI, `12px` cover radius), wider framing | shared (`DMSans`, `28px` cover radius) |
+| Chat | iMessage | iMessage | WhatsApp WebView2 (`#161717` / `#144D37`, doodle lines from a transparent PNG, single floating pill composer) | WhatsApp Android (`#0A1014` / `#144D37`, doodle lines from a transparent PNG, `#21C063` Mic FAB with `#0A1014` icon) |
+| Music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall | shared (Segoe UI or Selawik, `12px` cover radius), wider framing | shared (`DMSans`, `28px` cover radius) |
 
 For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typingStartSec`, so `notes.transitionOutSec` is not used. `MessagesWorld` switches to WhatsApp dark themes for `windows` and `oneui` (defaulting to iMessage for `ios` and `macos`).
 
 ### Finalized 2026 Platform Specs
 
 - **Windows 11 (25H2/26H2, Fluent 2, 125% DPI, `platform: "windows"`, `1920x1080`):**
-  - Fonts & metrics: `OpenSans` UI + `CascadiaMono` Notepad with dynamic font scaling and `"mono"` width estimation in `motion.ts` (`"windows"` width face for UI).
+  - Fonts & metrics: the installed Segoe UI, or the bundled Selawik (`public/assets/fonts/selawik/`, OFL) where Segoe UI is missing, + `CascadiaMono` Notepad with dynamic font scaling and `"mono"` width estimation in `motion.ts` (`"windows"` width face for UI).
   - Notepad: 3-layer Mica Alt shell, `lyrics.txt` tab with concave flares and unsaved dot, formatting icons + Copilot button, live `Ln/Col/characters` status bar.
   - Edge: Profile, Tab Search, Copilot, Favorites star, and mandatory rounded viewport bezel in both Scene 2 (`WindowsDesktopWorld`) and Scene 6 (`BrowserWorld`).
-  - Taskbar: Weather pill, WinUI Search, active/running indicators, Quick Settings pill, equal-weight clock/numeric date, unread bell.
+  - Taskbar: Weather pill, WinUI Search, active/running indicators, Quick Settings pill, equal-weight clock/numeric date, bell, filled in the accent colour when unread.
   - Toast notification: bottom-right opaque Toast **without** inline reply, attribution header with `•••`/`×`, and circular sender avatar.
-  - WhatsApp WebView2: `#161717` canvas / `#144D37` outgoing bubble, CSS doodle tile, single floating pill composer.
+  - WhatsApp WebView2: `#161717` canvas / `#144D37` outgoing bubble, transparent doodle PNG, single floating pill composer.
 - **Android One UI 9 / 8.5 (Galaxy S26 Ultra, `platform: "oneui"`, `1080x1920`):**
   - Font & frame: `DMSans`, Armor Aluminum 2 chassis (`SCREEN_RADIUS = 98`, earpiece slit, right-edge buttons, `56px` center punch-hole, `316×9` slim gesture bar).
   - Status bar: `Wi-Fi → 5G+Signal → Battery Pill (27px/800)` plus live music Now Bar pill next to the clock.
   - Samsung Notes dark mode: floating chrome, Reading mode/Attach/`⋮`, active S Pen (`#387AFF`), Highlighter, Eraser, Undo/Redo.
   - Samsung Internet v29+: split floating bottom pills with Galaxy AI Browsing Assist sparkle, `[3]` tabs, and `≡` menu.
   - Notification & Edge Lighting: opaque notification card with squircle WhatsApp icon and pure-SVG Edge Lighting sweep.
-  - WhatsApp Android: `#0A1014` canvas / `#144D37` outgoing bubble, CSS doodle tile, `#21C063` Mic FAB with `#0A1014` icon.
+  - WhatsApp Android: `#0A1014` canvas / `#144D37` outgoing bubble, transparent doodle PNG, `#21C063` Mic FAB with `#0A1014` icon.
   - YouTube Android 2026: Material `←`, red→magenta progress bar, `Like|Dislike` pill, `subscribersLabel`, Comments avatar/count, Up Next stub.
 
 ## Rules
@@ -44,7 +44,7 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
 7. **`ShutterBlur` performance rules:**
    - Zero `backdrop-filter: blur(...)` in OS shells and overlays (every live blur multiplies cost across sub-frame copies).
    - No heavy `40–72px` box-shadows on 3D windows; cap soft shadows (e.g. `<= 20px` blur on `MusicWorld` covers).
-   - Use pre-encoded CSS `data:image/svg+xml` doodle tiles instead of large DOM SVG trees for chat backgrounds.
+   - Use one transparent PNG in `<Img>` for chat doodles, not a CSS background: Remotion waits for `<Img>` but not for CSS backgrounds.
    - Render One UI Edge Lighting sweeps with pure SVG strokes/gradients without Gaussian blur filters.
 
 ## Files
@@ -83,7 +83,7 @@ When music continues long after the last word, set `closingPulse` (first beat an
 
 ## Fonts
 
-Inter for `ios`/`macos` UI, `OpenSans` UI + `CascadiaMono` Notepad for `windows`, `DMSans` for `oneui`, Bebas Neue for paper and finale, and Nothing You Could Do for the YouTube handwritten lyrics.
+Inter for `ios`/`macos` UI, Segoe UI (Selawik where it is missing) + `CascadiaMono` Notepad for `windows`, `DMSans` for `oneui`, Bebas Neue for paper and finale, and Nothing You Could Do for the YouTube handwritten lyrics.
 
 ## Known limits
 

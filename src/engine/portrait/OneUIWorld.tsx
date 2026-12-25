@@ -564,32 +564,6 @@ const SamsungInternetApp: React.FC<{
       <div
         style={{
           position: "absolute",
-          top: 1096,
-          left: 0,
-          right: 0,
-          display: "flex",
-          justifyContent: "center",
-          gap: 28,
-          fontSize: 34,
-          color: "#3C4043",
-        }}
-      >
-        {["Google Search", "I'm Feeling Lucky"].map((label) => (
-          <span
-            key={label}
-            style={{
-              padding: "24px 38px",
-              borderRadius: 16,
-              backgroundColor: "#F8F9FA",
-            }}
-          >
-            {label}
-          </span>
-        ))}
-      </div>
-      <div
-        style={{
-          position: "absolute",
           left: 0,
           right: 0,
           bottom: 0,
@@ -958,7 +932,7 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
         <OneUIPhone
           time={notes.statusTime}
           batteryPercent={notes.batteryPercent}
-          darkText={switched > 0.5}
+          darkText={switched > 0.5 && zoomOut < 0.3}
           nowPlaying={nowPlaying}
         >
           <Img
