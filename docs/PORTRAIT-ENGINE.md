@@ -9,7 +9,7 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 | Scene | `platform: "ios"` (portrait 9:16) | `platform: "macos"` (landscape 16:9) | `platform: "windows"` (landscape 16:9) | `platform: "oneui"` (portrait 9:16) |
 |---|---|---|---|---|
 | Notes, Google, notification | `PhoneWorld`: swipe between apps, banner from the top | `DesktopWorld`: the Notes window spins once while Safari swings open, banner from the right | `WindowsDesktopWorld`: Windows 11 25H2/26H2 (Fluent 2, 125% DPI) 3-layer Mica Alt Notepad (`lyrics.txt` tab with concave flares & unsaved dot), Edge + Google, opaque bottom-right Toast (no inline reply) above taskbar | `OneUIWorld`: One UI 9 / 8.5 (Galaxy S26 Ultra) Armor Aluminum 2 frame, live Now Bar status bar, Samsung Notes dark mode, Samsung Internet v29+ split floating bottom pills + Google, opaque notification card with pure-SVG Edge Lighting sweep |
-| YouTube | `YouTubeWorld`: phone app | `BrowserWorld`: browser window (macOS traffic lights) | `BrowserWorld`: Edge dark tab with mandatory rounded viewport bezel & Windows caption buttons | `YouTubeWorld`: YouTube Android 2026 (Material `←`, red→magenta progress bar, `Like\|Dislike` pill, `subscribersLabel`, Comments avatar/count, Up Next stub) |
+| YouTube | `YouTubeWorld`: phone app | `BrowserWorld`: browser window (macOS traffic lights) | `BrowserWorld`: Edge dark tab with mandatory rounded viewport bezel & Windows caption buttons | `YouTubeWorld`: YouTube Android 2026 (Material `←`, thin red→magenta progress bar, one-line title, meta line, icon-only actions, comments card) |
 | Chat | iMessage | iMessage | WhatsApp WebView2 (`#161717` / `#144D37`, doodle lines from a transparent PNG, single floating pill composer) | WhatsApp Android (`#0A1014` / `#144D37`, doodle lines from a transparent PNG, `#21C063` Mic FAB with `#0A1014` icon) |
 | Music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall | shared (Segoe UI or Selawik, `12px` cover radius), wider framing | shared (`GoogleSans`, `28px` cover radius) |
 
@@ -26,12 +26,12 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
   - WhatsApp WebView2: `#161717` canvas / `#144D37` outgoing bubble, transparent doodle PNG, single floating pill composer.
 - **Android One UI 9 / 8.5 (Galaxy S26 Ultra, `platform: "oneui"`, `1080x1920`):**
   - Font & frame: `GoogleSans`, Armor Aluminum 2 chassis (`SCREEN_RADIUS = 98`, earpiece slit, right-edge buttons, `56px` center punch-hole, `316×9` slim gesture bar).
-  - Status bar: `Wi-Fi → 5G+Signal → Battery Pill (27px/800)` plus live music Now Bar pill next to the clock.
+  - Status bar: `Wi-Fi → Signal → Battery Pill` (62×42, measured) plus live music Now Bar pill next to the clock.
   - Samsung Notes dark mode: floating chrome, Reading mode/Attach/`⋮`, active S Pen (`#387AFF`), Highlighter, Eraser, Undo/Redo.
   - Samsung Internet v29+: split floating bottom pills with Galaxy AI Browsing Assist sparkle, `[3]` tabs, and `≡` menu.
   - Notification & Edge Lighting: opaque notification card with squircle WhatsApp icon and pure-SVG Edge Lighting sweep.
   - WhatsApp Android: `#0A1014` canvas / `#144D37` outgoing bubble, transparent doodle PNG, `#21C063` Mic FAB with `#0A1014` icon.
-  - YouTube Android 2026: Material `←`, red→magenta progress bar, `Like|Dislike` pill, `subscribersLabel`, Comments avatar/count, Up Next stub.
+  - YouTube Android 2026: measured from a screenshot of the app: Roboto, one-line Roboto Condensed title, meta line, icon-only actions, comments card with page dots, thin red→magenta progress bar.
 
 ## Rules
 
@@ -81,7 +81,7 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
 
 When music continues long after the last word, set `closingPulse` (first beat and seconds per beat) and `closingPans` (camera moves to a closing word, by index) in `scenes.finale`. The last line then pulses on the beat and the camera travels over it until the fade. Both are off by default. See *Astaga Bercanda*.
 
-In the One UI YouTube scene, `publishedLabel` and `commentsLabel` replace the default "2w ago" and "4.8K". Set them from the real video.
+In the One UI YouTube scene, `publishedLabel` (such as `2 yr ago`), `commentsLabel` and `channelHandle` hold the real age, comment count and handle. Without `channelHandle` the handle is the channel name without spaces. Views, likes and comments are shown in lower case, as in the app.
 
 ## Fonts
 

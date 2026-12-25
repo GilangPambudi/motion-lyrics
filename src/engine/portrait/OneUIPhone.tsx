@@ -54,55 +54,34 @@ const OneUIBatteryPill: React.FC<{
   const rawId = useId();
   const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
   const pillClipId = `oneui-bat-pill-${safeId}`;
-  const fillClipId = `oneui-bat-fill-${safeId}`;
   const clamped = Math.max(10, Math.min(100, percent));
-  const fillWidth = (68 * clamped) / 100;
-  const trackBg = darkText ? "rgba(0,0,0,0.22)" : "rgba(255,255,255,0.34)";
-  const fillBg = darkText ? "#161618" : "#FFFFFF";
-  const textOnFill = darkText ? "#FFFFFF" : "#111113";
-  const label = `${Math.round(percent)}`;
+  const track = darkText ? "#9A9A9C" : "#8E8E8E";
+  const fill = darkText ? "#2A2A2C" : "#EDEDED";
 
   return (
-    <svg width={68} height={34} viewBox="0 0 68 34" fill="none">
+    <svg width={62} height={42} viewBox="0 0 62 42" fill="none">
       <defs>
         <clipPath id={pillClipId}>
-          <rect x="0" y="0" width="68" height="34" rx="17" />
-        </clipPath>
-        <clipPath id={fillClipId}>
-          <rect x="0" y="0" width={fillWidth} height="34" />
+          <rect width="62" height="42" rx="21" />
         </clipPath>
       </defs>
-      <rect x="0" y="0" width="68" height="34" rx="17" fill={trackBg} />
       <g clipPath={`url(#${pillClipId})`}>
-        <rect x="0" y="0" width={fillWidth} height="34" fill={fillBg} />
-        <text
-          x="34"
-          y="17.5"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontFamily={ONEUI_FONT_FAMILY}
-          fontSize="22"
-          fontWeight="700"
-          letterSpacing="-0.03em"
-          fill={fillBg}
-        >
-          {label}
-        </text>
-        <text
-          x="34"
-          y="17.5"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontFamily={ONEUI_FONT_FAMILY}
-          fontSize="22"
-          fontWeight="700"
-          letterSpacing="-0.03em"
-          fill={textOnFill}
-          clipPath={`url(#${fillClipId})`}
-        >
-          {label}
-        </text>
+        <rect width="62" height="42" fill={track} />
+        <rect width={(62 * clamped) / 100} height="42" fill={fill} />
       </g>
+      <text
+        x="31"
+        y="21.5"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily={ONEUI_FONT_FAMILY}
+        fontSize="32"
+        fontWeight="600"
+        letterSpacing="-0.02em"
+        fill={darkText ? "#FFFFFF" : "#1A1A1A"}
+      >
+        {Math.round(percent)}
+      </text>
     </svg>
   );
 };
@@ -242,8 +221,8 @@ export const OneUIPhone: React.FC<OneUIPhoneProps> = ({
             top: 0,
             left: 0,
             right: 0,
-            height: 116,
-            padding: "0 52px",
+            height: 126,
+            padding: "0 64px 0 61px",
             boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
@@ -254,7 +233,7 @@ export const OneUIPhone: React.FC<OneUIPhoneProps> = ({
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <span
               style={{
-                fontSize: 36,
+                fontSize: 40,
                 fontWeight: 600,
                 letterSpacing: "-0.02em",
                 fontVariantNumeric: "tabular-nums",

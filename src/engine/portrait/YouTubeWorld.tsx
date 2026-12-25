@@ -2,8 +2,9 @@ import React from "react";
 import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   HANDWRITING_FONT_FAMILY,
-  ONEUI_FONT_FAMILY,
   UI_FONT_FAMILY,
+  YOUTUBE_FONT_FAMILY,
+  YOUTUBE_TITLE_FONT_FAMILY,
 } from "../fonts";
 import { PlatformStyle, YouTubeSceneConfig } from "../types";
 import {
@@ -19,10 +20,22 @@ import { Phone, PHONE_WIDTH } from "./Phone";
 import { NowPlayingInfo } from "./shared";
 import { Stage } from "./Stage";
 import { useTheme } from "./theme";
-import { YouTubeIcon } from "./YouTubeIcon";
+import { YouTubeIcon, YouTubeIconName } from "./YouTubeIcon";
 
 const VIDEO_TOP = 332;
 const VIDEO_HEIGHT = 608;
+const SHEET_TOP = VIDEO_TOP + VIDEO_HEIGHT;
+
+const ACTIONS: { name: YouTubeIconName; center: number }[] = [
+  { name: "like", center: 525 },
+  { name: "dislike", center: 650 },
+  { name: "share", center: 772 },
+  { name: "sparkle", center: 895 },
+  { name: "more", center: 1018 },
+];
+
+const fadeRight = (from: number, to: number): string =>
+  `linear-gradient(90deg, #000 ${from}%, transparent ${to}%)`;
 const PILL_LEFT = 132;
 const PILL_WIDTH = 770;
 const PILL_TOP = 176;
@@ -126,7 +139,10 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
   const { fps } = useVideoConfig();
   const theme = useTheme();
   const oneui = platform === "oneui";
-  const fontFamily = oneui ? ONEUI_FONT_FAMILY : UI_FONT_FAMILY;
+  const fontFamily = oneui ? YOUTUBE_FONT_FAMILY : UI_FONT_FAMILY;
+  const handle =
+    config.channelHandle ??
+    `@${(config.channelName ?? "channel").replace(/\s+/g, "")}`;
   const widthFace = oneui ? "oneui" : "ui";
 
   const typingStart = config.typingStartSec * fps;
@@ -263,288 +279,231 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
           />
         </svg>
       </div>
-      <div style={{ position: "absolute", left: 40, right: 40, top: 974 }}>
-        <div style={{ fontSize: 50, fontWeight: 700, lineHeight: "62px" }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          top: SHEET_TOP,
+          backgroundColor: "#000000",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            borderRadius: "36px 36px 0 0",
+            backgroundColor: "#0F0F0F",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 37,
+            top: 48,
+            width: 940,
+            fontFamily: YOUTUBE_TITLE_FONT_FAMILY,
+            fontSize: 50,
+            fontWeight: 700,
+            lineHeight: "62px",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            maskImage: fadeRight(80, 98),
+          }}
+        >
           {config.videoTitle}
-        </div>
-        <div style={{ marginTop: 12, fontSize: 33, lineHeight: "42px" }}>
-          <span style={{ color: "#AAAAAA" }}>
-            {`${config.viewsLabel ?? "1.4M views"}  ·  ${config.publishedLabel ?? "2w ago"}  `}
-          </span>
-          <span style={{ color: "#F1F1F1", fontWeight: 500 }}>...more</span>
         </div>
         <div
           style={{
-            marginTop: 32,
+            position: "absolute",
+            left: 37,
+            right: 40,
+            top: 127,
+            height: 44,
             display: "flex",
             alignItems: "center",
-            gap: 22,
+            gap: 14,
+            fontSize: 32,
+            whiteSpace: "nowrap",
           }}
         >
-          <div
-            style={{
-              width: 96,
-              height: 96,
-              borderRadius: 48,
-              backgroundColor: theme.avatar,
-              textAlign: "center",
-              lineHeight: "96px",
-              fontSize: 36,
-              fontWeight: 600,
-              overflow: "hidden",
-              flexShrink: 0,
-            }}
-          >
-            {config.channelAvatarSrc ? (
-              <Img
-                src={staticFile(config.channelAvatarSrc)}
-                style={{ width: 96, height: 96, display: "block" }}
-              />
-            ) : (
-              config.channelInitials
-            )}
-          </div>
           <div
             style={{
               flex: 1,
               minWidth: 0,
               display: "flex",
               alignItems: "center",
-              gap: 12,
+              overflow: "hidden",
+              color: "#AAAAAA",
+              maskImage: fadeRight(84, 99),
             }}
           >
-            <span
-              style={{
-                fontSize: 39,
-                fontWeight: 600,
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              {config.channelName ?? config.videoTitle.split(" - ")[0]}
-            </span>
+            <span style={{ color: "#F1F1F1", fontWeight: 500 }}>{handle}</span>
             <svg
-              width="28"
-              height="28"
+              width="30"
+              height="30"
               viewBox="0 0 24 24"
-              fill="none"
-              style={{ flexShrink: 0 }}
+              style={{ flexShrink: 0, margin: "0 20px 0 8px" }}
             >
+              <circle cx="12" cy="12" r="11" fill="#AAAAAA" />
               <path
-                d="M12 3V14.55A4 4 0 1 0 14 18V7H19V3H12Z"
-                fill="#AAAAAA"
+                d="M12.2 5.5V13.3A2.9 2.9 0 1 0 14 16V9H17V5.5Z"
+                fill="#0F0F0F"
               />
             </svg>
+            <span>
+              {[
+                (config.viewsLabel ?? "1.4M views").toLowerCase(),
+                `${(config.likesLabel ?? "84K").toLowerCase()} likes`,
+                config.publishedLabel ?? "2 wk ago",
+                `#${(config.channelName ?? "music").toLowerCase().replace(/[^a-z0-9]/g, "")}`,
+              ].map((label) => (
+                <span key={label} style={{ marginRight: 18 }}>
+                  {label}
+                </span>
+              ))}
+            </span>
+          </div>
+          <span style={{ color: "#F1F1F1", fontWeight: 500 }}>more</span>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 36,
+            top: 217,
+            width: 96,
+            height: 96,
+            borderRadius: 48,
+            backgroundColor: theme.avatar,
+            textAlign: "center",
+            lineHeight: "96px",
+            fontSize: 36,
+            fontWeight: 500,
+            overflow: "hidden",
+          }}
+        >
+          {config.channelAvatarSrc ? (
+            <Img
+              src={staticFile(config.channelAvatarSrc)}
+              style={{ width: 96, height: 96, display: "block" }}
+            />
+          ) : (
+            config.channelInitials
+          )}
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 156,
+            top: 217,
+            width: 214,
+            height: 96,
+            borderRadius: 48,
+            backgroundColor: "#F1F1F1",
+            color: "#0F0F0F",
+            textAlign: "center",
+            lineHeight: "96px",
+            fontSize: 32,
+            fontWeight: 500,
+          }}
+        >
+          Subscribe
+        </div>
+        {ACTIONS.map(({ name, center }) => (
+          <div
+            key={name}
+            style={{ position: "absolute", left: center - 32, top: 233 }}
+          >
+            <YouTubeIcon name={name} size={64} />
+          </div>
+        ))}
+        <div
+          style={{
+            position: "absolute",
+            left: 36,
+            top: 361,
+            width: 1008,
+            height: 245,
+            borderRadius: 36,
+            backgroundColor: "#272727",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: 36,
+              top: 36,
+              lineHeight: "48px",
+              fontSize: 38,
+              fontWeight: 500,
+            }}
+          >
+            Comments
             <span
               style={{
-                fontSize: 31,
+                marginLeft: 14,
+                fontSize: 33,
                 fontWeight: 400,
                 color: "#AAAAAA",
-                whiteSpace: "nowrap",
-                flexShrink: 0,
               }}
             >
-              {config.subscribersLabel ?? "4.2M"}
+              {(config.commentsLabel ?? "4.8K").toLowerCase()}
             </span>
           </div>
-          <span
-            style={{
-              padding: "22px 38px",
-              borderRadius: 48,
-              backgroundColor: "#F1F1F1",
-              color: "#0F0F0F",
-              fontSize: 34,
-              fontWeight: 600,
-              flexShrink: 0,
-            }}
-          >
-            Subscribe
-          </span>
-        </div>
-        <div
-          style={{
-            marginTop: 34,
-            height: 90,
-            width: 1040,
-            display: "flex",
-            gap: 18,
-            overflow: "hidden",
-          }}
-        >
-          <div
-            style={{
-              height: 90,
-              borderRadius: 45,
-              backgroundColor: "#272727",
-              display: "flex",
-              alignItems: "center",
-              padding: "0 30px",
-              gap: 20,
-              flexShrink: 0,
-              fontSize: 33,
-              fontWeight: 500,
-            }}
-          >
-            <YouTubeIcon name="like" size={38} />
-            <span>{config.likesLabel ?? "84K"}</span>
+          {[
+            [870, 36, "#F1F1F1"],
+            [918, 18, "#4D4D4D"],
+            [948, 18, "#4D4D4D"],
+          ].map(([left, width, color]) => (
             <div
+              key={left}
               style={{
-                width: 2,
-                height: 42,
-                backgroundColor: "rgba(255,255,255,0.18)",
+                position: "absolute",
+                left,
+                top: 42,
+                width,
+                height: 18,
+                borderRadius: 9,
+                backgroundColor: String(color),
               }}
             />
-            <YouTubeIcon name="dislike" size={38} />
-          </div>
+          ))}
+          <svg
+            width="72"
+            height="72"
+            viewBox="0 0 24 24"
+            style={{ position: "absolute", left: 36, top: 120 }}
+          >
+            <circle cx="12" cy="12" r="12" fill="#3F3F3F" />
+            <path
+              d="M12 12A3.6 3.6 0 1 0 12 4.8A3.6 3.6 0 0 0 12 12ZM12 14.2C8.4 14.2 5.4 16 5.4 18.4V19.6H18.6V18.4C18.6 16 15.6 14.2 12 14.2Z"
+              fill="#B5B5B5"
+            />
+          </svg>
           <div
             style={{
-              height: 90,
-              borderRadius: 45,
-              backgroundColor: "#272727",
-              display: "flex",
-              alignItems: "center",
-              padding: "0 32px",
-              gap: 14,
-              flexShrink: 0,
-              fontSize: 33,
-              fontWeight: 500,
+              position: "absolute",
+              left: 132,
+              top: 108,
+              width: 780,
+              height: 96,
+              overflow: "hidden",
+              fontSize: 32,
+              lineHeight: "48px",
+              color: "#F1F1F1",
             }}
           >
-            <YouTubeIcon name="share" size={36} />
-            <span>Share</span>
-          </div>
-          <div
-            style={{
-              height: 90,
-              borderRadius: 45,
-              backgroundColor: "#272727",
-              display: "flex",
-              alignItems: "center",
-              padding: "0 32px",
-              gap: 14,
-              flexShrink: 0,
-              fontSize: 33,
-              fontWeight: 500,
-            }}
-          >
-            <YouTubeIcon name="sparkle" size={34} />
-            <span>Remix</span>
-          </div>
-          <div
-            style={{
-              height: 90,
-              borderRadius: 45,
-              backgroundColor: "#272727",
-              display: "flex",
-              alignItems: "center",
-              padding: "0 32px",
-              gap: 14,
-              flexShrink: 0,
-              fontSize: 33,
-              fontWeight: 500,
-            }}
-          >
-            <YouTubeIcon name="download" size={36} />
-            <span>Download</span>
+            {config.comment ??
+              "This chorus hits differently on late-night drives."}
           </div>
         </div>
         <div
           style={{
-            marginTop: 34,
-            height: 196,
-            borderRadius: 28,
-            backgroundColor: "#272727",
-            padding: "28px 34px",
-            boxSizing: "border-box",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <span style={{ fontSize: 36, fontWeight: 600, color: "#FFFFFF" }}>
-                Comments
-              </span>
-              <span style={{ fontSize: 33, fontWeight: 400, color: "#AAAAAA" }}>
-                {config.commentsLabel ?? "4.8K"}
-              </span>
-            </div>
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M8 9L12 5L16 9M8 15L12 19L16 15"
-                stroke="#AAAAAA"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-          <div
-            style={{
-              marginTop: 22,
-              display: "flex",
-              alignItems: "center",
-              gap: 22,
-            }}
-          >
-            <div
-              style={{
-                width: 56,
-                height: 56,
-                borderRadius: 28,
-                backgroundColor: "#3F3F3F",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 12A3.6 3.6 0 1 0 12 4.8A3.6 3.6 0 0 0 12 12ZM12 14.2C8.4 14.2 5.4 16 5.4 18.4V19.6H18.6V18.4C18.6 16 15.6 14.2 12 14.2Z"
-                  fill="#B5B5B5"
-                />
-              </svg>
-            </div>
-            <div
-              style={{
-                fontSize: 32,
-                fontWeight: 400,
-                lineHeight: "42px",
-                color: "#F1F1F1",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                flex: 1,
-                minWidth: 0,
-              }}
-            >
-              {config.comment ??
-                "This chorus hits differently on late-night drives."}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          top: 1716,
-        }}
-      >
-        <div
-          style={{
-            position: "relative",
-            width: "100%",
-            height: 440,
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: 655,
+            height: 607,
             background: theme.video,
-            overflow: "hidden",
           }}
         >
           <div
@@ -554,63 +513,6 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
               backgroundColor: "rgba(15,15,15,0.45)",
             }}
           />
-          <div
-            style={{
-              position: "absolute",
-              right: 24,
-              bottom: 20,
-              padding: "6px 14px",
-              borderRadius: 10,
-              backgroundColor: "rgba(0,0,0,0.78)",
-              fontSize: 28,
-              fontWeight: 600,
-              color: "#FFFFFF",
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
-            3:42
-          </div>
-        </div>
-        <div
-          style={{
-            padding: "24px 40px 0",
-            display: "flex",
-            alignItems: "center",
-            gap: 24,
-          }}
-        >
-          <div
-            style={{
-              width: 76,
-              height: 76,
-              borderRadius: 38,
-              backgroundColor: "#272727",
-              flexShrink: 0,
-            }}
-          />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div
-              style={{
-                fontSize: 34,
-                fontWeight: 600,
-                color: "#D4D4D4",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              {`Mix - ${config.videoTitle}`}
-            </div>
-            <div
-              style={{
-                marginTop: 6,
-                fontSize: 27,
-                color: "#888888",
-              }}
-            >
-              YouTube Mix · Updated today
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -816,119 +718,47 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
         }}
       >
         {oneui ? (
-          <>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 6,
+              backgroundColor: "#333333",
+              opacity: controlsOpacity,
+            }}
+          >
             <div
               style={{
                 position: "absolute",
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 148,
-                background:
-                  "linear-gradient(to top, rgba(0,0,0,0.62), transparent)",
-                opacity: controlsOpacity,
+                inset: 0,
+                width: `${bufferedPct}%`,
+                backgroundColor: "#B3B3B3",
               }}
             />
             <div
               style={{
                 position: "absolute",
-                top: 24,
-                right: 30,
-                display: "flex",
-                alignItems: "center",
-                gap: 34,
-                color: "#FFFFFF",
-                opacity: 0.9 * controlsOpacity,
+                inset: 0,
+                width: `${playedPct}%`,
+                background:
+                  "linear-gradient(90deg, #FE0032 0%, #FE0032 78%, #FF268E 100%)",
               }}
-            >
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6A2 2 0 0 1 4 4H20A2 2 0 0 1 22 6V18A2 2 0 0 1 20 20H14M2 20H2.01"
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <YouTubeIcon name="captions" size={36} />
-              <YouTubeIcon name="settings" size={36} />
-            </div>
+            />
             <div
               style={{
                 position: "absolute",
-                left: 28,
-                bottom: 24,
-                padding: "8px 18px",
-                borderRadius: 24,
-                backgroundColor: "rgba(0,0,0,0.38)",
-                fontFamily,
-                fontSize: 28,
-                fontWeight: 500,
-                fontVariantNumeric: "tabular-nums",
-                opacity: controlsOpacity,
+                left: `${playedPct}%`,
+                top: 0,
+                width: 6,
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: "#FE0032",
+                transform: "translateX(-50%)",
               }}
-            >
-              <span style={{ color: "#FFFFFF" }}>{formatClock(clock)}</span>
-              <span style={{ color: "rgba(255,255,255,0.68)" }}>
-                {` / ${formatClock(clockTotal)}`}
-              </span>
-            </div>
-            <div
-              style={{
-                position: "absolute",
-                right: 28,
-                bottom: 24,
-                color: "#FFFFFF",
-                opacity: controlsOpacity,
-              }}
-            >
-              <YouTubeIcon name="fullscreen" size={38} />
-            </div>
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: 8,
-                backgroundColor: "rgba(255,255,255,0.25)",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: `${bufferedPct}%`,
-                  backgroundColor: "rgba(255,255,255,0.45)",
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  width: `${playedPct}%`,
-                  background:
-                    "linear-gradient(90deg, #FF0033 0%, #FF0033 70%, #FF1966 88%, #FF2E93 100%)",
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  left: `${playedPct}%`,
-                  top: -7,
-                  width: 22,
-                  height: 22,
-                  borderRadius: 11,
-                  backgroundColor: "#FF1966",
-                  transform: "translateX(-50%)",
-                }}
-              />
-            </div>
-          </>
+            />
+          </div>
         ) : (
           <>
             <div

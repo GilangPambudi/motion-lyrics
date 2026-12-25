@@ -5,6 +5,8 @@ import * as Inter from "@remotion/google-fonts/Inter";
 import * as NothingYouCouldDo from "@remotion/google-fonts/NothingYouCouldDo";
 import * as OpenSans from "@remotion/google-fonts/OpenSans";
 import * as Poppins from "@remotion/google-fonts/Poppins";
+import * as Roboto from "@remotion/google-fonts/Roboto";
+import * as RobotoCondensed from "@remotion/google-fonts/RobotoCondensed";
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 
 BebasNeue.loadFont("normal", { weights: ["400"], subsets: ["latin"] });
@@ -80,6 +82,13 @@ export const WINDOWS_UI_FONT_FAMILY = `"${WINDOWS_FONT_NAME}", ${OpenSans.fontFa
 export const WINDOWS_MONO_FONT_FAMILY = `${CascadiaMono.fontFamily}, "Cascadia Mono", Consolas, monospace`;
 
 export const ONEUI_FONT_FAMILY = `${GoogleSans.fontFamily}, "One UI Sans", "Samsung Sans", Roboto, system-ui, sans-serif`;
+
+Roboto.loadFont("normal", { weights: ["400", "500"], subsets: ["latin"] });
+RobotoCondensed.loadFont("normal", { weights: ["700"], subsets: ["latin"] });
+
+export const YOUTUBE_FONT_FAMILY = `${Roboto.fontFamily}, sans-serif`;
+
+export const YOUTUBE_TITLE_FONT_FAMILY = `${RobotoCondensed.fontFamily}, ${Roboto.fontFamily}, sans-serif`;
 
 export const POPPINS_FONT_FAMILY = Poppins.fontFamily;
 

@@ -98,7 +98,8 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title. Letters pop in like real typing; Master found the fade and rise from the reference odd there.
 9. **YouTube in landscape** copies the layout and icons of Master's screenshot of the current desktop site: theatre mode, "Create" pill, round player buttons, one pill for the right-hand controls, icon-only actions, related videos on the right. It stays dark like the other windows. Icons are in `YouTubeIcon.tsx`; subscriber and like counts come from `subscribersLabel` and `likesLabel`.
 10. **macOS notification** (landscape): top-right corner of the screen, right under the menu bar, with the menu bar clock and the screen corner in view so the position is clear. Translucent, icon on the left, no time label.
-11. **Four platform modes**: always ask before building which mode(s) to export — `iOS` (`1080x1920`), `macOS` (`1920x1080`), `Windows 11` (`1920x1080`), or `Android One UI 9` (`1080x1920`). Keep `backdrop-filter: blur` and `feGaussianBlur` at zero in Windows, One UI, and WhatsApp scenes for `ShutterBlur` speed.
+11. **YouTube on One UI** follows Master's screenshot of the app on a Samsung phone (1080x2340, 2026-12-25): one-line condensed title, a meta line with handle, views, likes and age, Subscribe next to the photo, icon-only actions, a comments card with page dots, and only the thin progress bar on the video. It stays dark, and the search bar above the video is kept because it carries a lyric.
+12. **Four platform modes**: always ask before building which mode(s) to export — `iOS` (`1080x1920`), `macOS` (`1920x1080`), `Windows 11` (`1920x1080`), or `Android One UI 9` (`1080x1920`). Keep `backdrop-filter: blur` and `feGaussianBlur` at zero in Windows, One UI, and WhatsApp scenes for `ShutterBlur` speed.
 
 ## Lyrics and timing
 
