@@ -15,7 +15,8 @@ After a new build, press the reload button of the extension, close the lyrics wi
 |---|---|
 | Mouse move | Shows the version, the song time, how the position is read and the lyrics source |
 | `F` | Full screen |
-| Left and right arrow | Lyrics 50 ms later or sooner, for Bluetooth delay. Kept for the next time |
+| Left and right arrow | Lyrics 0.1 seconds later or sooner, 3 seconds at most. Kept for that song only |
+| `0` or Reset | Back to no shift |
 | `R` | Try again after a failed lyrics request |
 
 ## How it works
@@ -36,7 +37,7 @@ After a new build, press the reload button of the extension, close the lyrics wi
 | `stage.*` | The lyrics window |
 
 1. **Position**: Spotify Web keeps the position in milliseconds in `data-test-position`. If that is gone, the clock on the page is used, which has whole seconds only.
-2. **Lyrics**: word times from [LRCMux](https://lrcmux.dev), then from [LRCLIB](https://lrclib.net), as in Poptify, then line times with the words estimated from their syllables. The title, artist and length of the song are sent to these two services and nothing else.
+2. **Lyrics**: word times from [LRCMux](https://lrcmux.dev), then from [LRCLIB](https://lrclib.net), as in Poptify, then line times with the words estimated from their syllables and the pace of the song. For a song with several artists, an LRCLIB record that credits all of them comes first, because other versions have other times. The title, artist and length of the song are sent to these two services and nothing else.
 3. **Scenes**: always Notes, Google, Chat, Music, Paper, YouTube, Finale. One scene takes one lyric line, or more when a line is shorter than 2.4 seconds or has too few words for the scene. After the finale it starts again. Gaps of six seconds or more show the title card.
 4. **On the word**: letters and fades start early enough to be readable when the word is sung. The video engine starts them on the word, which looks late when live.
 5. **Time only**: every frame follows from the song time, so pausing and seeking always land on the right picture.

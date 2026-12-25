@@ -9,15 +9,40 @@ export type RawLine = { text?: unknown; start?: number; end?: number; words?: Ra
 
 const LAST_LINE_SEC = 5;
 const SYLLABLE_SEC = 0.38;
+const SUNG_SHARE = 0.6;
 const CJK = /[\u3040-\u30ff\u3400-\u9fff]/;
 
 const weigh = (word: string) =>
   Math.max(1, word.toLowerCase().match(/[aiueoyàèìòùáéíóúâêîôûäëïöü]+/g)?.length ?? 1);
 
-export const spreadWords = (text: string, start: number, end: number): LyricLine => {
+const syllablesIn = (text: string) =>
+  text
+    .split(/\s+/)
+    .filter(Boolean)
+    .reduce((sum, word) => sum + weigh(word), 0);
+
+const syllablePace = (rows: RawLine[]): number => {
+  const paces = rows
+    .slice(0, -1)
+    .map((row, i) => {
+      const syllables = syllablesIn(String(row.text ?? ""));
+      return syllables ? ((rows[i + 1].start! - row.start!) * SUNG_SHARE) / syllables : 0;
+    })
+    .filter((pace) => pace > 0)
+    .sort((a, b) => a - b);
+  const middle = paces[paces.length >> 1] ?? SYLLABLE_SEC;
+  return Math.min(0.9, Math.max(0.15, middle));
+};
+
+export const spreadWords = (
+  text: string,
+  start: number,
+  end: number,
+  pace = SYLLABLE_SEC
+): LyricLine => {
   const words = text.split(/\s+/).filter(Boolean);
-  const total = words.reduce((sum, word) => sum + weigh(word), 0);
-  const syllable = Math.min(SYLLABLE_SEC, (end - start) / Math.max(1, total));
+  const total = syllablesIn(text);
+  const syllable = Math.min(pace, (end - start) / Math.max(1, total));
   let at = start;
   return words.map((word) => {
     const from = at;
@@ -54,6 +79,7 @@ const joinPieces = (pieces: RawWord[], lineEnd: number): LyricLine => {
 
 export const toLines = (rows: RawLine[]): LyricLine[] => {
   const timed = rows.filter((row) => Number.isFinite(row.start));
+  const pace = syllablePace(timed);
   return timed
     .map((row, i) => {
       const next = timed[i + 1]?.start;
@@ -64,7 +90,7 @@ export const toLines = (rows: RawLine[]): LyricLine[] => {
       const pieces = (row.words ?? []).filter((word) => Number.isFinite(word.start));
       return pieces.length
         ? joinPieces(pieces, end)
-        : spreadWords(String(row.text ?? ""), row.start!, end);
+        : spreadWords(String(row.text ?? ""), row.start!, end, pace);
     })
     .filter((line) => line.length > 0);
 };

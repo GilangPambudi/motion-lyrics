@@ -33,19 +33,29 @@ const plain = (text: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "");
 
+const credits = (record: LyricRecord, song: Song) => {
+  const credited = plain(record.artistName + record.trackName);
+  return song.artists.filter((artist) => credited.includes(plain(artist))).length;
+};
+
+export const creditsEveryone = (record: LyricRecord, song: Song) =>
+  credits(record, song) === song.artists.length;
+
 export const chooseRecord = (records: LyricRecord[], song: Song): LyricRecord | null => {
   const title = plain(cleanTitle(song.title));
-  const artist = plain(song.artists[0] ?? "");
   const gap = (record: LyricRecord) => Math.abs(record.duration - song.durationSec);
   const matches = records.filter(
     (record) =>
       (record.syncedLyrics || record.hasWordSync) &&
       plain(cleanTitle(record.trackName)) === title &&
-      plain(record.artistName).includes(artist) &&
+      credits(record, song) > 0 &&
       gap(record) <= DURATION_TOLERANCE_SEC
   );
   matches.sort(
-    (a, b) => Number(b.hasWordSync ?? false) - Number(a.hasWordSync ?? false) || gap(a) - gap(b)
+    (a, b) =>
+      credits(b, song) - credits(a, song) ||
+      Number(b.hasWordSync ?? false) - Number(a.hasWordSync ?? false) ||
+      gap(a) - gap(b)
   );
   return matches[0] ?? null;
 };
@@ -91,35 +101,45 @@ const fromLrcMux = async (song: Song): Promise<Lyrics | null> => {
   };
 };
 
-const fromLrcLib = async (song: Song): Promise<Lyrics | null> => {
-  const records = await request("https://lrclib.net/api/search", {
-    artist_name: song.artists[0],
-    track_name: cleanTitle(song.title),
-  });
-  const record = chooseRecord(Array.isArray(records) ? (records as LyricRecord[]) : [], song);
-  if (record?.hasWordSync && record.lyricsfile) {
+type Found = Lyrics & { sameVersion?: boolean };
+
+const fromLrcLib = async (song: Song): Promise<Found | null> => {
+  const title = cleanTitle(song.title);
+  const searches: Record<string, string>[] = [
+    { artist_name: song.artists[0], track_name: title },
+  ];
+  if (song.artists.length > 1) searches.push({ q: [title, ...song.artists].join(" ") });
+  const answers = await Promise.all(
+    searches.map((params) => request("https://lrclib.net/api/search", params))
+  );
+  const records = answers.flatMap((answer) =>
+    Array.isArray(answer) ? (answer as LyricRecord[]) : []
+  );
+  const record = chooseRecord(records, song);
+  if (!record) return null;
+  const sameVersion = song.artists.length > 1 && creditsEveryone(record, song);
+  if (record.hasWordSync && record.lyricsfile) {
     const lines = fromLyricsFile(record.lyricsfile);
-    if (lines.length) return { precision: "word", source: "LRCLIB", lines };
+    if (lines.length) return { precision: "word", source: "LRCLIB", lines, sameVersion };
   }
-  const lines = fromLrc(record?.syncedLyrics ?? "");
-  return lines.length ? { precision: "line", source: "LRCLIB", lines } : null;
+  const lines = fromLrc(record.syncedLyrics ?? "");
+  return lines.length ? { precision: "line", source: "LRCLIB", lines, sameVersion } : null;
+};
+
+export const pickLyrics = (mux: Lyrics | null, lib: Found | null): Lyrics | null => {
+  if (lib?.sameVersion) return lib;
+  if (mux?.precision === "word") return mux;
+  if (lib?.precision === "word") return lib;
+  return mux ?? lib;
 };
 
 export const findLyrics = async (song: Song): Promise<Lyrics | null> => {
-  const problems: unknown[] = [];
-  const attempt = async (source: (song: Song) => Promise<Lyrics | null>) => {
-    try {
-      return await source(song);
-    } catch (error) {
-      problems.push(error);
-      return null;
-    }
-  };
-  const first = await attempt(fromLrcMux);
-  if (first?.precision === "word") return first;
-  const second = await attempt(fromLrcLib);
-  if (second?.precision === "word") return second;
-  const found = first ?? second;
-  if (!found && problems.length) throw problems[0];
-  return found;
+  const [mux, lib] = await Promise.allSettled([fromLrcMux(song), fromLrcLib(song)]);
+  const found = pickLyrics(
+    mux.status === "fulfilled" ? mux.value : null,
+    lib.status === "fulfilled" ? lib.value : null
+  );
+  if (found) return found;
+  for (const answer of [mux, lib]) if (answer.status === "rejected") throw answer.reason;
+  return null;
 };

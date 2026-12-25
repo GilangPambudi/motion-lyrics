@@ -16,8 +16,9 @@ import type { Lyrics } from "./timeline.ts";
 
 type Status = "waiting" | "loading" | "ready" | "missing" | "failed" | "closed";
 
-const OFFSET_KEY = "offset-ms";
-const OFFSET_STEP_MS = 50;
+const OFFSET_KEY = "song-offset:";
+const OFFSET_STEP_MS = 100;
+const OFFSET_LIMIT_MS = 3000;
 const RECONNECT_MS = 1500;
 const SETTLE_MS = 350;
 const CARD_FADE_SEC = 0.4;
@@ -25,7 +26,7 @@ const CARD_FADE_SEC = 0.4;
 const clock = new PlaybackClock();
 const tabId = Number(new URLSearchParams(location.search).get("tab"));
 const session = {
-  offsetMs: Number(localStorage.getItem(OFFSET_KEY)) || 0,
+  offsetMs: 0,
   playback: null as PlaybackState | null,
   status: "waiting" as Status,
   lyrics: null as Lyrics | null,
@@ -65,7 +66,9 @@ const receive = (state: PlaybackState | null) => {
   session.playback = state;
   clock.receive(state);
   if (!state.song.artists.length || !state.song.durationSec) return;
-  if (changed) void loadSong(state);
+  if (!changed) return;
+  session.offsetMs = Number(localStorage.getItem(OFFSET_KEY + state.key)) || 0;
+  void loadSong(state);
 };
 
 const connect = () => {
@@ -81,10 +84,15 @@ const connect = () => {
   });
 };
 
-const shiftLyrics = (step: number) => {
-  session.offsetMs += step;
-  localStorage.setItem(OFFSET_KEY, String(session.offsetMs));
+const setOffset = (offset: number) => {
+  session.offsetMs = Math.max(-OFFSET_LIMIT_MS, Math.min(OFFSET_LIMIT_MS, offset));
+  if (!session.playback) return;
+  const key = OFFSET_KEY + session.playback.key;
+  if (session.offsetMs) localStorage.setItem(key, String(session.offsetMs));
+  else localStorage.removeItem(key);
 };
+
+const shiftLyrics = (step: number) => setOffset(session.offsetMs + step);
 
 const toggleFullscreen = () =>
   document.fullscreenElement
@@ -134,6 +142,7 @@ const App: React.FC = () => {
   }, []);
 
   const time = songTime();
+  const position = time - offsetMs / 1000;
   const run = playback ? runAt(runs, time) : null;
   const before = runs.filter((item) => item.end <= time).pop();
   const after = runs.find((item) => item.start > time);
@@ -173,7 +182,7 @@ const App: React.FC = () => {
       </div>
       <div id="bar">
         <span id="clock" data-time={time} data-at={Date.now()}>
-          {`v${chrome.runtime.getManifest().version} · ${Math.floor(time / 60)}:${(time % 60).toFixed(1).padStart(4, "0")} · posisi ${playback?.exact ? "milidetik" : "per detik"}`}
+          {`v${chrome.runtime.getManifest().version} · Spotify ${Math.floor(position / 60)}:${(position % 60).toFixed(1).padStart(4, "0")} · posisi ${playback?.exact ? "milidetik" : "per detik"}`}
         </span>
         <span id="precision">
           {lyrics
@@ -183,7 +192,16 @@ const App: React.FC = () => {
         <button onClick={() => shiftLyrics(-OFFSET_STEP_MS)} title="Panah kiri">
           Lebih lambat
         </button>
-        <output>{`${offsetMs > 0 ? "+" : ""}${offsetMs} ms`}</output>
+        <button
+          id="reset"
+          disabled={offsetMs === 0}
+          onClick={() => setOffset(0)}
+          title="Kembali ke 0 (tombol 0)"
+        >
+          {offsetMs === 0
+            ? "Pas"
+            : `Reset (${offsetMs > 0 ? "+" : "−"}${Math.abs(offsetMs / 1000).toFixed(1)} dtk)`}
+        </button>
         <button onClick={() => shiftLyrics(OFFSET_STEP_MS)} title="Panah kanan">
           Lebih cepat
         </button>
@@ -205,10 +223,12 @@ const wake = () => {
 document.addEventListener("mousemove", wake);
 document.addEventListener("keydown", (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.repeat) return;
   const key = event.key.toLowerCase();
   if (key === "arrowleft") shiftLyrics(-OFFSET_STEP_MS);
   if (key === "arrowright") shiftLyrics(OFFSET_STEP_MS);
-  if (key === "arrowleft" || key === "arrowright") wake();
+  if (key === "0") setOffset(0);
+  if (["arrowleft", "arrowright", "0"].includes(key)) wake();
   if (key === "f") void toggleFullscreen();
   if (key === "r" && session.status === "failed" && session.playback) void loadSong(session.playback);
 });

@@ -30,7 +30,8 @@ body:not(.awake) { cursor: none; }
 #clock { padding: 12px 14px; font-variant-numeric: tabular-nums; }
 #precision { padding: 12px 14px; margin-right: auto; }
 #precision:empty { display: none; }
-output { min-width: 5em; padding: 12px 0; text-align: center; font-variant-numeric: tabular-nums; }
+#reset { min-width: 9em; font-variant-numeric: tabular-nums; }
+button:disabled { opacity: 0.7; cursor: default; }
 button { min-height: 44px; padding: 0 14px; border: 0; color: inherit; font: inherit; cursor: pointer; }
 button:hover { background: #3a3a3a; }
 button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

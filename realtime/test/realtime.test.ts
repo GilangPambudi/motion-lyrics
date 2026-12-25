@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PlaybackClock } from "../src/clock.ts";
-import { chooseRecord, cleanTitle } from "../src/lyrics.ts";
+import { chooseRecord, cleanTitle, pickLyrics } from "../src/lyrics.ts";
 import type { LyricRecord } from "../src/lyrics.ts";
 import { dominantTint } from "../src/palette.ts";
 import { largeCover, readClock } from "../src/playback.ts";
@@ -93,6 +93,21 @@ test("records match title, artist and length, word times first", () => {
   assert.equal(chooseRecord(records, { ...song, durationSec: 300 }), null);
   assert.equal(cleanTitle("Song - 2011 Remaster"), "Song");
   assert.equal(cleanTitle("Song (feat. Someone)"), "Song");
+});
+
+test("a duet gets the times of the duet, not of another version", () => {
+  const duet: Song = { ...song, artists: ["Band", "Singer"] };
+  const records = [
+    record({ hasWordSync: true }),
+    record({ artistName: "Band & Singer", duration: 201 }),
+  ];
+  assert.equal(chooseRecord(records, duet), records[1]);
+  const lyrics = (precision: "word" | "line", source: string) => ({ precision, source, lines: [] });
+  const mux = lyrics("line", "mux");
+  assert.equal(pickLyrics(mux, { ...lyrics("line", "lib"), sameVersion: true })?.source, "lib");
+  assert.equal(pickLyrics(mux, lyrics("line", "lib"))?.source, "mux");
+  assert.equal(pickLyrics(mux, lyrics("word", "lib"))?.source, "lib");
+  assert.equal(pickLyrics(lyrics("word", "mux"), lyrics("word", "lib"))?.source, "mux");
 });
 
 test("the strongest cover colour is found", () => {

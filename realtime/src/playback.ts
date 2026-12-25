@@ -24,4 +24,4 @@ export const readClock = (text: string | null | undefined): number | null => {
 };
 
 export const largeCover = (source: string): string =>
-  source.replace(/(ab67616d)(?:00004851|00001e02)/, "$10000b273");
+  source.replace(/ab67616d[0-9a-f]{8}/, "ab67616d0000b273");
