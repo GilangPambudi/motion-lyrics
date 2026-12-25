@@ -133,6 +133,7 @@ export type KineticFinaleSceneConfig = SceneWindow & {
   pulseBeatsSec?: number[];
   closingPulse?: { startSec: number; intervalSec: number };
   closingPans?: { startSec: number; durationSec: number; word: number }[];
+  flipLinePans?: { startSec: number; durationSec: number; word: number }[];
   visualFadeOutStartSec: number;
   visualFadeOutEndSec: number;
 };

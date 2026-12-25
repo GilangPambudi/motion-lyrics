@@ -99,15 +99,24 @@ export const FinaleWorld: React.FC<FinaleWorldProps> = ({ config }) => {
   const openerCenter =
     estimateWidth(joinWords(opener.length ? opener : [top[0]]), FONT_SIZE, "display") / 2;
   const lastWordWeight = 0.5 + 0.4 * sway;
-  const topAim = path(frame, openerCenter, [
-    [
-      flipLine - 6,
-      flip - flipLine + 24,
-      wordCenter(top, top.length - 1) * lastWordWeight +
-        wordCenter(top, Math.max(0, top.length - 2)) * (1 - lastWordWeight),
+  const topAim = path(
+    frame,
+    openerCenter,
+    config.flipLinePans?.map(({ startSec, durationSec, word }): Move => [
+      startSec * fps,
+      durationSec * fps,
+      wordCenter(top, word),
       SWING,
-    ],
-  ]);
+    ]) ?? [
+      [
+        flipLine - 6,
+        flip - flipLine + 24,
+        wordCenter(top, top.length - 1) * lastWordWeight +
+          wordCenter(top, Math.max(0, top.length - 2)) * (1 - lastWordWeight),
+        SWING,
+      ],
+    ]
+  );
   const closingWeight = wide ? 0.5 : 0.7;
   const bottomAim = path(frame, wordCenter(bottom, 0) + 120, [
     [

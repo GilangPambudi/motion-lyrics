@@ -79,7 +79,7 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
 
 `sway` (0 to 1) adds a slow continuous drift to the phone, message, music and YouTube cameras and a slow pull-out to the finale. Use it for slow songs, where long notes would leave the camera still. The default is 0. *Love Me Not* uses 0.35, enough to keep the camera from stopping between moves.
 
-When music continues long after the last word, set `closingPulse` (first beat and seconds per beat) and `closingPans` (camera moves to a closing word, by index) in `scenes.finale`. The last line then pulses on the beat and the camera travels over it until the fade. Both are off by default. See *Astaga Bercanda*.
+When music continues long after the last word, set `closingPulse` (first beat and seconds per beat) and `closingPans` (camera moves to a closing word, by index) in `scenes.finale`. The last line then pulses on the beat and the camera travels over it until the fade. Both are off by default. See *Astaga Bercanda*. When the first line of the finale is held for long before the roll, set `flipLinePans`, of the same form, with words counted from the first word of the finale. It replaces the single slow move over that line, which would reach the last word too late. Off by default.
 
 In the One UI YouTube scene, `publishedLabel` (such as `2 yr ago`), `commentsLabel` and `channelHandle` hold the real age, comment count and handle. Without `channelHandle` the handle is the channel name without spaces. Views, likes and comments are shown in lower case, as in the app.
 
