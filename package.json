@@ -12,7 +12,9 @@
     "render:love-me-not:landscape": "remotion render src/index.ts LoveMeNotLandscape out/love-me-not-macos-landscape.mp4 --concurrency=1",
     "render:love-me-not:portrait:draft": "remotion render src/index.ts LoveMeNotPortrait out/love-me-not-ios-portrait-draft.mp4 --scale=0.5 --concurrency=1 --crf=28",
     "render:love-me-not:landscape:draft": "remotion render src/index.ts LoveMeNotLandscape out/love-me-not-macos-landscape-draft.mp4 --scale=0.5 --concurrency=1 --crf=28",
-    "still:love-me-not": "remotion still src/index.ts LoveMeNotPortrait out/love-me-not-still.png --concurrency=1"
+    "still:love-me-not": "remotion still src/index.ts LoveMeNotPortrait out/love-me-not-still.png --concurrency=1",
+    "build:realtime": "node realtime/build.mjs",
+    "test:realtime": "node --experimental-strip-types --test realtime/test/realtime.test.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.551",
@@ -24,8 +26,10 @@
   "devDependencies": {
     "@eslint/js": "^9.17.0",
     "@types/react": "^18.3.12",
+    "esbuild": "0.28.1",
     "eslint": "^9.17.0",
     "eslint-plugin-react-hooks": "^5.1.0",
+    "js-yaml": "^4.3.3",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.19.0"
   }

@@ -11,11 +11,12 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
     "baseUrl": ".",
     "paths": {
       "@engine/*": ["src/engine/*"],
       "@projects/*": ["projects/*"]
     }
   },
-  "include": ["src", "projects", "remotion.config.ts"]
+  "include": ["src", "projects", "realtime/src", "remotion.config.ts"]
 }

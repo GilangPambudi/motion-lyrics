@@ -108,6 +108,16 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 3. In the music player every lyric line starts with a capital letter. The scene does not need exactly two lines.
 4. Agents cannot hear the clip. List the seconds Master should check by ear.
 
+## Realtime
+
+Decided on 2026-12-25. The extension is in `realtime/`; read its `README.md` first.
+
+1. Sources: YouTube Music and Spotify, both on the web. Test song: *everything u are* by Hindia.
+2. All seven scenes will be used, in the order of the song, not at random: the music player for intros and gaps, Notes, Google, Chat and YouTube for verses, Paper before the chorus, the finale for choruses and the ending.
+3. Windows 11 is the first mode. The other three follow.
+4. The video engine stays as it is. Realtime code stays in `realtime/`.
+5. Do not copy the look of other people's lyric videos.
+
 ## Status on 2026-12-24
 
 | Song | State |

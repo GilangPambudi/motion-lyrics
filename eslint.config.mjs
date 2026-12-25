@@ -4,10 +4,10 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
   {
-    ignores: ["out/**", "tmp/**","node_modules/**", "dist/**", ".remotion/**"],
+    ignores: ["out/**", "tmp/**","node_modules/**", "**/dist/**", ".remotion/**"],
   },
   {
-    files: ["scripts/**/*.mjs"],
+    files: ["scripts/**/*.mjs", "realtime/*.mjs"],
     languageOptions: {
       globals: {
         Blob: "readonly",
