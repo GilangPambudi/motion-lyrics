@@ -49,6 +49,7 @@ export type GoogleSearchSceneConfig = SceneWindow & {
   queryText: string;
   typingStartSec: number;
   typingEndSec: number;
+  wordStartsSec?: number[];
   notification: GoogleNotificationConfig;
 };
 
@@ -95,12 +96,14 @@ export type YouTubeSubtitleLine = {
   text: string;
   startSec: number;
   endSec: number;
+  wordStartsSec?: number[];
 };
 
 export type YouTubeSceneConfig = SceneWindow & {
   searchQuery: string;
   typingStartSec: number;
   typingEndSec: number;
+  wordStartsSec?: number[];
   zoomOutStartSec: number;
   zoomOutDurationSec?: number;
   videoTitle: string;

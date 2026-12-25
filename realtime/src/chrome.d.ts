@@ -1,17 +1,33 @@
-type ExtensionContext = { windowId: number; documentUrl?: string };
-type MessageSender = { id?: string; tab?: { id?: number } };
+type ExtensionEvent<T extends (...args: never[]) => void> = { addListener(listener: T): void };
+type ExtensionPort = {
+  name: string;
+  postMessage(message: unknown): void;
+  onMessage: ExtensionEvent<(message: unknown) => void>;
+  onDisconnect: ExtensionEvent<() => void>;
+};
 
 declare const chrome: {
   runtime: {
     id?: string;
+    lastError?: { message?: string };
     getURL(path: string): string;
-    getContexts(filter: { contextTypes: string[] }): Promise<ExtensionContext[]>;
-    sendMessage(message: unknown): Promise<unknown>;
-    onMessage: {
-      addListener(listener: (message: unknown, sender: MessageSender) => void): void;
-    };
+    getContexts(filter: {
+      contextTypes: string[];
+    }): Promise<{ windowId: number; documentUrl?: string }[]>;
+    onMessage: ExtensionEvent<
+      (message: unknown, sender: unknown, reply: (answer: unknown) => void) => void
+    >;
+    onConnect: ExtensionEvent<(port: ExtensionPort) => void>;
   };
-  action: { onClicked: { addListener(listener: () => void): void } };
+  tabs: {
+    query(filter: { url: string }): Promise<{ id?: number }[]>;
+    sendMessage(tabId: number, message: unknown): Promise<unknown>;
+    connect(tabId: number, options: { name: string }): ExtensionPort;
+  };
+  scripting: {
+    executeScript(options: { target: { tabId: number }; files: string[] }): Promise<unknown>;
+  };
+  action: { onClicked: ExtensionEvent<() => void> };
   windows: {
     create(options: {
       url: string;
@@ -25,4 +41,13 @@ declare const chrome: {
 
 declare module "js-yaml" {
   export const load: (source: string) => unknown;
+}
+
+declare module "react-dom" {
+  export const flushSync: (update: () => void) => void;
+}
+
+declare module "react-dom/client" {
+  import type { ReactNode } from "react";
+  export const createRoot: (container: Element) => { render(node: ReactNode): void };
 }

@@ -6,7 +6,15 @@ import {
   WINDOWS_UI_FONT_FAMILY,
 } from "../fonts";
 import { PlatformStyle, YouTubeSceneConfig } from "../types";
-import { estimateWidth, FALL, GLIDE, path, ramp, SWING } from "./motion";
+import {
+  estimateWidth,
+  FALL,
+  GLIDE,
+  letterFrames,
+  path,
+  ramp,
+  SWING,
+} from "./motion";
 import { Stroke } from "./shared";
 import { Stage } from "./Stage";
 import { useTheme } from "./theme";
@@ -47,6 +55,7 @@ const Header: React.FC<{
   frame: number;
   start: number;
   end: number;
+  wordStarts?: number[];
   headerYOffset?: number;
   pillLeftOffset?: number;
 }> = ({
@@ -54,6 +63,7 @@ const Header: React.FC<{
   frame,
   start,
   end,
+  wordStarts,
   headerYOffset = 0,
   pillLeftOffset = 0,
 }) => {
@@ -109,6 +119,7 @@ const Header: React.FC<{
           left={26}
           height={PILL.height}
           room={PILL.width - 150}
+          wordStarts={wordStarts}
         />
         <div
           style={{
@@ -551,6 +562,7 @@ export const BrowserWorld: React.FC<BrowserWorldProps> = ({
   const typingStart = config.typingStartSec * fps;
   const typingEnd = config.typingEndSec * fps;
   const pull = config.zoomOutStartSec * fps - 6;
+  const wordStarts = config.wordStartsSec?.map((second) => second * fps);
 
   const CHROME_H = win ? TAB_BAR_H + TOOLBAR_H : 60;
   const CHROME_EXTRA = CHROME_H - 60;
@@ -881,6 +893,7 @@ export const BrowserWorld: React.FC<BrowserWorldProps> = ({
                 frame={frame}
                 start={typingStart}
                 end={typingEnd}
+                wordStarts={wordStarts}
                 headerYOffset={-60}
                 pillLeftOffset={-FRAME_INSET}
               />
@@ -910,6 +923,7 @@ export const BrowserWorld: React.FC<BrowserWorldProps> = ({
               frame={frame}
               start={typingStart}
               end={typingEnd}
+              wordStarts={wordStarts}
             />
             <Details
               config={config}
@@ -944,7 +958,12 @@ export const BrowserWorld: React.FC<BrowserWorldProps> = ({
       {config.subtitles.map((subtitle, i) => {
         const start = subtitle.startSec * fps;
         const end = Math.min(subtitle.endSec * fps, exitFrame) - 4;
-        const step = (end - start) / subtitle.text.length;
+        const letters = letterFrames(
+          subtitle.text,
+          start,
+          end,
+          subtitle.wordStartsSec?.map((second) => second * fps)
+        );
         return (
           <div
             key={i}
@@ -963,7 +982,7 @@ export const BrowserWorld: React.FC<BrowserWorldProps> = ({
             }}
           >
             {Array.from(subtitle.text).map((char, j) => (
-              <span key={j} style={{ opacity: ramp(frame, start + j * step, 3) }}>
+              <span key={j} style={{ opacity: ramp(frame, letters[j], 3) }}>
                 {char}
               </span>
             ))}

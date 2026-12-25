@@ -1,9 +1,8 @@
-import type { PlaybackState } from "./playback.ts";
-import { parseLrc, parseLyricsFile } from "./timeline.ts";
-import type { Timeline } from "./timeline.ts";
+import type { Song } from "./playback.ts";
+import { fromLrc, fromLyricsFile, fromMux } from "./timeline.ts";
+import type { Lyrics } from "./timeline.ts";
 
 export type LyricRecord = {
-  id: number;
   trackName: string;
   artistName: string;
   duration: number;
@@ -12,24 +11,20 @@ export type LyricRecord = {
   lyricsfile?: string | null;
 };
 
-export type SongQuery = Pick<PlaybackState, "title" | "artist" | "duration">;
+type MuxAnswer = {
+  meta?: { level?: string; source?: { name?: string } };
+  lines?: Parameters<typeof fromMux>[0];
+};
 
-const API = "https://lrclib.net/api/search";
 const DURATION_TOLERANCE_SEC = 3;
 const ATTEMPTS = 3;
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = 12000;
 
 export const cleanTitle = (title: string) =>
   title
-    .replace(
-      /\s*[([][^)\]]*\b(official|video|audio|lyrics?|lirik|visuali[sz]er|remaster(ed)?|feat\.?|ft\.?|mv|hd|4k)\b[^)\]]*[)\]]/gi,
-      ""
-    )
-    .replace(/\s+-\s+(\d{4}\s+)?remaster(ed)?(\s+\d{4})?$/i, "")
+    .replace(/\s*[([](feat|ft|with)\b[^)\]]*[)\]]/gi, "")
+    .replace(/\s+-\s+.*\b(remaster(ed)?|version|versi|edit|mix|mono|stereo|from|dari)\b.*$/i, "")
     .trim() || title;
-
-export const firstArtist = (artist: string) =>
-  artist.split(/\s*(?:,|•|&|\bfeat\.?\s|\bft\.?\s|\sdan\s|\sand\s|\sx\s)\s*/i)[0].trim() || artist;
 
 const plain = (text: string) =>
   text
@@ -38,16 +33,15 @@ const plain = (text: string) =>
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "");
 
-export const chooseRecord = (records: LyricRecord[], song: SongQuery): LyricRecord | null => {
+export const chooseRecord = (records: LyricRecord[], song: Song): LyricRecord | null => {
   const title = plain(cleanTitle(song.title));
-  const artist = plain(firstArtist(song.artist));
-  const gap = (record: LyricRecord) => Math.abs(record.duration - song.duration);
+  const artist = plain(song.artists[0] ?? "");
+  const gap = (record: LyricRecord) => Math.abs(record.duration - song.durationSec);
   const matches = records.filter(
     (record) =>
       (record.syncedLyrics || record.hasWordSync) &&
       plain(cleanTitle(record.trackName)) === title &&
-      (plain(record.artistName).includes(artist) ||
-        artist.includes(plain(firstArtist(record.artistName)))) &&
+      plain(record.artistName).includes(artist) &&
       gap(record) <= DURATION_TOLERANCE_SEC
   );
   matches.sort(
@@ -56,32 +50,19 @@ export const chooseRecord = (records: LyricRecord[], song: SongQuery): LyricReco
   return matches[0] ?? null;
 };
 
-export const toTimeline = (record: LyricRecord): Timeline | null => {
-  if (record.hasWordSync && record.lyricsfile) {
-    try {
-      const lines = parseLyricsFile(record.lyricsfile);
-      if (lines.length) return { precision: "word", lines };
-    } catch (error) {
-      console.warn("Lyrics file could not be read, using line times", error);
-    }
-  }
-  const lines = parseLrc(record.syncedLyrics ?? "");
-  return lines.length ? { precision: "line", lines } : null;
-};
-
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const search = async (params: Record<string, string>): Promise<LyricRecord[]> => {
+const request = async (url: string, params: Record<string, string>): Promise<unknown> => {
   let problem: unknown;
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
-    if (attempt > 0) await wait(800 * attempt);
+    if (attempt > 0) await wait(700 * attempt);
     try {
-      const response = await fetch(`${API}?${new URLSearchParams(params)}`, {
+      const response = await fetch(`${url}?${new URLSearchParams(params)}`, {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-      const body: unknown = await response.json();
-      if (response.ok && Array.isArray(body)) return body as LyricRecord[];
-      problem = new Error(`LRCLIB answered ${response.status}`);
+      if (response.status === 404) return null;
+      if (response.ok) return await response.json();
+      problem = new Error(`${new URL(url).host} answered ${response.status}`);
     } catch (error) {
       problem = error;
     }
@@ -89,11 +70,52 @@ const search = async (params: Record<string, string>): Promise<LyricRecord[]> =>
   throw problem;
 };
 
-export const findLyrics = async (song: SongQuery): Promise<Timeline | null> => {
-  const track_name = cleanTitle(song.title);
-  const artist_name = firstArtist(song.artist);
-  const exact = chooseRecord(await search({ track_name, artist_name }), song);
-  const record =
-    exact ?? chooseRecord(await search({ q: `${artist_name} ${track_name}` }), song);
-  return record && toTimeline(record);
+const fromLrcMux = async (song: Song): Promise<Lyrics | null> => {
+  const answer = (await request("https://api.lrcmux.dev/get", {
+    artist: song.artists[0],
+    title: cleanTitle(song.title),
+    duration: String(Math.round(song.durationSec)),
+    level: "word",
+    format: "json",
+  })) as MuxAnswer | null;
+  const lines = fromMux(answer?.lines ?? []);
+  if (!lines.length) return null;
+  return {
+    precision: answer?.meta?.level === "word" ? "word" : "line",
+    source: `LRCMux, ${answer?.meta?.source?.name ?? "?"}`,
+    lines,
+  };
+};
+
+const fromLrcLib = async (song: Song): Promise<Lyrics | null> => {
+  const records = await request("https://lrclib.net/api/search", {
+    artist_name: song.artists[0],
+    track_name: cleanTitle(song.title),
+  });
+  const record = chooseRecord(Array.isArray(records) ? (records as LyricRecord[]) : [], song);
+  if (record?.hasWordSync && record.lyricsfile) {
+    const lines = fromLyricsFile(record.lyricsfile);
+    if (lines.length) return { precision: "word", source: "LRCLIB", lines };
+  }
+  const lines = fromLrc(record?.syncedLyrics ?? "");
+  return lines.length ? { precision: "line", source: "LRCLIB", lines } : null;
+};
+
+export const findLyrics = async (song: Song): Promise<Lyrics | null> => {
+  const problems: unknown[] = [];
+  const attempt = async (source: (song: Song) => Promise<Lyrics | null>) => {
+    try {
+      return await source(song);
+    } catch (error) {
+      problems.push(error);
+      return null;
+    }
+  };
+  const first = await attempt(fromLrcLib);
+  if (first?.precision === "word") return first;
+  const second = await attempt(fromLrcMux);
+  if (second?.precision === "word") return second;
+  const found = first ?? second;
+  if (!found && problems.length) throw problems[0];
+  return found;
 };

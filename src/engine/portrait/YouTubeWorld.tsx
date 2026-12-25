@@ -11,6 +11,7 @@ import {
   estimateWidth,
   FALL,
   GLIDE,
+  letterFrames,
   path,
   ramp,
   SWING,
@@ -76,6 +77,7 @@ export const SearchText: React.FC<{
   height?: number;
   room?: number;
   face?: "ui" | "oneui";
+  wordStarts?: number[];
 }> = ({
   text,
   frame,
@@ -86,9 +88,13 @@ export const SearchText: React.FC<{
   height = PILL_HEIGHT,
   room = PILL_WIDTH - 300,
   face = "ui",
+  wordStarts,
 }) => {
   const step = (end - start) / text.length;
-  const typed = Math.max(0, Math.min(text.length, (frame - start) / step));
+  const letters = letterFrames(text, start, end, wordStarts);
+  const typed = wordStarts
+    ? letters.filter((letter) => frame >= letter).length
+    : Math.max(0, Math.min(text.length, (frame - start) / step));
   const whole = Math.floor(typed);
   const width =
     estimateWidth(text.slice(0, whole), size, face) +
@@ -108,7 +114,7 @@ export const SearchText: React.FC<{
       }}
     >
       {Array.from(text).map((char, i) => (
-        <span key={i} style={{ opacity: frame >= start + i * step ? 1 : 0 }}>
+        <span key={i} style={{ opacity: frame >= letters[i] ? 1 : 0 }}>
           {char}
         </span>
       ))}

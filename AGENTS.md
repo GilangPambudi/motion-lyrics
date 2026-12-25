@@ -112,11 +112,11 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 
 Decided on 2026-12-25. The extension is in `realtime/`; read its `README.md` first.
 
-1. Sources: YouTube Music and Spotify, both on the web. Test song: *everything u are* by Hindia.
-2. All seven scenes will be used, in the order of the song, not at random: the music player for intros and gaps, Notes, Google, Chat and YouTube for verses, Paper before the chorus, the finale for choruses and the ending.
-3. Windows 11 is the first mode. The other three follow.
-4. The video engine stays as it is. Realtime code stays in `realtime/`.
-5. Do not copy the look of other people's lyric videos.
+1. Source: Spotify Web only. The way it reads the position comes from Master's own `GilangPambudi/poptify`. Test song: *everything u are* by Hindia.
+2. The look is this repo's seven scenes, always in their own order (Notes, Google, Chat, Music, Paper, YouTube, Finale), not at random. Do not copy the scenes of Poptify or of other people's lyric videos.
+3. A title card with the cover fills the intro and gaps of six seconds or more. The order goes on after a gap.
+4. Windows 11 is the first mode. The other three follow.
+5. The scenes are imported from `src/engine/portrait/`, never copied. What the live version needs from them is an optional setting, off by default.
 
 ## Status on 2026-12-24
 

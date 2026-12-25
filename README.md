@@ -52,7 +52,7 @@ Icons and wallpapers are included. The audio and pictures of the example are not
 
 ## Realtime
 
-[`realtime/`](realtime/README.md) is a Chrome and Edge extension that shows lyrics in time with YouTube Music and Spotify Web. It is separate from the video engine. The seven scenes are not in it yet.
+[`realtime/`](realtime/README.md) is a Chrome and Edge extension that plays the seven scenes live, in time with the song on Spotify Web. It uses the scene components of the video engine and fills them with the lyrics of the song by itself.
 
 ---
 
@@ -63,7 +63,7 @@ motion-lyrics/
 ├── AGENTS.md                    # Start here (every agent): decisions, teamwork, rendering, status
 ├── .agents/skills/lyric-video/  # Steps for a new song from a clip and its lyrics, for every agent
 ├── .claude/skills/lyric-video/  # /lyric-video in Claude Code; points to the file above
-├── realtime/                    # Browser extension: live lyrics for YouTube Music and Spotify Web
+├── realtime/                    # Browser extension: the seven scenes, live with Spotify Web
 ├── scripts/                     # transcribe.mjs (word times), beats.mjs (tempo), stills.mjs (contact sheet)
 ├── docs/                        # Modular handoff & architecture documentation
 │   ├── README.md                # Reading order index & locked guardrails

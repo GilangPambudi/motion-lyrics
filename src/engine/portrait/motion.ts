@@ -86,6 +86,26 @@ export const estimateWidth = (
   return total * fontSize * scale;
 };
 
+export const letterFrames = (
+  text: string,
+  start: number,
+  end: number,
+  wordStarts?: number[]
+): number[] => {
+  const letters = Array.from(text);
+  if (!wordStarts) {
+    const step = (end - start) / text.length;
+    return letters.map((_, i) => start + i * step);
+  }
+  return text.split(" ").flatMap((word, w, words) => {
+    const from = wordStarts[w] ?? end;
+    const until = Math.max(from, wordStarts[w + 1] ?? end);
+    const size = Array.from(word).length + (w < words.length - 1 ? 1 : 0);
+    const step = Math.min(1.5, (until - from) / Math.max(1, size));
+    return Array.from({ length: size }, (_, i) => from + i * step);
+  });
+};
+
 export const splitLines = (words: TimedWord[]): TimedWord[][] => {
   const lines: TimedWord[][] = [];
   for (const word of words) {

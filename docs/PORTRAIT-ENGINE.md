@@ -83,6 +83,8 @@ When music continues long after the last word, set `closingPulse` (first beat an
 
 In the One UI YouTube scene, `publishedLabel` (such as `2 yr ago`), `commentsLabel` and `channelHandle` hold the real age, comment count and handle. Without `channelHandle` the handle is the channel name without spaces. Views, likes and comments are shown in lower case, as in the app.
 
+`wordStartsSec` in `scenes.google`, `scenes.youtube` and each YouTube subtitle holds the start of every word, so letters follow the vocal word by word (Windows and macOS YouTube, Windows Google). Without it, letters are spread evenly between the start and the end. The realtime extension sets it; it is off by default.
+
 ## Fonts
 
 Inter for `ios`/`macos` UI, Segoe UI (Selawik where it is missing) + `CascadiaMono` Notepad for `windows`, `GoogleSans` for `oneui`, Bebas Neue for paper and finale, and Nothing You Could Do for the YouTube handwritten lyrics.

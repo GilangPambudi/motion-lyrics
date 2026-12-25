@@ -1,48 +1,51 @@
 # Motion Lyrics Realtime
 
-A Chrome and Edge extension that follows the song playing in YouTube Music or Spotify Web and shows its lyrics in a separate window. Stage 1 shows plain lyrics, to prove the timing. The seven scenes come next.
+A Chrome and Edge extension that plays the seven Motion Lyrics scenes live, in time with the song on Spotify Web. It finds the lyrics, puts the lines into the scenes and takes its colours from the cover. The look is Windows 11, 16:9.
 
 ## Install
 
 1. From the repository root, run `npm install`, then `npm run build:realtime`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on Developer mode.
 3. Choose "Load unpacked" and pick `realtime/dist`.
-4. Reload any YouTube Music or Spotify tab that was already open.
-5. Play a song, then click the extension icon.
+4. Play a song on open.spotify.com, then click the extension icon.
 
-After a new build, press the reload button of the extension and reload the music tab.
+After a new build, press the reload button of the extension, close the lyrics window and click the icon again.
 
 | Control | Action |
 |---|---|
 | `F` | Full screen |
-| Left and right arrow, or `−` and `+` | Lyrics 50 ms later or sooner, for Bluetooth delay. Kept for the next time |
+| Left and right arrow | Lyrics 50 ms later or sooner, for Bluetooth delay. Kept for the next time |
 | `R` | Try again after a failed lyrics request |
 
 ## How it works
 
 | File in `src/` | Content |
 |---|---|
-| `youtube-music.ts` | Runs in the page. Reads the song and position from the player |
-| `spotify.ts` | Runs in the page. Reads the position from the media element, or from the clock on the page when no element matches it |
-| `tick-clock.ts` | Turns that clock, which has whole seconds only, into a running position |
-| `relay.ts` | Passes the position from the page to the extension, four times a second |
-| `clock.ts` | Runs between those messages, smooths small drift and jumps on a seek |
-| `lyrics.ts` | Searches LRCLIB and picks the record |
-| `timeline.ts` | Reads LRC and LRCLIB lyrics files into lines and words with times |
+| `spotify.ts` | Runs in the Spotify page. Reads the song, cover, position and play state. The method comes from [Poptify](https://github.com/GilangPambudi/poptify) |
+| `background.ts` | Finds the Spotify tab and opens the lyrics window |
+| `clock.ts` | Runs between the readings, smooths small drift and jumps on a seek |
+| `lyrics.ts` | Finds the lyrics |
+| `timeline.ts` | Turns the lyrics formats into lines of words with times |
+| `show.ts` | Puts the lines into the seven scenes and fills their settings |
+| `sequence.tsx` | Draws the scenes and the moves between them, without `ShutterBlur` |
+| `card.tsx` | Title card for the intro, gaps and messages |
+| `palette.ts` | Theme from the main colour of the cover |
+| `remotion.tsx` | Stands in for `remotion` in the build, so the scenes of the video engine run on the time of the song |
 | `stage.*` | The lyrics window |
-| `background.ts` | Opens the window |
 
-1. **Lyrics** come from [LRCLIB](https://lrclib.net), free and without a key. Only the title and artist are sent.
-2. **Choice of record**: title and artist must match and the length may differ by 3 seconds at most, so a music video with a longer intro does not get the times of the song. Records with word times win.
-3. **Word times**: used when LRCLIB has them. Otherwise they are estimated from the syllables in each line, and the window says so.
-4. The extension asks for no permissions apart from running on the two music sites.
+1. **Position**: Spotify Web keeps the position in milliseconds in `data-test-position`. If that is gone, the clock on the page is used, which has whole seconds only.
+2. **Lyrics**: word times from [LRCLIB](https://lrclib.net), then from [LRCMux](https://lrcmux.dev), then line times with the words estimated from their syllables. The title, artist and length of the song are sent to these two services and nothing else.
+3. **Scenes**: always Notes, Google, Chat, Music, Paper, YouTube, Finale. One scene takes one lyric line, or more when a line is shorter than 2.4 seconds or has too few words for the scene. After the finale it starts again. Gaps of six seconds or more show the title card.
+4. **Time only**: every frame follows from the song time, so pausing and seeking always land on the right picture.
+5. **Fonts** other than Segoe UI are loaded from Google Fonts, once.
 
 ## Checks
 
-`npm run test:realtime` tests the clock, the parsers and the choice of record. `npm run typecheck` and `npm run lint` include this folder.
+`npm run test:realtime` tests the clock, the parsers, the choice of lyrics and that every word lands in a scene, in order. `npm run typecheck` and `npm run lint` include this folder.
 
 ## Known limits
 
-- Tested against imitation pages of both sites, not yet against the real ones, which cannot be opened from the cloud server.
-- When the extension has to use the Spotify page clock, a pause shows up to a second late.
-- LRCLIB is filled by volunteers. A song can be missing or have wrong times.
+- Tested in Chromium against an imitation of the Spotify page with real lyrics. The real page cannot be opened from the cloud server.
+- It depends on the markup of Spotify Web. If that changes, `spotify.ts` needs an update.
+- The YouTube scene has no real view or subscriber counts, so it shows none.
+- Lyrics are filled in by volunteers. A song can be missing or have wrong times.

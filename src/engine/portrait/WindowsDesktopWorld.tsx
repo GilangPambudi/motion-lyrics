@@ -16,6 +16,7 @@ import { GoogleSearchSceneConfig, NotesSceneConfig } from "../types";
 import {
   estimateWidth,
   joinWords,
+  letterFrames,
   Move,
   path,
   PUSH,
@@ -580,9 +581,12 @@ const EdgeWindow: React.FC<{
   fps: number;
 }> = ({ config, frame, fps }) => {
   const start = config.typingStartSec * fps;
-  const step =
-    ((config.typingEndSec - config.typingStartSec) * fps) /
-    config.queryText.length;
+  const letters = letterFrames(
+    config.queryText,
+    start,
+    config.typingEndSec * fps,
+    config.wordStartsSec?.map((second) => second * fps)
+  );
   return (
     <div
       style={{
@@ -867,7 +871,7 @@ const EdgeWindow: React.FC<{
           }}
         >
           {Array.from(config.queryText).map((char, i) => (
-            <span key={i} style={{ opacity: ramp(frame, start + i * step, 3) }}>
+            <span key={i} style={{ opacity: ramp(frame, letters[i], 3) }}>
               {char}
             </span>
           ))}
