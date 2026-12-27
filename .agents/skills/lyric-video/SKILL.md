@@ -24,7 +24,16 @@ Ask these together, before creating files. Use your question tool if you have on
 3. **Look.** Same fonts and layout with colours from the cover (recommended), or something else.
 4. **Ending**, only when the music runs on for more than about 3 s after the last word: cut it there, or keep the whole clip.
 
-If Master gives a YouTube link but no clip, get the song with the Pambudi MCP `watch` tool and cut the part that holds the lyrics. If that tool is missing or fails, ask for the clip. If the lyrics are missing, ask for them. Never fill in lyrics from memory.
+If Master gives a YouTube link but no clip, get the song with the `watch` tool of Pambukit (formerly Pambudi MCP) and cut the part Master names. If that tool is missing or fails, ask for the clip.
+
+If the lyrics are missing, do not ask for them first. A link and a time range are enough:
+
+1. Take the artist, the title and the exact length of the linked recording, not of the clip.
+2. Run `node scripts/lyrics.mjs "<artist; other artist>" "<title>" <length> <from> <to>`, for example `node scripts/lyrics.mjs "Ravyn Lenae" "Love Me Not" 3:34 1:57 2:32`. It prints the lines sung in that range, with word times when they exist. It rejects records of another length and records with lines after the end of the song.
+3. Always check the answer against the audio: transcribe the clip without lyrics (`-`) and compare words and times. A record of the right length can still belong to another recording.
+4. If nothing fits or the words differ, show what was heard and ask Master. Never fill in lyrics from memory.
+
+Lyrics that Master gives win over what the script finds.
 
 ## 2. Find the pictures
 

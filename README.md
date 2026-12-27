@@ -57,7 +57,7 @@ motion-lyrics/
 ├── AGENTS.md                    # Start here (every agent): decisions, teamwork, rendering, status
 ├── .agents/skills/lyric-video/  # Steps for a new song from a clip and its lyrics, for every agent
 ├── .claude/skills/lyric-video/  # /lyric-video in Claude Code; points to the file above
-├── scripts/                     # transcribe.mjs (word times), beats.mjs (tempo), stills.mjs (contact sheet)
+├── scripts/                     # lyrics.mjs (find lyrics), transcribe.mjs (word times), beats.mjs (tempo), stills.mjs (contact sheet)
 ├── docs/                        # Modular handoff & architecture documentation
 │   ├── README.md                # Reading order index & locked guardrails
 │   ├── examples/                # Preview pictures for this README
