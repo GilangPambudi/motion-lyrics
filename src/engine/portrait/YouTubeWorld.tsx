@@ -352,15 +352,17 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
             </svg>
             <span>
               {[
-                (config.viewsLabel ?? "1.4M views").toLowerCase(),
-                `${(config.likesLabel ?? "84K").toLowerCase()} likes`,
-                config.publishedLabel ?? "2 wk ago",
+                config.viewsLabel?.toLowerCase(),
+                config.likesLabel && `${config.likesLabel.toLowerCase()} likes`,
+                config.publishedLabel,
                 `#${(config.channelName ?? "music").toLowerCase().replace(/[^a-z0-9]/g, "")}`,
-              ].map((label) => (
-                <span key={label} style={{ marginRight: 18 }}>
-                  {label}
-                </span>
-              ))}
+              ].map((label) =>
+                label ? (
+                  <span key={label} style={{ marginRight: 18 }}>
+                    {label}
+                  </span>
+                ) : null
+              )}
             </span>
           </div>
           <span style={{ color: "#F1F1F1", fontWeight: 500 }}>more</span>
@@ -446,7 +448,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
                 color: "#AAAAAA",
               }}
             >
-              {(config.commentsLabel ?? "4.8K").toLowerCase()}
+              {config.commentsLabel?.toLowerCase()}
             </span>
           </div>
           {[
@@ -587,7 +589,7 @@ export const YouTubeWorld: React.FC<YouTubeWorldProps> = ({
           {config.videoTitle}
         </div>
         <div style={{ marginTop: 14, fontSize: 35, color: "#AAAAAA" }}>
-          {config.viewsLabel ?? "1.4M views"}
+          {config.viewsLabel}
         </div>
         <div
           style={{

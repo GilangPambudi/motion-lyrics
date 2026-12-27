@@ -1,12 +1,13 @@
-import { mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
 import { browserOptions } from "./lib/browser.mjs";
-import { durationOf } from "./lib/media.mjs";
+import { durationOf, framesOf } from "./lib/media.mjs";
 import { fromRoot, relative } from "./lib/paths.mjs";
+import { contactSheet } from "./lib/png.mjs";
 
 const args = process.argv.slice(2);
 const draft = args.includes("--draft");
@@ -77,4 +78,14 @@ if (Math.abs(length - wanted) > 0.3) {
 }
 renameSync(partial, target);
 for (const name of older) renameSync(path.join(out, name), path.join(archive, name));
-console.log(`Finished: ${relative(target)} (${length.toFixed(1)} s, ${Math.round((Date.now() - began) / 1000)} s to render)`);
+
+const frames = mkdtempSync(path.join(os.tmpdir(), "motion-lyrics-"));
+const sheet = path.join(out, "stills", id, "video.png");
+try {
+  const wide = composition.width > composition.height;
+  mkdirSync(path.dirname(sheet), { recursive: true });
+  writeFileSync(sheet, contactSheet(framesOf(target, frames), wide ? 5 : 8, wide ? 384 : 216));
+} finally {
+  rmSync(frames, { recursive: true, force: true });
+}
+console.log(`Finished: ${relative(target)} (${length.toFixed(1)} s, ${Math.round((Date.now() - began) / 1000)} s to render)\nCheck: ${relative(sheet)} (one picture per second of the video)`);

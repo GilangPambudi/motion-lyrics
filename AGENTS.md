@@ -48,7 +48,7 @@ npm run render -- <CompositionId>
 
 It picks the browser and the number of CPU threads, prints the progress every 10 %, checks the length and names the file `out/<slug>-<ios|oneui|windows|landscape>-1080p-v<n>.mp4` (`landscape` is macOS). `--draft` makes a small one. A song of 30 s takes about 3 to 10 minutes. Run it in the background when your harness can, and pass the progress on now and then.
 
-Then look at the result yourself: `node scripts/stills.mjs <CompositionId>` draws one picture per second and a contact sheet.
+Then look at the picture it names after `Check:`, which holds one frame per second of the finished video: no empty scene, no missing words, black only at the end.
 
 ### When something is missing
 
@@ -69,19 +69,19 @@ Then look at the result yourself: `node scripts/stills.mjs <CompositionId>` draw
 
 ## Look
 
-1. **Motion** follows `referensi.mp4` (only on Master's PC; the measured rules are in `docs/PORTRAIT-ENGINE.md`): moves overlap and the camera never fully stops between lyrics. Use `sway` (1 for slow songs or long notes, 0.35 for *Love Me Not*).
-2. **Behind the phone**: one smooth gradient, light to dark, in the colours of the cover, with no wave edges (`wallpaperGradient: true`). *Love Me Not* is red; *Risalah Hati* and *Negoro Angin* are cream to olive.
-3. **Inside the phone**: a wallpaper that follows the colours of the album cover or the mood of the song, on iOS (`phoneWallpaperSrc`) and One UI (`oneUIWallpaperSrc`) alike, so the screen stands apart from the backdrop. Look for a matching one first, also outside the repo: another official colour of the same phone, or a real wallpaper Master can approve. Only when none fits, fall back to the stock one in a neutral colour: `ios27/default.png` on iOS; `silver`, `white` or `graphite` in `public/assets/wallpapers/s26/` on One UI. Always use the middle of the original. Never a generated picture. *Love Me Not* uses `pink.png` and `coral.jpg`. Sources are in `docs/PORTRAIT-ENGINE.md`. This holds for new songs; finished ones stay as they are.
-4. **Notes to Google** is a swipe between two full-screen apps. The wallpaper shows only in the gap. Master looked at a home screen in between and chose not to use it.
+1. **Motion** follows a reference video whose measured rules are in `docs/PORTRAIT-ENGINE.md`: moves overlap and the camera never fully stops between lyrics. Use `sway` (1 for slow songs or long notes, 0.35 for *Love Me Not*).
+2. **Behind the phone**: one smooth gradient, light to dark, in the colours of the cover, with no wave edges (`wallpaperGradient: true`). *Love Me Not* is red.
+3. **Inside the phone**: a wallpaper that follows the colours of the album cover or the mood of the song, on iOS (`phoneWallpaperSrc`) and One UI (`oneUIWallpaperSrc`) alike, so the screen stands apart from the backdrop. Look at the ones in the repo first, then for another official colour of the same phone on the pages named in `docs/PORTRAIT-ENGINE.md`. Only when none fits, fall back to the stock one in a neutral colour: `ios27/default.png` on iOS; `silver`, `white` or `graphite` in `public/assets/wallpapers/s26/` on One UI. Always use the middle of the original. Never a generated picture. *Love Me Not* uses `pink.png` and `coral.jpg`.
+4. **Notes to Google** is a swipe between two full-screen apps. The wallpaper shows only in the gap. There is no home screen in between.
 5. **Fonts**: Inter for UI, Bebas Neue for paper and finale, Nothing You Could Do for the YouTube lyrics.
 6. **Notes date**: the day of the render. *Love Me Not* keeps Oct 23.
-7. **YouTube scene**: real title, length, view count, channel name and channel photo from the artist's official channel. No initials in a circle.
-8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title. Letters pop in like real typing; Master found the fade and rise from the reference odd there.
-9. **YouTube in landscape** copies the layout and icons of Master's screenshot of the current desktop site: theatre mode, "Create" pill, round player buttons, one pill for the right-hand controls, icon-only actions, related videos on the right. It stays dark like the other windows. Icons are in `YouTubeIcon.tsx`; subscriber and like counts come from `subscribersLabel` and `likesLabel`.
+7. **YouTube scene**: real title, length, view count, channel name and channel photo where they are known; a number that is left out is not shown from the artist's official channel. No initials in a circle.
+8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title. Letters pop in like real typing.
+9. **YouTube in landscape** copies the layout and icons of the current desktop site: theatre mode, "Create" pill, round player buttons, one pill for the right-hand controls, icon-only actions, related videos on the right. It stays dark like the other windows. Icons are in `YouTubeIcon.tsx`; subscriber and like counts come from `subscribersLabel` and `likesLabel`.
 10. **macOS notification** (landscape): top-right corner of the screen, right under the menu bar, with the menu bar clock and the screen corner in view so the position is clear. Translucent, icon on the left, no time label.
-11. **YouTube on One UI** follows Master's screenshot of the app on a Samsung phone (1080x2340, 2026-12-25): one-line condensed title, a meta line with handle, views, likes and age, Subscribe next to the photo, icon-only actions, a comments card with page dots, and only the thin progress bar on the video. It stays dark, and the search bar above the video is kept because it carries a lyric.
+11. **YouTube on One UI** follows a screenshot of the app on a Samsung phone (1080x2340, 2026-12-25): one-line condensed title, a meta line with handle, views, likes and age, Subscribe next to the photo, icon-only actions, a comments card with page dots, and only the thin progress bar on the video. It stays dark, and the search bar above the video is kept because it carries a lyric.
 12. **Four platform modes**: always ask which mode(s) to make — `iOS` (`1080x1920`), `macOS` (`1920x1080`), `Windows 11` (`1920x1080`), or `Android One UI 9` (`1080x1920`). Keep `backdrop-filter: blur` and `feGaussianBlur` at zero in Windows, One UI, and WhatsApp scenes for `ShutterBlur` speed.
-13. **WhatsApp on One UI** follows Master's screenshots (2026-12-27): the composer fills the screen width with the mic button inside it, and no bubble is ever wider than the composer. Write one short phrase per bubble, each starting with a capital letter, so no bubble stands half empty while its words appear.
+13. **WhatsApp on One UI** follows real screenshots (2026-12-27): the composer fills the screen width with the mic button inside it, and no bubble is ever wider than the composer. Write one short phrase per bubble, each starting with a capital letter, so no bubble stands half empty while its words appear.
 
 ## Lyrics and timing
 

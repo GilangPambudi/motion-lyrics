@@ -177,6 +177,8 @@ const LOVE_ME_NOT_BASE: Omit<
       viewsLabel: "120M views",
       subscribersLabel: "339K subscribers",
       likesLabel: "1.2M",
+      publishedLabel: "2 yr ago",
+      commentsLabel: "22K",
       notificationBadge: "17+",
       timestampDisplay: "2:14 / 3:38",
       subtitles: [

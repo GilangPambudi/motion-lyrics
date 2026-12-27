@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import process from "node:process";
@@ -35,6 +35,14 @@ export const durationOf = (file) =>
       .split(/\s+/)
       .pop()
   );
+
+export const framesOf = (file, folder) => {
+  ffmpeg(["-i", path.resolve(file), "-r", "1", "-an", path.join(folder, "%04d.png")]);
+  return readdirSync(folder)
+    .filter((name) => name.endsWith(".png"))
+    .sort()
+    .map((name) => readFileSync(path.join(folder, name)));
+};
 
 export const cutAudio = (file, target, from = 0, length) =>
   ffmpeg([

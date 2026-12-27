@@ -8,7 +8,7 @@ import { alignToVoice } from "./onsets.mjs";
 import { TOOLS } from "./paths.mjs";
 
 const VERSION = "4.3.2";
-const MODEL = "onnx-community/whisper-small_timestamped";
+const MODEL = "onnx-community/whisper-large-v3-turbo_timestamped";
 const folder = path.join(TOOLS, "whisper");
 const library = path.join(folder, "node_modules", "@huggingface", "transformers");
 
@@ -33,12 +33,12 @@ export const localWords = async (clip, language, from, length) => {
   env.cacheDir = path.join(folder, "models");
   let shown = existsSync(path.join(env.cacheDir, MODEL)) ? 100 : -1;
   const transcribe = await pipeline("automatic-speech-recognition", MODEL, {
-    dtype: { encoder_model: "fp32", decoder_model_merged: "q4" },
+    dtype: { encoder_model: "q4", decoder_model_merged: "q4" },
     progress_callback: ({ status, progress }) => {
       const step = Math.floor((progress ?? 0) / 25) * 25;
       if (status === "progress_total" && step > shown) {
         shown = step;
-        console.error(`Downloading the speech model, once: ${step}%`);
+        console.error(`Downloading the speech model (about 730 MB), once: ${step}%`);
       }
     },
   });

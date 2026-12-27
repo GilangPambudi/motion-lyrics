@@ -41,7 +41,7 @@ Ambil isinya, baca AGENTS.md, lalu tanya aku satu per satu. Aku awam, jadi pakai
 4. **Mau tampilan apa?** iPhone, Samsung, Windows, atau Mac. Boleh lebih dari satu.
 5. **Nama pengirim chat-nya siapa?** Di video ada notifikasi chat berisi lirik. Boleh nama siapa saja, atau biarkan "???".
 
-**4. Tunggu videonya.** Persiapan pertama kali beberapa menit, lalu sekitar 3 sampai 10 menit per video.
+**4. Tunggu videonya.** Persiapan pertama kali beberapa menit (bisa mengunduh sampai 1 GB), lalu sekitar 3 sampai 10 menit per video.
 
 ## Kalau ada yang kurang pas
 

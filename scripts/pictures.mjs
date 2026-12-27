@@ -3,7 +3,7 @@ import path from "node:path";
 import process from "node:process";
 import { setTimeout as wait } from "node:timers/promises";
 import { URLSearchParams } from "node:url";
-import { plain, toSeconds } from "./lib/net.mjs";
+import { plain, toClock, toSeconds } from "./lib/net.mjs";
 import { checkSlug, fromRoot, relative } from "./lib/paths.mjs";
 
 const [slug, artist, title, length, videoId] = process.argv.slice(2);
@@ -18,7 +18,7 @@ checkSlug(slug);
 const folder = fromRoot("public", "projects", slug);
 mkdirSync(folder, { recursive: true });
 const get = async (address, options) => {
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 6; attempt++) {
     const response = await fetch(address, options).catch(() => null);
     if (response?.ok) return response;
     await wait(1000 * (attempt + 1));
@@ -89,8 +89,18 @@ const findAll = (value, key, found = []) => {
   return found;
 };
 
+const AGE = { y: "yr", mo: "mo", w: "wk", d: "days", h: "hr" };
+const short = (value) => {
+  if (!value || /[KMB]$/i.test(value)) return value;
+  const count = Number(String(value).replace(/\D/g, ""));
+  const [size, unit] = [[1e9, "B"], [1e6, "M"], [1e3, "K"]].find(([limit]) => count >= limit) ?? [1, ""];
+  const amount = count / size;
+  return `${amount < 10 ? Math.floor(amount * 10) / 10 : Math.floor(amount)}${unit}`;
+};
+
 const video = async () => {
   let id = videoId;
+  let found;
   if (!id) {
     const { data } = await pageData(
       `https://www.youtube.com/results?${new URLSearchParams({ search_query: `${artist} ${title} official video` })}`
@@ -104,10 +114,14 @@ const video = async () => {
         length: textOf(item.lengthText),
         views: textOf(item.shortViewCountText),
       }));
-    id = candidates.find(({ channel }) => plain(channel ?? "").startsWith(plain(artist)))?.id;
+    found = candidates.find(({ channel }) => plain(channel ?? "").startsWith(plain(artist)));
+    id = found?.id;
     if (!id) return { candidates, note: "No official channel found. Pick one and run again with its id." };
   }
-  const { data } = await pageData(`https://www.youtube.com/watch?v=${id}`);
+  const { html, data } = await pageData(`https://www.youtube.com/watch?v=${id}`);
+  const seconds = Number(/"lengthSeconds":"(\d+)"/.exec(html)?.[1]);
+  const likes = /"accessibilityText":"[^"]*?([\d,]+) other people"/.exec(html)?.[1] ?? /"likeCount":"?(\d+)/.exec(html)?.[1];
+  const comments = findAll(data, "commentsEntryPointHeaderRenderer").map(({ commentCount }) => textOf(commentCount))[0];
   const [owner] = findAll(data, "videoOwnerRenderer");
   const [info] = findAll(data, "videoPrimaryInfoRenderer");
   const photo = owner?.thumbnail?.thumbnails?.at(-1)?.url;
@@ -115,7 +129,10 @@ const video = async () => {
     id,
     title: textOf(info?.title),
     views: textOf(findAll(info, "shortViewCount")[0]),
-    published: textOf(info?.relativeDateText),
+    length: Number.isFinite(seconds) ? toClock(seconds) : found?.length,
+    likes: short(likes),
+    comments: short(comments),
+    published: textOf(info?.relativeDateText)?.replace(/^(\d+)\s*(yr?|mo|w|d|h)\w*\.? ago$/, (_, count, unit) => `${count} ${AGE[unit[0] === "m" ? "mo" : unit[0]]} ago`),
     channel: textOf(owner?.title),
     handle: findAll(owner, "canonicalBaseUrl").find((address) => address.startsWith("/@"))?.slice(1),
     subscribers: textOf(owner?.subscriberCountText),

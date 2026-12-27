@@ -20,12 +20,14 @@ Project configuration and motion specification for **"Love Me Not"** by **Ravyn 
 
 ---
 
-## Registered Compositions (Dual-Platform)
+## Registered Compositions
 
 | Composition ID | Aspect Ratio | Resolution | `platform` | UI Chrome |
 |---|---|---|---|---|
 | `LoveMeNotPortrait` | Portrait `9:16` | `1080 x 1920` | `"ios"` | Authentic iOS 27 Liquid Glass UI: centered Dynamic Island, borderless 2:1 battery + 3-piece Wi-Fi + 4-bar signal status bar, smooth red gradient wallpaper, `Search` glass pill + 4-icon Liquid Glass dock, floating smoked-glass Notes/Messages/Music chrome, compact bottom Safari glass bar, System Liquid Glass notification with macro camera + DOF focus, 2026 YouTube Glass-Pill player, bottom Home Indicator (NO macOS traffic lights). |
 | `LoveMeNotLandscape` | Landscape `16:9` | `1920 x 1080` | `"macos"` | macOS desktop with menu bar, dock and the same red gradient wallpaper; the Notes window spins while Safari swings open; notification banner at the top right; YouTube in a browser window. Same fonts, colours, word times and album cover as portrait. |
+| `LoveMeNotWindows` | Landscape `16:9` | `1920 x 1080` | `"windows"` | Windows 11 desktop, Notepad, Edge and WhatsApp. |
+| `LoveMeNotOneUI` | Portrait `9:16` | `1080 x 1920` | `"oneui"` | Samsung phone with One UI and WhatsApp. |
 
 Scene 5 (3D Ruled Notebook Paper) and Scene 7 (Kinetic Typo Finale) are full-bleed unified canvases across both compositions.
 
@@ -36,7 +38,7 @@ Scene 5 (3D Ruled Notebook Paper) and Scene 7 (Kinetic Typo Finale) are full-ble
 | Setting | Value |
 |---|---|
 | **Frame Rate** | `30 fps` (`1050` total frames, `0–1050`) |
-| **Typography** | `Inter` (`UI_FONT_FAMILY`) for all OS chrome & UI scenes (`tabular-nums` clocks/timestamps); `Poppins` (`POPPINS_FONT_FAMILY`) for Scene 5 Notebook Paper & Scene 7 Kinetic Finale |
+| **Typography** | `Inter` (`UI_FONT_FAMILY`) for all OS chrome & UI scenes (`tabular-nums` clocks/timestamps); `Bebas Neue` for the paper and the finale; `Nothing You Could Do` for the YouTube lyrics |
 | **Icon Pack Mode** | `iconStyle: "os27"` (15 OS 27 PNGs in `public/assets/icons/os27/`) with built-in `"neutral"` vector fallback |
 | **Visual Style** | 30 FPS unified 4-world 3D camera + 6 highlight systems across 7 scenes (`Notes` -> `Google Search + System Notification` -> `iMessage` -> `Music Player` -> `3D Ruled Notebook` -> `2026 YouTube Glass-Pill Player` -> `Kinetic Typo Finale`) |
 | **Watermark** | None |

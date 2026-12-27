@@ -62,7 +62,7 @@ It prints the lines, with word times when they exist, for example `node scripts/
 node scripts/pictures.mjs <slug> "<artist>" "<title>" <length of the full song> [YouTube video id]
 ```
 
-It saves `cover.jpg` and `channel.jpg` in `public/projects/<slug>/` and prints the title, views, age, channel and subscribers of the official video. When it prints `candidates`, pick the official one and run it again with that id. Look at the pictures yourself. If one is missing, ask the user for it in plain words. Never use a lookalike or a generated picture. Leave out a number that you do not have; never make one up.
+Do this while the user looks at the lyrics or right after. It saves `cover.jpg` and `channel.jpg` in `public/projects/<slug>/` and prints what the YouTube scene needs. The sites sometimes refuse for a moment: when it says that something did not answer, wait a minute and run it again, up to three times. When it prints `candidates`, pick the official one and run it again with that id. Look at the pictures yourself. If one is still missing, ask the user for it in plain words. Never use a lookalike or a generated picture. Leave out a number that you do not have, and it is not shown; never make one up.
 
 ## 4. Time every word
 
@@ -77,7 +77,7 @@ Word times come from these, best first:
    node scripts/transcribe.mjs public/projects/<slug>/audio.mp3 <language> - 12 8
    node scripts/beats.mjs public/projects/<slug>/audio.mp3
    ```
-   The first prints start, end and word for the whole clip. The second does the same for 8 s from second 12, without lyrics. The third prints the tempo, the first beat, and where the bass and the voice band jump. The free Whisper runs on the computer of the user. The first time it downloads a speech model of a few hundred MB. It is within about 0.1 s for English and rougher for Indonesian, so compare it with the line times of the lyrics.
+   The first prints start, end and word for the whole clip. The second does the same for 8 s from second 12, without lyrics. The third prints the tempo, the first beat, and where the bass and the voice band jump. The free Whisper runs on the computer of the user. The first time it downloads a speech model of about 730 MB. It takes about as long as the clip lasts and can be 0.3 s off, so compare it with the line times of the lyrics. `--local` forces it where a Groq key exists.
 
 Set `language` to the language sung, such as `en`, `id`, `ko` or `ja`; use `id` for Javanese and other regional languages. Words in the answer that are not in the lyrics mean Whisper lost the vocal there.
 
@@ -95,25 +95,32 @@ You cannot hear the audio. Say so at the end, and list the seconds the user shou
 
 Read `docs/PORTRAIT-ENGINE.md`, which covers all four platforms, and copy the structure of `projects/love-me-not/data.ts`, which exports all four: `platform: "ios"` (`1080x1920`), `platform: "macos"` (`1920x1080`), `platform: "windows"` (`1920x1080`), and `platform: "oneui"` (`1080x1920`). Export only the mode(s) the user picked.
 
-1. Spread the lyrics over the seven scenes in order: Notes, Google with a notification, iMessage, music player, paper, YouTube, finale. Put scene changes where the music changes.
+1. Spread the lyrics over the seven scenes in order: Notes, Google with a notification, iMessage, music player, paper, YouTube, finale. Put scene changes where the music changes. About 20 words are enough. With few words, let one line run over two scenes and give paper single words, as in `KEPT YOU / IN THE / DARK`; do not repeat words that are not sung.
 2. Put a line where it fits the app: a question or a punchline as the notification, back-and-forth lines in iMessage.
 3. In the music player every line starts with a capital letter, `pastLine` included, as in a published lyric. The scene takes any number of lines. In landscape keep a line of the given lyrics whole; in portrait break one that is too wide for the phone with `lineBreakBefore`.
 4. Fill gaps by holding the last sung word. Never show a word before it is sung. A notification appears whole, so keep it short.
 5. Keep the last Notes line short, because the camera moves past its first word.
 6. Paper needs three phrases. Give YouTube at least two seconds. When a held note leaves time before its lyric, the search field may type the song title.
-7. When the music runs on after the last word, set `closingPulse` and `closingPans` in the finale so the picture does not stand still.
+7. When the music runs on for more than 2 s after the last word, set `closingPulse` in the finale so the picture does not stand still. With three or more closing words, `closingPans` moves the camera between them; with fewer it pushes a word out of the frame.
 8. Sample the theme colours from the cover into `portraitTheme`. Set `sway: 1` for slow songs or long notes, `wallpaperGradient: true` with four `wallpaper` colours from light to dark, and `phoneWallpaperSrc` (iOS) or `oneUIWallpaperSrc` (One UI) to a wallpaper in the colours of the cover or the mood of the song. Look for one before you fall back to the neutral stock wallpaper. See Look in `AGENTS.md`.
 9. Use the day of the render for the Notes date: `new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).replace(",", "")`.
 10. Keep a list of the on-screen details you make up, such as the clock, the battery, the comment and the player time, for the end.
 11. Write `projects/<slug>/README.md`: which lyric goes in which scene, the sources, the made-up details and a Status line. There is nothing to register: `projects/registry.ts` finds `data.ts` by itself and makes a composition of every export, so export only configs. The song stays on this computer, because git ignores its folder.
-12. In chat, one short phrase per bubble, each starting with a capital letter.
-13. Korean and Japanese work. Keep phrases short, and put spaces where the words should appear one by one. On paper and in the finale they use the font of the computer, which is thinner than the Latin one.
-14. Finale: the words that flip and the words after them need about 0.3 s between them. Fade the sound out before the next line starts.
+12. Fields that the example does not use, all in `src/engine/types.ts`:
+    - `imessage.bubbles[].wordStartsSec`: one time per word of the bubble. Always set it when you have the times.
+    - `google` and `youtube` type at an even speed from `typingStartSec` to `typingEndSec`. Put the start at the first word and the end just after the last word begins.
+    - `finale.closingPulse`: `{ startSec, intervalSec }`, with one beat as the interval (60 divided by the tempo).
+    - `finale.closingPans` and `flipLinePans`: `{ startSec, durationSec, word }`, where `word` counts from 0.
+    - `youtube.timestampDisplay`: where the player starts, such as `1:05 / 3:48`; it runs on by itself. `publishedLabel`, `commentsLabel`, `likesLabel`, `subscribersLabel` and `channelHandle` come from `scripts/pictures.mjs`. `comment` is made up; write one that fits the song.
+    - `bpm`: when `scripts/beats.mjs` says it could be half or double, take the one between 70 and 130.
+13. In chat, one short phrase per bubble, each starting with a capital letter.
+14. Korean and Japanese work. Keep phrases short, and put spaces where the words should appear one by one. On paper and in the finale they use the font of the computer, which is thinner than the Latin one.
+15. Finale: the words that flip and the words after them need about 0.3 s between them. Fade the sound out before the next line starts.
 
 ## 6. Check, then make the video
 
 1. Run `npm run typecheck`.
-2. Run `node scripts/stills.mjs <CompositionId>`. It saves one picture per second and a contact sheet in `out/stills/<CompositionId>/`; add frame numbers to get only those. Look for cropped lyrics, empty frames, half-empty chat bubbles and words that leave the frame, and fix them. A guest does not have to approve the pictures.
+2. Run `node scripts/stills.mjs <CompositionId>`. It saves one picture per second and a contact sheet in `out/stills/<CompositionId>/`; add frame numbers to get only those, with their own sheet `chosen.png`. Look for cropped lyrics, empty frames, half-empty chat bubbles and words that leave the frame, and fix them. A guest does not have to approve the pictures.
 3. Run `npm run render -- <CompositionId>` for every look, as described under Rendering in `AGENTS.md`. Tell the user how long it takes.
 4. Give the user the video itself: attach it if your app can, otherwise open its folder or give the full path.
 

@@ -24,7 +24,8 @@ Several agents may work here at the same time, sometimes in the same folder.
 4. The repo is public: Master decided this on 2026-12-25, knowing what it holds, so do not ask again. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
 5. After an engine fix, leave finished videos as they are and do not offer to render them again. Master asks when one is wanted.
 6. When Master gives a link, get the song with the `clip` tool of Studia, a few seconds longer on both sides. Titles, view counts, channel names and channel photos come from its `lookup`, `search` and `images` tools. Do not use vidIQ: it costs credits. Without Studia, use `scripts/song.mjs` and `scripts/pictures.mjs` like everyone else.
-7. Groq is faster and more exact than the free Whisper. `scripts/transcribe.mjs` uses it when `GROQ_API_KEY` is set, or in a cloud session where the key is a network secret for `api.groq.com` and never shows up as a variable. There the proxy of the session adds it.
+7. Look: the reference video is `referensi.mp4`, only on Master's PC. *Risalah Hati* and *Negoro Angin* have a cream to olive backdrop. Another real wallpaper than the official ones needs Master's approval.
+8. Groq is faster and more exact than the free Whisper. `scripts/transcribe.mjs` uses it when `GROQ_API_KEY` is set, or in a cloud session where the key is a network secret for `api.groq.com` and never shows up as a variable. There the proxy of the session adds it.
 
 ## On Master's PC
 
