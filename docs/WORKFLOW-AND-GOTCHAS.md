@@ -6,7 +6,7 @@ This section is about Master's PC only. On any other computer follow Rendering i
 
 Master's PC: Intel `i3-10105F`, `GTX 1050 2GB`, `16 GB RAM`, Windows 11.
 
-1. **Concurrency**: `remotion.config.ts` defaults to `Config.setConcurrency(1)`, `codec: "h264"`, `imageFormat: "jpeg"`. Use `--concurrency=3` when Master is not gaming; see Rendering in [`../AGENTS.md`](../AGENTS.md).
+1. **Concurrency**: `remotion.config.ts` defaults to `Config.setConcurrency(1)`, `codec: "h264"`, `imageFormat: "jpeg"`. `npm run render` picks its own value; see Rendering in [`../AGENTS.md`](../AGENTS.md).
 2. **Note on `remotion still`**: Do NOT pass `--concurrency=1` to `npx remotion still` (Remotion v4 warns it is an unknown flag on `still` and will error in v5). Use `--scale=0.5 --log=error` for fast sequential visual audits.
 3. **Audit Stills Before Full Render**: Render targeted diagnostic frames (`--scale=0.5`) covering macro framing, transitions, Notification focus, Notebook folds, YouTube search/player, and Finale flip before running a ~3-minute full `1050`-frame render.
 4. **Check Free RAM & Orphan Processes**: Never leave background dev servers (`remotion studio`) running unasked. After every render batch, verify zero lingering `chrome-headless-shell` or `remotion` processes:

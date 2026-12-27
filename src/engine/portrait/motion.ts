@@ -62,6 +62,9 @@ export type WidthFace = "ui" | "display" | "mono" | "oneui" | "windows";
 
 const MONO_WIDTH = 0.6;
 
+const FULL_WIDTH =
+  /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー、。！？「」]/u;
+
 const UI_FACE_SCALE: Record<"ui" | "oneui" | "windows", number> = {
   ui: 1,
   oneui: 1.05,
@@ -74,16 +77,23 @@ export const estimateWidth = (
   face: WidthFace
 ): number => {
   if (face === "mono") {
-    return text.length * MONO_WIDTH * fontSize;
+    return (
+      Array.from(text).reduce(
+        (sum, char) => sum + (FULL_WIDTH.test(char) ? 1.02 : MONO_WIDTH),
+        0
+      ) * fontSize
+    );
   }
   const table = face === "display" ? DISPLAY_WIDTHS : UI_WIDTHS;
   const fallback = face === "display" ? 0.39 : 0.58;
   const scale = face === "display" ? 1 : UI_FACE_SCALE[face];
   let total = 0;
   for (const char of text) {
-    total += table.find(([chars]) => chars.includes(char))?.[1] ?? fallback;
+    total += FULL_WIDTH.test(char)
+      ? 1.02
+      : (table.find(([chars]) => chars.includes(char))?.[1] ?? fallback) * scale;
   }
-  return total * fontSize * scale;
+  return total * fontSize;
 };
 
 export const splitLines = (words: TimedWord[]): TimedWord[][] => {

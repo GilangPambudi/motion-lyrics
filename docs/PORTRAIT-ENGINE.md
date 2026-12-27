@@ -92,3 +92,9 @@ Inter for `ios`/`macos` UI, Segoe UI (Selawik where it is missing) + `CascadiaMo
 - Camera aims use estimated text widths. Check a still of each scene when adding a song.
 - `PaperWorld` expects at least three phrases: two that share the first prism, and the rest, whose first two lines form the second.
 - Word times for *Love Me Not* were kept from the first version and have not been checked against the vocal.
+
+## Moved words
+
+`projects/<slug>/timing.json` holds the times that were moved on the preview page (`npm run editor -- <slug>`), as `{ "notes.words.1.startSec": 2.12 }`. `projects/registry.ts` applies it to every export of that song through `applyTiming` in `src/engine/wordTiming.ts`. Moving the first word of a scene moves the start of the scene with it. Without the file nothing changes.
+
+`estimateWidth` counts Korean, Japanese and Chinese letters as full width.

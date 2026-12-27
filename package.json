@@ -5,18 +5,21 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check": "node scripts/check.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "studio": "remotion studio src/index.ts",
-    "render:love-me-not:portrait": "remotion render src/index.ts LoveMeNotPortrait out/love-me-not-ios-portrait.mp4 --concurrency=1",
-    "render:love-me-not:landscape": "remotion render src/index.ts LoveMeNotLandscape out/love-me-not-macos-landscape.mp4 --concurrency=1",
-    "render:love-me-not:portrait:draft": "remotion render src/index.ts LoveMeNotPortrait out/love-me-not-ios-portrait-draft.mp4 --scale=0.5 --concurrency=1 --crf=28",
-    "render:love-me-not:landscape:draft": "remotion render src/index.ts LoveMeNotLandscape out/love-me-not-macos-landscape-draft.mp4 --scale=0.5 --concurrency=1 --crf=28",
-    "still:love-me-not": "remotion still src/index.ts LoveMeNotPortrait out/love-me-not-still.png --concurrency=1"
+    "editor": "node scripts/editor.mjs",
+    "render": "node scripts/render.mjs",
+    "stills": "node scripts/stills.mjs"
   },
   "dependencies": {
+    "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
     "@remotion/google-fonts": "4.0.551",
+    "@remotion/player": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "esbuild": "0.28.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "4.0.551"
@@ -28,5 +31,8 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.19.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

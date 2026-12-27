@@ -1,5 +1,5 @@
-import { execFileSync } from "node:child_process";
 import process from "node:process";
+import { samplesOf } from "./lib/media.mjs";
 
 const [clip] = process.argv.slice(2);
 if (!clip) {
@@ -11,13 +11,24 @@ const RATE = 8000;
 const HOP = 80;
 const WINDOW = 240;
 
-const load = (filter) => {
-  const raw = execFileSync(
-    "ffmpeg",
-    ["-v", "error", "-i", clip, "-vn", "-af", filter, "-ac", "1", "-ar", String(RATE), "-f", "f32le", "-"],
-    { maxBuffer: 1 << 28 }
-  );
-  return new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+const { samples: song } = samplesOf(clip, RATE);
+
+const filter = (samples, type, frequency) => {
+  const w = (2 * Math.PI * frequency) / RATE;
+  const alpha = Math.sin(w) / Math.SQRT2;
+  const cos = Math.cos(w);
+  const side = type === "low" ? (1 - cos) / 2 : (1 + cos) / 2;
+  const middle = type === "low" ? 1 - cos : -(1 + cos);
+  const scale = 1 + alpha;
+  const out = new Float32Array(samples.length);
+  let [x1, x2, y1, y2] = [0, 0, 0, 0];
+  for (let i = 0; i < samples.length; i++) {
+    const x = samples[i];
+    const y = (side * x + middle * x1 + side * x2 + 2 * cos * y1 - (1 - alpha) * y2) / scale;
+    [x2, x1, y2, y1] = [x1, x, y1, y];
+    out[i] = y;
+  }
+  return out;
 };
 
 const rises = (samples) => {
@@ -43,7 +54,7 @@ const peaks = (curve) => {
     .map(({ i }) => ((i * HOP) / RATE).toFixed(2));
 };
 
-const bass = rises(load("lowpass=f=110,lowpass=f=110"));
+const bass = rises(filter(filter(song, "low", 110), "low", 110));
 let best = { score: 0, bpm: 0, first: 0 };
 for (let bpm = 80; bpm <= 180; bpm += 0.25) {
   const period = (60 * RATE) / HOP / bpm;
@@ -62,4 +73,4 @@ for (let bpm = 80; bpm <= 180; bpm += 0.25) {
 
 console.log(`bpm\t${best.bpm} (could also be half or double), first beat ${best.first.toFixed(2)} s`);
 console.log(`bass\t${peaks(bass).join(" ")}`);
-console.log(`voice\t${peaks(rises(load("highpass=f=900,lowpass=f=2600"))).join(" ")}`);
+console.log(`voice\t${peaks(rises(filter(filter(song, "high", 900), "low", 2600))).join(" ")}`);

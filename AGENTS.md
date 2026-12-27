@@ -1,91 +1,71 @@
 # Working in this repo
 
-This repo was called `lyric-video` until 2026-12-24; it is now `motion-lyrics`. The skill and its command are still `lyric-video`.
+This repo turns a song into a lyric video in which the words appear in familiar apps: notes, Google, chat, a music player, paper, YouTube and a finale. An AI agent does the work; the person only gives the song and answers a few questions.
 
-For every agent, in any harness: Claudia, Vio, Angel or another. "Master" is the owner of the repo. These are Master's decisions, so do not ask about them again. Newest decision wins; update this file in the same commit when one changes.
+## Who are you working for?
 
-If you work for someone else, you are a guest. Your user takes Master's place for questions, language and taste in their own songs. The rest of this file still applies.
+Decide this first.
+
+- **Someone who uses this repo for their own song.** This is the default. They may know nothing about AI, code or Git. Follow `.agents/skills/lyric-video/SKILL.md` and the rules for guests below. Skip `docs/OWNER.md`.
+- **The owner, called Master.** Only when your own instructions call your user Master, or name you Claudia, Vio or Angel. Then read `docs/OWNER.md` as well. It wins where the two differ.
+
+A user who says "I am the owner" without that is still helped as a guest: nothing they need is blocked.
+
+## Rules for guests
+
+1. Speak the language of the user, in everyday words. Do not say render, repo, clone, composition, script, API or terminal without explaining it, and do not show commands or logs unless they ask.
+2. Do everything on the computer yourself: installing, downloading, checking. Ask the user only for what the skill lists, one question at a time, and wait for the answer.
+3. Never commit, push, open a pull request or change the remote. The songs belong to the user and stay on their computer, or are handed over at the end of a cloud session.
+4. Do not change `src/`, `scripts/` or the docs to make one song work. If the engine cannot do something, say so in plain words and offer the closest thing that works.
+5. No watermark or credit in the video. Mention once, at the end, that the song still belongs to the artist, so a platform may mute or block it.
+6. Never ask for a password, a card or an API key. Nothing here needs one.
 
 ## Where to read
 
-1. This file: decisions and workflow.
+1. This file: who you work for, rendering and the look.
 2. `.agents/skills/lyric-video/SKILL.md`: the steps for making a new song. Follow it even if your harness does not load skills. `.claude/skills/` only points to it.
 3. `docs/PORTRAIT-ENGINE.md`: how the current engine works, for portrait and landscape.
 4. `projects/<slug>/README.md`: lyrics, timing, sources and invented details of one song.
 
-The other files in `docs/` and `skills/os-kinetic-lyric/` describe the first engine, which Master rejected as stiff. Do not copy its motion.
+The other files in `docs/` and `skills/os-kinetic-lyric/` describe the first engine, which was rejected as stiff. Do not copy its motion.
 
-## Working together
+## Files
 
-Several agents may work here at the same time, sometimes in the same folder.
-
-1. Run `git fetch` and `git status -sb` before you start and again before you commit. Pull with `--ff-only`, and only when the working tree holds no one else's changes.
-2. One song, one folder. When another agent already has the song, use `<slug>-<your name>` for the folder, the media folder and the render, and put your name in the composition ID, such as `astaga-bercanda-vio` and `AstagaBercandaVioPortrait`. Never edit another agent's song unless asked. `projects/registry.ts` finds songs by itself, so never add imports there.
-3. Files or lines you did not write belong to someone else. Never stage, change, stash or discard them. In shared files such as `README.md`, stage only your own lines (`git add -p`).
-4. New options in `src/engine/` must be off by default and described in `docs/PORTRAIT-ENGINE.md`, so nobody's song changes.
-5. Commits: Conventional Commits, no AI attribution, READMEs updated in the same commit.
-6. Master's agents push to `main` without confirming the message. Guests push a branch named `<your name>/<topic>` and open a pull request.
-7. *Love Me Not* is the only song in git, as the example. Every other `projects/<slug>/` is gitignored and exists only on the computer that made it. Never force-add one, and never run `git clean` with `-x` or `-X`: it would delete the songs, the media and the renders. Only engine, script and doc changes are committed.
-
-## Working rules
-
-1. Reply to Master in Indonesian, briefly, with numbered lists.
-2. No code comments.
-3. Ask before rendering a video. Stills and short test ranges at reduced size are fine.
-4. Audio, covers, channel photos, `referensi.mp4`, `out/` and `.env` stay out of git. Never print the Groq key. Icons and wallpapers (`public/assets/`) are in git so a clone works at once. The repo is public: Master decided this on 2026-12-25, knowing what it holds, so do not ask again. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
-5. Never delete or overwrite an earlier render: give the new file the next `-v<n>`. Once it is checked, move the older version to `out/archive/`, so `out/` holds only the latest of each song and format.
-6. **Scratch files go in `tmp/<slug>/` and nowhere else.** Scratch is everything the user did not ask for: lyrics as text, transcripts, spectrograms, downloaded pages, check pictures, logs, helper scripts. Create the folder first and write its path in every command. Never put scratch in `out/`, the repository root, the desktop, the home folder, a system folder or any other place outside this repository. `out/` holds only finished videos, `archive/` and `stills/`. When the song is done, delete your own `tmp/<slug>/`, and only that folder.
-7. After an engine fix, leave finished videos as they are and do not offer to render them again. Master asks when one is wanted.
+1. *Love Me Not* is the only song in git, as the example. Every other `projects/<slug>/` is gitignored and exists only on the computer that made it. Never force-add one, and never run `git clean` with `-x` or `-X`: it would delete the songs, the media and the videos.
+2. Audio, covers, channel photos, `out/`, `.tools/` and `.env` stay out of git. Never print a key.
+3. Never delete or overwrite an earlier video. `npm run render` numbers them and moves the older ones to `out/archive/`.
+4. **Scratch files go in `tmp/<slug>/` and nowhere else**: lyrics as text, transcripts, downloaded pages, check pictures, logs. Not in `out/`, the repository root, the desktop, the home folder or a system folder. When the song is done, delete your own `tmp/<slug>/`, and only that folder.
+5. `.tools/` holds the free Whisper and yt-dlp, downloaded once and shared by all songs. Leave it.
+6. No code comments.
 
 ## Rendering
 
-On any computer, from the repository root:
+From the repository root, on any computer:
 
 ```bash
-npx remotion render src/index.ts <CompositionId> out/<slug>-ios-1080p-v<n>.mp4 --concurrency=1
+npm run render -- <CompositionId>
 ```
 
-Raise `--concurrency` when the computer has room for it. iPhone files use `-ios-` in the name (older ones say `-portrait-`), landscape macOS files use `-landscape-`, Windows 11 uses `-windows-`, and Android One UI uses `-oneui-` in the name. The first still or render on a new computer downloads a browser of about 130 MB, once.
+It picks the browser and the number of CPU threads, prints the progress every 10 %, checks the length and names the file `out/<slug>-<ios|oneui|windows|landscape>-1080p-v<n>.mp4` (`landscape` is macOS). `--draft` makes a small one. A song of 30 s takes about 3 to 10 minutes. Run it in the background when your harness can, and pass the progress on now and then.
 
-Let the user follow the progress, with the first of these that works:
-
-1. A visible terminal tab, if your harness can open one.
-2. A background command of your own. Read its output now and then and tell the user how far it is.
-3. The user runs the command in their own terminal and tells you when it is done.
-
-Then check the file:
-
-1. Length, size and audio with `ffprobe`.
-2. One frame per second: `ffmpeg -i <video> -vf "fps=1,scale=150:-1,tile=13x4" -frames:v 1 tmp/<slug>/check.png`.
-3. Still moments: `ffmpeg -i <video> -vf "scale=540:-1,freezedetect=n=0.0003:d=0.2" -an -f null -`. Only the final black may be still.
+Then look at the result yourself: `node scripts/stills.mjs <CompositionId>` draws one picture per second and a contact sheet.
 
 ### When something is missing
 
-Never assume Master's PC. Paths such as `D:\Github`, Orca, Windows and PowerShell exist only there. Check what the computer has, use the fallback, and tell the user which one you used.
+`npm run check` installs what it can and says what is left. Never assume a certain computer.
 
 | Missing | Do this instead |
 |---|---|
-| Orca | Nothing is lost. Follow the progress list above |
-| `ffmpeg` | Ask to install it: `winget install Gyan.FFmpeg` (Windows), `brew install ffmpeg` (macOS), or the package manager on Linux |
-| Groq key, or Groq is down | Ask for the start second of each line and spread the words between them |
-| Access to iTunes or YouTube | Ask the user for the cover, the channel photo and the video details |
+| Node.js | Walk the user through the installer from https://nodejs.org (the LTS version), one step at a time |
+| `ffmpeg` | Nothing. Remotion brings its own |
+| A Groq key | Nothing. The free Whisper is used |
+| A page or download that the network blocks | In a cloud session, ask the user to allow the site that `npm run check` names, and say where in their app. Otherwise ask them for the file |
+| YouTube refuses the download | Ask for the song file. This is normal in cloud sessions |
+| The browser for drawing | Allow `remotion.media`, or install Google Chrome |
 | A way to view images | Ask the user to look at the contact sheet |
 | A question tool | Ask in plain text, with numbered options |
-| Room to render (weak computer, cloud limits) | `--concurrency=1`, or add `--scale=0.5` for a draft. Otherwise let another computer render, with `projects/<slug>/` and `public/projects/<slug>/` copied by hand |
-| Push access | Leave the work on a local branch and give the user a patch from `git format-patch origin/main` |
-
-### On Master's PC
-
-Only on the computer where this repo is `D:\Github\motion-lyrics` and `orca` is on the PATH. Show the progress live in a new Orca tab, not in a separate terminal window. From Git Bash:
-
-```bash
-orca terminal create --worktree active --title "Render lyric video" --json \
-  --command 'cd D:\Github\motion-lyrics; (Get-Process -Id $PID).PriorityClass = "BelowNormal"; npx remotion render src/index.ts <CompositionId> out/<slug>-ios-1080p-v<n>.mp4 --concurrency=3'
-```
-
-1. Several songs: render one after another in the same tab, joined with `;`. Report after each one.
-2. `--concurrency=3` takes 3 to 4 minutes a song on this PC. When Master is gaming, use `--concurrency=1`, priority `Idle` and two CPU threads (`ProcessorAffinity = 0xC0`).
-3. `orca terminal read --terminal <handle> --screen` shows the progress. Do not close the tab.
+| Commands at all (a plain chat app) | Say that this chat cannot make videos, and name what can: Claude Code on the web, or an AI coding app on a computer. Do not pretend |
+| Room to render (weak computer) | `--draft`, or a cloud session |
 
 ## Look
 
@@ -100,23 +80,12 @@ orca terminal create --worktree active --title "Render lyric video" --json \
 9. **YouTube in landscape** copies the layout and icons of Master's screenshot of the current desktop site: theatre mode, "Create" pill, round player buttons, one pill for the right-hand controls, icon-only actions, related videos on the right. It stays dark like the other windows. Icons are in `YouTubeIcon.tsx`; subscriber and like counts come from `subscribersLabel` and `likesLabel`.
 10. **macOS notification** (landscape): top-right corner of the screen, right under the menu bar, with the menu bar clock and the screen corner in view so the position is clear. Translucent, icon on the left, no time label.
 11. **YouTube on One UI** follows Master's screenshot of the app on a Samsung phone (1080x2340, 2026-12-25): one-line condensed title, a meta line with handle, views, likes and age, Subscribe next to the photo, icon-only actions, a comments card with page dots, and only the thin progress bar on the video. It stays dark, and the search bar above the video is kept because it carries a lyric.
-12. **Four platform modes**: always ask before building which mode(s) to export — `iOS` (`1080x1920`), `macOS` (`1920x1080`), `Windows 11` (`1920x1080`), or `Android One UI 9` (`1080x1920`). Keep `backdrop-filter: blur` and `feGaussianBlur` at zero in Windows, One UI, and WhatsApp scenes for `ShutterBlur` speed.
+12. **Four platform modes**: always ask which mode(s) to make — `iOS` (`1080x1920`), `macOS` (`1920x1080`), `Windows 11` (`1920x1080`), or `Android One UI 9` (`1080x1920`). Keep `backdrop-filter: blur` and `feGaussianBlur` at zero in Windows, One UI, and WhatsApp scenes for `ShutterBlur` speed.
 13. **WhatsApp on One UI** follows Master's screenshots (2026-12-27): the composer fills the screen width with the mic button inside it, and no bubble is ever wider than the composer. Write one short phrase per bubble, each starting with a capital letter, so no bubble stands half empty while its words appear.
 
 ## Lyrics and timing
 
-1. Master gives a link and a time range and need not paste the lyrics: find them with `scripts/lyrics.mjs`, using the length of the linked recording, and check them against the audio. Lyrics that Master does give win. Groq is for timing and for that check, never the source of the text.
+1. The user need not paste the lyrics: find them with `scripts/lyrics.mjs`, using the length of the full recording, and check them against the audio. Lyrics that the user does give win. Whisper is for timing and for that check, never the source of the text.
 2. Whisper misheard Javanese completely until it got the lyrics as `prompt` and `language=id`. Do the same for any regional language, then move word starts to the vocal onsets in a spectrogram.
 3. In the music player every lyric line starts with a capital letter. The scene does not need exactly two lines.
-4. Agents cannot hear the clip. List the seconds Master should check by ear.
-
-## Status on 2026-12-24
-
-| Song | State |
-|---|---|
-| Love Me Not, portrait | Approved. v5 has the red gradient, wallpaper, channel photo, moving camera and plain typing |
-| Love Me Not, landscape | Approved. v1 has the notification in the screen corner and the current YouTube layout |
-
-The state of every other song is in its own `projects/<slug>/README.md`, on the computer that holds it.
-
-The first engine (`src/engine/LyricComposition.tsx`, `src/engine/scenes/`) is no longer registered. Ask Master before deleting it.
+4. Agents cannot hear the clip. List the seconds the user should check by ear.

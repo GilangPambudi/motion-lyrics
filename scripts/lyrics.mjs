@@ -1,18 +1,7 @@
-import { spawnSync } from "node:child_process";
 import process from "node:process";
 import { setTimeout as wait } from "node:timers/promises";
 import { URLSearchParams } from "node:url";
-
-if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) {
-  const { status } = spawnSync(process.execPath, process.argv.slice(1), {
-    stdio: "inherit",
-    env: { ...process.env, NODE_USE_ENV_PROXY: "1", NODE_NO_WARNINGS: "1" },
-  });
-  process.exit(status ?? 1);
-}
-
-const toSeconds = (value) =>
-  value.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+import { plain, toSeconds } from "./lib/net.mjs";
 
 const [artists, title, length, from = "0", to] = process.argv.slice(2);
 if (!artists || !title || !length) {
@@ -27,14 +16,6 @@ const names = artists.split(";").map((name) => name.trim());
 const duration = toSeconds(length);
 const start = toSeconds(from);
 const end = to ? toSeconds(to) : duration;
-
-const plain = (text) =>
-  text
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .replace(/\s*[([](feat|ft|with)\b[^)\]]*[)\]]/gi, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, "");
 
 const deezerLines = async () => {
   const response = await fetch(

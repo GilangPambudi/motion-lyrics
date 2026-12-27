@@ -44,12 +44,9 @@ Scene 5 (3D Ruled Notebook Paper) and Scene 7 (Kinetic Typo Finale) are full-ble
 
 ---
 
-## Render Commands (Low-Resource `--concurrency=1`)
+## Render Commands
 
-- Portrait 9:16 (iOS) full: `npm run render:love-me-not:portrait`
-- Portrait 9:16 (iOS) draft: `npm run render:love-me-not:portrait:draft`
-- Landscape 16:9 (macOS/iPadOS) full: `npm run render:love-me-not:landscape`
-- Landscape 16:9 (macOS/iPadOS) draft: `npm run render:love-me-not:landscape:draft`
+`npm run render -- LoveMeNotPortrait`, or `LoveMeNotLandscape`, `LoveMeNotWindows`, `LoveMeNotOneUI`. Add `--draft` for a small one.
 
 ---
 
