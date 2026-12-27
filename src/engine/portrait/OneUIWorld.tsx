@@ -57,7 +57,14 @@ const GalaxyAISparkles: React.FC<{ size?: number }> = ({ size = 44 }) => {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <defs>
-        <linearGradient id={gradId} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={gradId}
+          x1="2"
+          y1="2"
+          x2="22"
+          y2="22"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stopColor="#2B7FFF" />
           <stop offset="52%" stopColor="#6E5BFF" />
           <stop offset="100%" stopColor="#9B6BFF" />
@@ -95,7 +102,14 @@ const OneUIWhatsAppSquircle: React.FC<{ size?: number }> = ({ size = 96 }) => {
       }}
     >
       <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={gradId}
+          x1="0"
+          y1="0"
+          x2="96"
+          y2="96"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stopColor="#35E172" />
           <stop offset="100%" stopColor="#16B954" />
         </linearGradient>
@@ -203,11 +217,7 @@ const SamsungNotesApp: React.FC<{
             color="#F5F5F7"
             d="M3.5 6.5A2.5 2.5 0 0 1 6 4H11.5A2.5 2.5 0 0 1 12 4.05A2.5 2.5 0 0 1 12.5 4H18A2.5 2.5 0 0 1 20.5 6.5V18A1.5 1.5 0 0 1 19 19.5H13.2L12 20.7L10.8 19.5H5A1.5 1.5 0 0 1 3.5 18V6.5ZM12 5.2V19.6"
           />
-          <Stroke
-            size={42}
-            color="#F5F5F7"
-            d="M12 5V19M5 12H19"
-          />
+          <Stroke size={42} color="#F5F5F7" d="M12 5V19M5 12H19" />
           <VerticalDots size={42} color="#F5F5F7" />
         </div>
       </div>
@@ -794,7 +804,11 @@ const OneUINotificationBanner: React.FC<{
             justifyContent: "center",
           }}
         >
-          <Stroke d="M6 9L12 15L18 9" size={26} color="rgba(255,255,255,0.72)" />
+          <Stroke
+            d="M6 9L12 15L18 9"
+            size={26}
+            color="rgba(255,255,255,0.72)"
+          />
         </div>
       </div>
     </div>
@@ -809,7 +823,7 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { wallpaper } = useTheme();
+  const { wallpaper, oneUIWallpaperSrc } = useTheme();
 
   const lines = splitLines(notes.words);
   const lineStart = (i: number) => lines[i][0].startSec * fps;
@@ -822,18 +836,21 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
   const typing = google.typingStartSec * fps;
   const typingEnd = google.typingEndSec * fps;
   const alert = google.notification.appearSec * fps;
-  const queryWidth = estimateWidth(google.queryText, QUERY_SIZE, "oneui") * 0.94;
+  const queryWidth =
+    estimateWidth(google.queryText, QUERY_SIZE, "oneui") * 0.94;
   const pillY = PILL_TOP + PILL_HEIGHT / 2;
   const hold = Math.max(50, exitFrame - alert + 8);
 
   const aimX = path(frame, 540, [
     [1, 15, 330, PUSH],
     [16, 28, NOTE_LEFT + lineWidth(0) * 0.56],
-    ...lines.slice(1, last).map((_, i): [number, number, number] => [
-      lineStart(i + 1) - 5,
-      26,
-      NOTE_LEFT + lineWidth(i + 1) * 0.52,
-    ]),
+    ...lines
+      .slice(1, last)
+      .map((_, i): [number, number, number] => [
+        lineStart(i + 1) - 5,
+        26,
+        NOTE_LEFT + lineWidth(i + 1) * 0.52,
+      ]),
     [lineStart(last) - 8, 20, 360],
     [lineStart(last) + 8, 34, NOTE_LEFT + lineWidth(last) * 0.72],
     [swipe - 6, 26, 540],
@@ -844,11 +861,13 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
   ]);
   const aimY = path(frame, PHONE_HEIGHT / 2, [
     [1, 15, lineY(0), PUSH],
-    ...lines.slice(1).map((_, i): [number, number, number] => [
-      lineStart(i + 1) - 5,
-      24,
-      lineY(i + 1),
-    ]),
+    ...lines
+      .slice(1)
+      .map((_, i): [number, number, number] => [
+        lineStart(i + 1) - 5,
+        24,
+        lineY(i + 1),
+      ]),
     [swipe - 6, 26, 1130],
     [typing, 26, pillY - 30, PUSH],
     [alert - 8, 24, 220, REFRAME],
@@ -936,7 +955,9 @@ export const OneUIWorld: React.FC<DeviceWorldProps> = ({
           nowPlaying={nowPlaying}
         >
           <Img
-            src={staticFile("assets/wallpapers/s26/default.jpg")}
+            src={staticFile(
+              oneUIWallpaperSrc ?? "assets/wallpapers/s26/silver.jpg",
+            )}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
           {zoomOut > 0 ? (

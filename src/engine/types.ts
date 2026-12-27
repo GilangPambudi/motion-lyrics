@@ -148,6 +148,7 @@ export type PortraitTheme = {
   wallpaper: [base: string, upper: string, middle: string, lower: string];
   wallpaperGradient: boolean;
   phoneWallpaperSrc?: string;
+  oneUIWallpaperSrc?: string;
   video: string;
   avatar: string;
 };
