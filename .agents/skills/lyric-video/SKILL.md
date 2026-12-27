@@ -24,7 +24,7 @@ Ask these together, before creating files. Use your question tool if you have on
 3. **Look.** Same fonts and layout with colours from the cover (recommended), or something else.
 4. **Ending**, only when the music runs on for more than about 3 s after the last word: cut it there, or keep the whole clip.
 
-If Master gives a YouTube link but no clip, get the song with the `watch` tool of Pambukit (formerly Pambudi MCP) and cut the part Master names. If that tool is missing or fails, ask for the clip.
+If Master gives a YouTube link but no clip, get the song with the `clip` tool of Studia, a few seconds longer on both sides, and cut the part Master names. Titles, view counts, channel names and channel photos come from its `lookup` and `search` tools. Do not use vidIQ: Master has Studia and vidIQ costs credits. If that tool is missing or fails, ask for the clip.
 
 If the lyrics are missing, do not ask for them first. A link and a time range are enough:
 

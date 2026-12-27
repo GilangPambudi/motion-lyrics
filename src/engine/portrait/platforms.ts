@@ -22,7 +22,7 @@ export const PLATFORM_PROFILES: Record<PlatformStyle, PlatformProfile> = {
     id: "ios",
     formFactor: "phone",
     whipDistance: 1700,
-    passStatusToYouTube: false,
+    passStatusToYouTube: true,
     passNowPlaying: false,
     DeviceWorld: PhoneWorld,
   },
