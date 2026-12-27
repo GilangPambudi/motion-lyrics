@@ -10,7 +10,7 @@ The motion comes from a new frame-by-frame measurement of the reference video. W
 |---|---|---|---|---|
 | Notes, Google, notification | `PhoneWorld`: swipe between apps, banner from the top | `DesktopWorld`: the Notes window spins once while Safari swings open, banner from the right | `WindowsDesktopWorld`: Windows 11 25H2/26H2 (Fluent 2, 125% DPI) 3-layer Mica Alt Notepad (`lyrics.txt` tab with concave flares & unsaved dot), Edge + Google, opaque bottom-right Toast (no inline reply) above taskbar | `OneUIWorld`: One UI 9 / 8.5 (Galaxy S26 Ultra) Armor Aluminum 2 frame, live Now Bar status bar, Samsung Notes dark mode, Samsung Internet v29+ split floating bottom pills + Google, opaque notification card with pure-SVG Edge Lighting sweep |
 | YouTube | `YouTubeWorld`: phone app | `BrowserWorld`: browser window (macOS traffic lights) | `BrowserWorld`: Edge dark tab with mandatory rounded viewport bezel & Windows caption buttons | `YouTubeWorld`: YouTube Android 2026 (Material `←`, thin red→magenta progress bar, one-line title, meta line, icon-only actions, comments card) |
-| Chat | iMessage | iMessage | WhatsApp WebView2 (`#161717` / `#144D37`, doodle lines from a transparent PNG, single floating pill composer) | WhatsApp Android (`#0A1014` / `#144D37`, doodle lines from a transparent PNG, `#21C063` Mic FAB with `#0A1014` icon) |
+| Chat | iMessage | iMessage | WhatsApp WebView2 (`#161717` / `#144D37`, doodle lines from a transparent PNG, single floating pill composer) | WhatsApp Android (`#0A1014` / `#144D37`, doodle lines from a transparent PNG, `#21C063` mic button inside the full-width composer) |
 | Music, paper, finale | shared | shared, with wider framing when the frame is wider than it is tall | shared (Segoe UI or Selawik, `12px` cover radius), wider framing | shared (`GoogleSans`, `28px` cover radius) |
 
 For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typingStartSec`, so `notes.transitionOutSec` is not used. `MessagesWorld` switches to WhatsApp dark themes for `windows` and `oneui` (defaulting to iMessage for `ios` and `macos`).
@@ -30,7 +30,7 @@ For `platform: "macos" | "windows"`, the Notes spin is timed from `google.typing
   - Samsung Notes dark mode: floating chrome, Reading mode/Attach/`⋮`, active S Pen (`#387AFF`), Highlighter, Eraser, Undo/Redo.
   - Samsung Internet v29+: split floating bottom pills with Galaxy AI Browsing Assist sparkle, `[3]` tabs, and `≡` menu.
   - Notification & Edge Lighting: opaque notification card with squircle WhatsApp icon and pure-SVG Edge Lighting sweep.
-  - WhatsApp Android: `#0A1014` canvas / `#144D37` outgoing bubble, transparent doodle PNG, `#21C063` Mic FAB with `#0A1014` icon.
+  - WhatsApp Android: `#0A1014` canvas / `#144D37` outgoing bubble, transparent doodle PNG, `#21C063` mic button with `#0A1014` icon inside the composer. All sizes are in `ONEUI_CHAT`, measured on a 1080 px wide Samsung screenshot (2026-12-27): the composer is as wide as the screen and always wider than a bubble; a bubble is at most 784 of 1080 px and longer text wraps; the time drops to its own row when it does not fit; only the first bubble has a tail.
   - YouTube Android 2026: measured from a screenshot of the app: Roboto, one-line Roboto Condensed title, meta line, icon-only actions, comments card with page dots, thin red→magenta progress bar.
 
 ## Rules
