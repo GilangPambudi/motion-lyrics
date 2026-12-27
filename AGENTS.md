@@ -42,10 +42,10 @@ Several agents may work here at the same time, sometimes in the same folder.
 On any computer, from the repository root:
 
 ```bash
-npx remotion render src/index.ts <CompositionId> out/<slug>-portrait-1080p-v<n>.mp4 --concurrency=1
+npx remotion render src/index.ts <CompositionId> out/<slug>-ios-1080p-v<n>.mp4 --concurrency=1
 ```
 
-Raise `--concurrency` when the computer has room for it. Landscape macOS files use `-landscape-`, Windows 11 uses `-windows-`, and Android One UI uses `-oneui-` in the name. The first still or render on a new computer downloads a browser of about 130 MB, once.
+Raise `--concurrency` when the computer has room for it. iPhone files use `-ios-` in the name (older ones say `-portrait-`), landscape macOS files use `-landscape-`, Windows 11 uses `-windows-`, and Android One UI uses `-oneui-` in the name. The first still or render on a new computer downloads a browser of about 130 MB, once.
 
 Let the user follow the progress, with the first of these that works:
 
@@ -80,7 +80,7 @@ Only on the computer where this repo is `D:\Github\motion-lyrics` and `orca` is 
 
 ```bash
 orca terminal create --worktree active --title "Render lyric video" --json \
-  --command 'cd D:\Github\motion-lyrics; (Get-Process -Id $PID).PriorityClass = "BelowNormal"; npx remotion render src/index.ts <CompositionId> out/<slug>-portrait-1080p-v<n>.mp4 --concurrency=3'
+  --command 'cd D:\Github\motion-lyrics; (Get-Process -Id $PID).PriorityClass = "BelowNormal"; npx remotion render src/index.ts <CompositionId> out/<slug>-ios-1080p-v<n>.mp4 --concurrency=3'
 ```
 
 1. Several songs: render one after another in the same tab, joined with `;`. Report after each one.
