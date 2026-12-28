@@ -75,7 +75,7 @@ Then look at the picture it names after `Check:`, which holds one frame per seco
 4. **Notes to Google** is a swipe between two full-screen apps. The wallpaper shows only in the gap. There is no home screen in between.
 5. **Fonts**: Inter for UI, Bebas Neue for paper and finale, Nothing You Could Do for the YouTube lyrics.
 6. **Notes date**: the day of the render. *Love Me Not* keeps Oct 23.
-7. **YouTube scene**: real title, length, view count, channel name and channel photo where they are known; a number that is left out is not shown from the artist's official channel. No initials in a circle.
+7. **YouTube scene**: real title, length, view count, channel name and channel photo from the artist's official channel. A number that is left out is not shown. No initials in a circle.
 8. **YouTube search field**: types the sung lyric when a line falls there (*Love Me Not*), otherwise the song title. Letters pop in like real typing.
 9. **YouTube in landscape** copies the layout and icons of the current desktop site: theatre mode, "Create" pill, round player buttons, one pill for the right-hand controls, icon-only actions, related videos on the right. It stays dark like the other windows. Icons are in `YouTubeIcon.tsx`; subscriber and like counts come from `subscribersLabel` and `likesLabel`.
 10. **macOS notification** (landscape): top-right corner of the screen, right under the menu bar, with the menu bar clock and the screen corner in view so the position is clear. Translucent, icon on the left, no time label.
