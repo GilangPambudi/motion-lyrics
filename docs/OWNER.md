@@ -23,9 +23,26 @@ Several agents may work here at the same time, sometimes in the same folder.
 3. Ask before rendering a video, unless Master already said to. Stills and short test ranges at reduced size are fine.
 4. The repo is public: Master decided this on 2026-12-25, knowing what it holds, so do not ask again. The *Love Me Not* example videos are in the GitHub release `example-love-me-not`, never in git; when a newer render is approved, replace them there and update the pictures in `docs/examples/`.
 5. After an engine fix, leave finished videos as they are and do not offer to render them again. Master asks when one is wanted.
-6. When Master gives a link, get the song with the `clip` tool of Studia, a few seconds longer on both sides. Titles, view counts, channel names and channel photos come from its `lookup`, `search` and `images` tools. Do not use vidIQ: it costs credits. Without Studia, use `scripts/song.mjs` and `scripts/pictures.mjs` like everyone else.
+6. When Master gives a link, get the song with the `clip` tool of Studia, a few seconds longer on both sides. Titles, view counts, channel names and channel photos come from its `lookup`, `search` and `images` tools. Do not use vidIQ: it costs credits. Without its tools but with a `STUDIA_KEY` variable, call it over HTTP, see below. Without both, use `scripts/song.mjs` and `scripts/pictures.mjs` like everyone else.
 7. Look: the reference video is `referensi.mp4`, only on Master's PC. *Risalah Hati* and *Negoro Angin* have a cream to olive backdrop. Another real wallpaper than the official ones needs Master's approval.
 8. Groq is faster and more exact than the free Whisper. `scripts/transcribe.mjs` uses it when `GROQ_API_KEY` is set, or in a cloud session where the key is a network secret for `api.groq.com` and never shows up as a variable. There the proxy of the session adds it.
+
+## Studia over HTTP
+
+For agents that cannot connect Studia as an MCP server, such as Vio in a remote Antigravity session (tested 2026-12-28). `STUDIA_KEY` holds a placeholder; the network secret of the environment swaps in the real key on the way to `studia.pambudi.dev`. Never print it or ask for it.
+
+```bash
+curl -s https://studia.pambudi.dev/mcp \
+  -H "Authorization: Bearer $STUDIA_KEY" \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"clip","arguments":{"link":"https://www.youtube.com/watch?v=GxldQ9eX2wo","startSecond":88,"endSecond":122}}}'
+```
+
+1. The answer is JSON; the result is text in `result.content[0].text`.
+2. This key opens only public data: `search`, `lookup`, `images`, `watch` and `clip`. The method `tools/list` with empty `params` shows their arguments.
+3. On `Still processing`, wait a minute and send the same call again. The download link of a clip works for 2 hours.
+4. 401 means that the key did not reach Studia. New secrets only work in a new conversation.
 
 ## On Master's PC
 
